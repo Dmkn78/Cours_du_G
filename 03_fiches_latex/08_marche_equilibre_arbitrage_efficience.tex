@@ -1,0 +1,266 @@
+\documentclass[10pt]{article}
+\usepackage{fiche}
+\renewcommand{\needspace}[1]{\Needspace{#1}}% saut de page seulement si la place manque vraiment
+\begin{document}
+\fiche{08}{Marché : équilibre, arbitrage, efficience, liquidité}{D'où viennent les prix, quand sont-ils cohérents, quand sont-ils justes}{Marchés Financiers 1}
+
+\begin{formule}[title={L'ESSENTIEL EN CINQ LIGNES}]
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries}lXl@{}}
+Équilibre & le prix égalise l'offre et la demande & compétitif si personne n'influence le prix\\[2pt]
+Arbitrage & mise nulle, flux futurs $\ge0$, un gain possible & en AOA : $F_A=\lambda_1F_B+\lambda_2F_C\Rightarrow P_A=\lambda_1P_B+\lambda_2P_C$\\[2pt]
+Efficience & les prix reflètent toute l'information disponible $I_t$ & faible, semi-forte ou forte, selon le contenu de $I_t$\\[2pt]
+Liquidité & on échange facilement, au prix de marché & profondeur, largeur, élasticité, résilience\\[2pt]
+Hiérarchie & équilibre $\Rightarrow$ AOA, réciproque fausse & marché parfait $=$ tout cela à la fois, sans frictions
+\end{tabularx}
+\end{formule}
+{\footnotesize\color{gris}\textbf{Périmètre.} Seule la section 3 de la partie introductive est au programme. Les sections 1, 2 et 4 (rôle des marchés, titres comme séquences de flux, organisation des marchés) en sont exclues. AOA : absence d'opportunités d'arbitrage.}
+
+%------------------------------------------------------------------
+\bloc{L'équilibre : comment se forme un prix}
+\idee{Le prix d'équilibre est celui auquel tous ceux qui veulent acheter trouvent quelqu'un qui veut vendre.}
+\begin{minipage}[c]{.47\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=4.8cm,xmin=400,xmax=1080,ymin=30,ymax=95,xlabel={quantité de titres},ylabel={prix},xtick={600,720,800},ytick={50,60},grid=none]
+\addplot[bleu,very thick,domain=480:940,samples=2]{150-x/8};
+\addplot[rouge,very thick,dashed,domain=430:1030,samples=2]{x/12};
+\draw[gris,dotted,line width=.7pt] (axis cs:400,60)--(axis cs:720,60)--(axis cs:720,30);
+\draw[gris,dotted,line width=.7pt] (axis cs:400,50)--(axis cs:600,50)--(axis cs:600,30);
+\draw[gris,dotted,line width=.7pt] (axis cs:800,50)--(axis cs:800,30);
+\draw[{Latex[length=1.6mm]}-{Latex[length=1.6mm]},ocre,line width=.8pt] (axis cs:604,50)--(axis cs:796,50) node[midway,below,font=\sffamily\scriptsize,fill=white,inner sep=1pt,yshift=-2pt]{excès : 200};
+\fill[encre] (axis cs:720,60) circle (2.2pt) node[right,font=\sffamily\scriptsize,xshift=5pt]{équilibre};
+\node[font=\sffamily\scriptsize,text=bleu,anchor=west] at (axis cs:505,90){demande};
+\node[font=\sffamily\scriptsize,text=rouge,anchor=east] at (axis cs:985,86){offre};
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.51\linewidth}
+\textbf{Le commissaire-priseur de Walras} (tâtonnement)
+\begin{enumerate}
+\item Il annonce un prix ; chacun répond par des ordres.
+\item Demande $>$ offre : il propose un prix plus élevé. Demande $<$ offre : un prix plus bas.
+\item Il recommence jusqu'à l'égalité. \textbf{Alors seulement} on échange : tout le tâtonnement est supposé instantané.
+\end{enumerate}
+\begin{exemple}
+Demande $1200-8P$, offre $12P$. À $P=50$ : 800 contre 600, donc le prix monte. À $P=70$ : 640 contre 840, il baisse. Équilibre : $1200-8P=12P$, $P=60$, 720 titres.
+\end{exemple}
+\end{minipage}
+\begin{validite}
+\textbf{Équilibre compétitif :} aucun agent n'a un poids suffisant pour influencer le prix ; chacun achète ou vend la quantité qu'il veut au prix du marché. C'est l'hypothèse des modèles du cours. Un agent qui pèse sur le prix devient \textbf{stratégique} : il fractionne et camoufle ses ordres.
+\end{validite}
+
+%------------------------------------------------------------------
+\bloc{L'arbitrage et la relation de parité}
+\idee{Deux paniers qui paient la même chose, dans tous les cas, doivent coûter la même chose. Sinon on vend le cher et on achète le bon marché.}
+\begin{formule}
+\[ F_A=\lambda_1F_B+\lambda_2F_C\ \text{ dans \textbf{chaque} état de la nature et à chaque date}\quad\xRightarrow{\ \text{AOA}\ }\quad P_A=\lambda_1P_B+\lambda_2P_C \]
+\end{formule}
+Le portefeuille de $\lambda_1$ unités de $B$ et $\lambda_2$ unités de $C$ est le \cle{substitut parfait} (clone) de $A$. Les trois actifs sont \cle{redondants} : l'un se fabrique avec les autres. Parfois le substitut existe déjà (actions jumelles Royal Dutch et Shell).
+\begin{demo}
+\textbf{Si $P_A>\lambda_1P_B+\lambda_2P_C$} ($A$ surévalué) : on vend $A$ à découvert et on achète le clone. Aujourd'hui, on encaisse $P_A-(\lambda_1P_B+\lambda_2P_C)>0$. Ensuite, le clone verse exactement ce qu'on doit au titre de $A$ : flux nets nuls dans tous les états. Le gain est acquis sans mise ni risque.\\
+\textbf{Si $P_A<\lambda_1P_B+\lambda_2P_C$} : opérations inverses. Dans les deux cas l'AOA est violée ; seule l'égalité est donc possible. Les ordres des arbitragistes y ramènent les prix.
+\end{demo}
+\begin{exemple}[title={EXEMPLE CHIFFRÉ · FABRIQUER UN CLONE, PUIS ARBITRER}]
+\leavevmode\par\smallskip
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+ & $B$ (sans risque) & $C$ (action) & $A$\\ \midrule
+Prix aujourd'hui & 95 & 100 & \textbf{?}\\
+Flux dans l'état haut $\,|\,$ dans l'état bas & 100 $\,|\,$ 100 & 120 $\,|\,$ 90 & 260 $\,|\,$ 200
+\end{tabularx}\par\smallskip
+On résout $100\lambda_1+120\lambda_2=260$ et $100\lambda_1+90\lambda_2=200$ : $\lambda_2=2$, $\lambda_1=0{,}2$. Donc $P_A=0{,}2\times95+2\times100=219$.\\
+Si $A$ cote 225 : on vend $A$ ($+225$), on achète le clone ($-219$). \textbf{Gain immédiat : 6}, flux futurs nets nuls. On n'a jamais utilisé la probabilité des états.
+\end{exemple}
+\begin{validite}
+Il faut pouvoir \textbf{vendre à découvert}, sans coût de transaction, et trouver des contreparties au prix affiché. Avec des coûts, seuls les écarts de prix supérieurs aux coûts sont exploitables.
+\end{validite}
+\begin{source}
+\textbf{Diapo 22} : avec sa définition mot pour mot, ne rien faire serait un arbitrage. Ajoutez : «~et au moins un flux strictement positif possible~», ou un gain encaissé tout de suite. \\
+\textbf{Diapo 24} : le prix d'un portefeuille y est la «~moyenne pondérée par les poids~» des prix, et $\frac1N\sum P_i$ pour une part de fonds «~en proportions égales~». C'est exact si les poids sont des \textbf{quantités} ($\frac1N$ titre de chaque), pas si le fonds place la même \emph{somme} sur chaque titre.
+\end{source}
+\begin{piege}
+Même \textbf{loi de probabilité} ne veut pas dire mêmes \textbf{flux}. Dans deux états équiprobables, un titre qui paie 120 dans l'état 1 et 80 dans l'état 2 a la même loi que celui qui paie l'inverse, mais l'un ne remplace pas l'autre : l'AOA n'impose pas qu'ils aient le même prix (question 3).
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Équilibre et AOA : qui implique quoi ?}
+\begin{formule}
+\[ \text{équilibre}\ \Longrightarrow\ \text{AOA}\qquad\text{mais}\qquad \text{AOA}\ \not\Longrightarrow\ \text{équilibre} \]
+\end{formule}
+\begin{demo}
+\textbf{Équilibre $\Rightarrow$ AOA, par contraposée.} S'il existe un arbitrage, il ne coûte rien : quiconque préfère plus à moins veut le répéter sans limite. La demande du titre sous-coté et l'offre du titre sur-coté sont infinies ; elles ne peuvent pas être égalisées. Le marché n'est donc pas en équilibre.\\
+\textbf{Réciproque fausse, par contre-exemple.} Un cours reste affiché à 50 alors que l'équilibre est à 60 : les acheteurs sont \textbf{rationnés}, l'ajustement se fait par les quantités et non par le prix. Personne ne peut arbitrer, faute de trouver des titres : l'AOA est respectée, mais des agents ne peuvent pas échanger ce qu'ils veulent au prix coté.
+\end{demo}
+\textbf{Pourquoi c'est important :} l'AOA est une condition plus \emph{faible}, donc plus facile à défendre. Elle suffit souvent pour évaluer (modèle par arbitrage, options), mais ne donne que des prix \textbf{relatifs} : celui de $A$ \emph{sachant} ceux de $B$ et de $C$.
+
+%------------------------------------------------------------------
+\bloc{L'efficience : que contient un prix ?}
+\idee{Ce qui est prévisible est déjà dans le cours. Au-delà de sa hausse moyenne normale, seule une surprise le déplace.}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}lX@{}}
+\toprule
+Efficience allocative & l'argent va aux entreprises les plus productives\\
+Efficience opérationnelle & offre et demande se rencontrent à faible coût (transaction, intermédiation)\\
+Efficience informationnelle & les prix reflètent à tout instant toute l'information disponible et pertinente ; indispensable aux deux autres. C'est elle qu'on désigne par «~efficience~» (hypothèse EMH)\\
+\bottomrule
+\end{tabularx}
+\begin{formule}
+\[ \text{Valeur intrinsèque : }V_{i,0}=\sum_{t=1}^{T}\frac{D_{i,t}}{(1+r_i)^t}\qquad\qquad\text{dividende constant à l'infini : }V_{i,0}=\frac{D_i}{r_i} \]
+\end{formule}
+$D_{i,t}$ : coupons, puis coupon $+$ remboursement (obligation) ; dividendes espérés, puis dividende $+$ prix de revente (action). $r_i$ : rentabilité exigée, compte tenu du risque du titre $i$. Efficience : pas d'écart durable et significatif entre le prix et $V_{i,0}$.\\
+\textbf{Ce que suppose la définition de Fama (1965, 1970) :} information gratuite, coûts de transaction nuls, nombreux agents rationnels et concurrents. \textbf{Critère de Jensen (1978) :} il est impossible de réaliser des \textbf{profits anormaux} à partir de $I_t$, c'est-à-dire des profits supérieurs à ceux qu'on attend compte tenu du risque.
+\begin{formule}[title={LA MARCHE ALÉATOIRE}]
+\centering$\displaystyle P_t=\mu+P_{t-1}+u_t,\quad u_t\ \text{iid }N(0,1)\qquad\Longrightarrow\qquad E[P_{t+1}|I_t]=P_t+\mu,\qquad\text{martingale si }\mu=0$
+\end{formule}
+\begin{demo}
+À la date $t$, $P_t$ est connu et le choc $u_{t+1}$, indépendant de tout ce que contient $I_t$, a une espérance nulle : $E[P_{t+1}|I_t]=\mu+P_t+0$. Si $\mu=0$, la meilleure prévision du cours de demain est celui d'aujourd'hui : c'est la définition d'une \textbf{martingale}, $P_t=E[P_{t+1}|I_t]$.
+\end{demo}
+\begin{source}
+\textbf{Diapo 30} : «~les prix sont également aléatoires et iid~» est faux. Ce sont les \textbf{variations} $P_t-P_{t-1}=\mu+u_t$ qui sont iid. Les prix, eux, dépendent de $P_{t-1}$, et $Var(P_t|P_0)=t$ augmente avec l'horizon : ni indépendants, ni de même loi. La variance 1 de $u_t$ n'est qu'une normalisation.
+\end{source}
+\begin{piege}
+Efficient ne veut dire ni «~cours stable~», ni «~cours toujours juste après coup~», ni «~rentabilité nulle~». Cela veut dire : pas de gain \emph{anormal} prévisible avec l'information $I_t$.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Les trois formes d'efficience}
+\idee{Même définition, trois ensembles d'information emboîtés : plus $I_t$ est riche, plus l'exigence est forte.}
+\begin{minipage}[c]{.36\linewidth}\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize]
+\draw[bleu,line width=.9pt,fill=bleu!4] (0,0) rectangle (6,3.7);
+\draw[bleu,line width=.9pt,fill=bleu!10] (.35,.3) rectangle (5.65,2.85);
+\draw[bleu,line width=.9pt,fill=bleu!20] (.7,.55) rectangle (5.3,1.75);
+\node at (3,3.28){\textbf{FORTE} : $+$ information privée};
+\node at (3,2.3){\textbf{SEMI-FORTE} : $+$ information publique};
+\node at (3,1.15){\textbf{FAIBLE} : prix passés};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.62\linewidth}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{\hsize=.82\hsize}X>{\hsize=1.18\hsize}X@{}}
+\toprule
+\textbf{Forme} & \textbf{Rend inutile…} & \textbf{Comment on la teste}\\ \midrule
+Faible & l'analyse technique & les cours passés (autocorrélation) font-ils battre le marché ?\\
+Semi-forte & l'étude des seules informations publiées & études d'événements : rentabilités anormales \emph{après} une nouvelle ?\\
+Forte & le délit d'initié & rentabilités anormales \emph{avant} l'annonce, une fois la décision prise ?\\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\par\smallskip
+\textbf{Information publique :} bénéfices, projets d'investissement et de financement, dividendes. En forme semi-forte, le prix s'ajuste dès l'annonce : il est trop tard pour en profiter.
+\begin{demo}[title={DÉMONSTRATION · FORTE $\Rightarrow$ SEMI-FORTE $\Rightarrow$ FAIBLE}]
+Toute stratégie fondée sur les prix passés peut être menée par celui qui dispose aussi de l'information publique, et ainsi de suite. Si l'ensemble le plus riche ne permet aucun profit anormal, un ensemble plus pauvre n'en permet pas non plus. La réciproque est fausse : battre le marché avec une information privée n'empêche pas l'efficience semi-forte.
+\end{demo}
+\textbf{Le modèle du cours.} Un titre verse $X+x$ dans un an, puis rien. Tous sont rationnels et connaissent $X$ et le taux sans risque $r$ ; seuls les \textbf{initiés} connaissent $x$.\par\smallskip
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{.2\linewidth}XX@{}}
+\toprule
+ & \textbf{Initiés compétitifs} (forme forte) & \textbf{Initiés stratégiques} (forme semi-forte)\\ \midrule
+Prix en 0 & $P_0=\dfrac{X+x}{1+r}$ & $P_0=\dfrac{X+x_1}{1+r}$ : ordres fractionnés, $x=x_1+x_2$\\[6pt]
+Ce que les autres lisent & $x=P_0(1+r)-X$ : tout & $x_1=P_0(1+r)-X$ : une partie seulement\\
+Profit d'initié & aucun : personne n'achète plus cher ni ne vend moins cher que $P_0$ & possible, jusqu'à ce qu'une deuxième intervention révèle $x$\\
+\bottomrule
+\end{tabularx}
+\begin{exemple}
+$X=100$, $x=10$, $r=5$\pc. \textbf{Forme forte :} $P_0=\frac{110}{1{,}05}=104{,}76$ ; les autres en déduisent $104{,}76\times1{,}05-100=10$. \textbf{Ordres fractionnés}, $x_1=4$ : $P_0=\frac{104}{1{,}05}=99{,}05$. L'initié achète 99,05 un titre qui vaut 104,76, soit \textbf{5,71 de profit par titre}, jusqu'à la révélation complète.
+\end{exemple}
+
+%------------------------------------------------------------------
+\needspace{19\baselineskip}\bloc{L'efficience résiste-t-elle à la réalité ?}
+\idee{Les hypothèses de départ sont irréalistes, mais l'efficience peut survivre avec des hypothèses plus faibles.}
+\begin{minipage}[c]{.5\linewidth}
+\textbf{Trois arguments, de moins en moins restrictifs}
+\begin{enumerate}
+\item Tous les investisseurs sont rationnels et ont des anticipations homogènes.
+\item Certains sont irrationnels (biais psychologiques), mais leurs erreurs \textbf{ne sont pas corrélées} : elles se compensent.
+\item Leurs erreurs sont corrélées, mais des \textbf{arbitragistes} rationnels les exploitent et ramènent le prix.
+\end{enumerate}
+\smallskip
+\textbf{L'objection de Grossman et Stiglitz.} Si les prix reflétaient toujours toute l'information, personne ne paierait pour la chercher. Mais alors elle n'entrerait plus dans les prix : aucun équilibre n'est possible. Quand l'information \textbf{coûte}, les formes forte et semi-forte ne peuvent donc pas être parfaites.
+\end{minipage}\hfill
+\begin{minipage}[c]{.48\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=5.4cm,xmin=-130,xmax=42,ymin=-6,ymax=33,xlabel={jours autour de l'annonce},ylabel={rentabilité anormale cumulée},xtick={-120,-90,-60,-30,0,30},ytick={0,10,20,30}]
+\addplot[bleu,thick,mark=*,mark size=.8pt] coordinates {(-124,0)(-105,-.6)(-90,-1.2)(-80,-2)(-70,-1.2)(-60,-1.5)(-48,-2.8)(-40,-2.6)(-30,-.9)(-24,.2)(-20,1.4)(-15,2.7)(-12,3.2)(-10,4.1)(-8,5.2)(-5,6.7)(-3,9.1)(-2,10.7)(-1,13.2)};
+\addplot[bleu,thick,mark=*,mark size=.8pt] coordinates {(0,25.3)(1,26.7)(8,27.3)(15,27.5)(21,27.9)(25,27)(30,26.9)};
+\draw[gris,dashed] (axis cs:0,-6)--(axis cs:0,32);
+\node[font=\sffamily\scriptsize,align=right,anchor=east] at (axis cs:-14,11){hausse avant\\l'annonce};
+\node[font=\sffamily\scriptsize,align=right,anchor=east] at (axis cs:-4,21){saut le jour J};
+\node[font=\sffamily\scriptsize,align=center,anchor=north] at (axis cs:22,25){puis palier};
+\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Cibles d'OPA ; relevé à l'œil, diapo 37 (Keown et Pinkerton, 1981)}
+\end{minipage}
+
+%------------------------------------------------------------------
+\bloc{La liquidité et ses quatre dimensions}
+\idee{Un marché est liquide si l'on y échange facilement la quantité voulue, à un prix équitable (le prix de marché).}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}lXX@{}}
+\toprule
+\textbf{Dimension} & \textbf{Question posée} & \textbf{Mesure ou signe}\\ \midrule
+Profondeur & Y a-t-il des ordres à beaucoup de niveaux de prix ? & nombre de lignes remplies du carnet d'ordres\\
+Largeur & Y a-t-il beaucoup de titres à chaque niveau ? & quantités par ligne\\
+Élasticité & Un gros ordre déplace-t-il peu le prix ? & $\left|\Delta Q/\Delta P\right|$ élevé ; dépend des deux premières\\
+Résilience & Après un choc, le prix revient-il vite à l'équilibre ? & vitesse de retour\\
+\bottomrule
+\end{tabularx}
+\begin{exemple}[title={EXEMPLE CHIFFRÉ · DEMANDES EN CARNET (PRIX ACTUEL 50), PUIS VENTE DE 1000 TITRES}]
+\leavevmode\par\smallskip
+\begin{tabularx}{\linewidth}{@{}X*{5}{r}|rrr@{}}
+\textbf{Prix proposé à l'achat} & 50 & 49 & 48 & 47 & 46 & \textbf{exécutés} & \textbf{prix moyen} & \textbf{dernier prix}\\ \midrule
+(1) peu profond, étroit & 100 & 200 & 0 & 0 & 0 & 300 & 49,33 & 49, puis plus d'acheteur\\
+(2) profond, étroit & 100 & 200 & 320 & 280 & 250 & 1000 & 47,92 & 46\\
+(3) peu profond, large & 500 & 700 & 0 & 0 & 0 & 1000 & 49,50 & 49\\
+(4) profond, large & 500 & 500 & 700 & 600 & 1400 & 1000 & 49,50 & 49
+\end{tabularx}\par\smallskip
+En mesurant $\Delta P$ sur le \textbf{dernier prix payé}, (3) et (4) donnent $\left|\Delta Q/\Delta P\right|=\frac{1000}{1}=1000$ ; (2) donne $\frac{1000}{4}=250$. L'apport de la profondeur apparaît pour les très gros ordres : au-delà de 1200 titres, (3) n'a plus d'acheteur, (4) peut encore en absorber 2500.
+\end{exemple}
+\textbf{De quoi dépend la liquidité ?} Du flottant, des coûts de transaction, de l'organisation du marché (coûts d'accès, de traitement et d'exécution des ordres, type d'interaction entre agents, échelon de cotation ou \emph{tick}), du coût et de la nature de l'information.
+
+%------------------------------------------------------------------
+\bloc{Le marché parfait : un point de repère}
+\begin{formule}
+\[ \text{équilibre \textbf{compétitif}, donc AOA}\ +\ \text{efficience \textbf{semi-forte} au moins}\ +\ \text{liquidité \textbf{parfaite}}\ +\ \text{ventes à découvert \textbf{libres}} \]
+\end{formule}
+«~Parfaitement liquide~» signifie ici : pas de coûts de transaction, pas d'impôt qui traite différemment les composantes de la rentabilité (dividende et plus-value). Aucun marché réel ne remplit ces conditions. Le modèle sert à raisonner simplement, puis à mesurer ce que change chaque \textbf{imperfection}.
+
+%==================================================================
+\partie{QUESTIONS PROBABLES À L'EXAMEN · hypothèse : épreuve exigeante}
+
+\begin{examen}{Avec $B$ (prix 95, paie 100 dans tous les cas) et $C$ (prix 100, paie 120 ou 90), évaluez un titre $A$ qui paie 20 si $C$ vaut 120, et 0 sinon. $A$ cote 12 : montez l'arbitrage. Quel rôle joue la probabilité de hausse ?}
+$100\lambda_1+120\lambda_2=20$ et $100\lambda_1+90\lambda_2=0$ : $\lambda_2=\frac23$, $\lambda_1=-0{,}6$. $P_A=\frac23\times100-0{,}6\times95=\mathbf{9{,}67}$. Le signe négatif est normal : on \textbf{vend} 0,6 $B$, donc on emprunte.\\
+\textbf{Arbitrage} ($12>9{,}67$) : vendre $A$ ($+12$), acheter $\frac23C$ ($-66{,}67$), vendre $0{,}6\,B$ ($+57$). Gain immédiat : $2{,}33$. À l'échéance : état haut $80-60-20=0$ ; état bas $60-60-0=0$.\\
+\textbf{Probabilité :} elle n'apparaît nulle part. Elle joue déjà sur le prix de $C$ ; une fois ce prix connu, la duplication vaut état par état. Le résultat ne dépend pas non plus de l'aversion au risque.
+\end{examen}
+
+\begin{examen}{«~Un marché sans opportunité d'arbitrage est un marché en équilibre.~» Discutez.}
+\textbf{Faux ; c'est l'inverse qui est vrai.} Équilibre $\Rightarrow$ AOA : un arbitrage crée une demande et une offre illimitées, donc aucun prix n'égalise les deux.\\
+AOA sans équilibre : un cours bloqué à 50 quand l'équilibre est à 60. Avec les courbes du bloc 1, on demande 800 titres, on en offre 600 : 200 demandes restent insatisfaites. Aucun arbitrage n'est réalisable, car on ne trouve pas les titres. L'ajustement se fait par les quantités.\\
+\textbf{Ce qui fait la différence :} en tirer la conséquence. Un modèle fondé sur l'AOA demande moins d'hypothèses qu'un modèle d'équilibre, mais il ne donne que des prix relatifs.
+\end{examen}
+
+\begin{examen}{Deux états équiprobables. Le titre 1 paie 120 dans l'état 1 et 80 dans l'état 2 ; le titre 2 paie l'inverse. Ont-ils le même prix en AOA ? Que peut-on dire de la somme de leurs prix ?}
+Même loi, donc même espérance (100) et même variance. Mais les flux ne coïncident dans \textbf{aucun} état : ce ne sont pas des substituts parfaits, et l'AOA seule n'impose pas $P_1=P_2$.\\
+En revanche, le portefeuille des deux titres paie 200 dans tous les cas : il est sans risque. Donc $P_1+P_2=\frac{200}{1+r}$, soit $190{,}48$ pour $r=5$\pc.\\
+\textbf{Pour aller plus loin :} si l'état 1 est celui où toute l'économie va mal, le titre 1, qui paie alors 120, sert d'assurance et vaudra sans doute plus cher. Il faut un modèle d'\emph{équilibre} (MEDAF, fiche 12) pour le dire.
+\end{examen}
+
+\begin{examen}{«~Sur longue période, les actions montent en moyenne. Leur cours est donc en partie prévisible, et le marché n'est pas efficient.~» Critiquez, en vous appuyant sur la marche aléatoire.}
+Dans $P_t=\mu+P_{t-1}+u_t$ avec $\mu>0$, la hausse moyenne est prévisible : $E[P_{t+1}|I_t]=P_t+\mu$. Le cours n'est pas une martingale, mais le marché peut être efficient.\\
+Le critère porte sur les profits \textbf{anormaux}, au-delà de la rémunération du risque. Si $\mu$ correspond au gain exigé pour ce risque, l'empocher n'a rien d'anormal. L'efficience exige que l'écart à ce gain attendu, $u_{t+1}$, soit imprévisible.\\
+\textbf{Conséquence :} on ne peut tester l'efficience sans un modèle de la rentabilité \emph{normale}. Un rejet peut venir du marché ou du modèle. \hors{Hors cours : problème de l'hypothèse jointe}
+\end{examen}
+
+\begin{examen}{Commentez le graphique du bloc 6 (rentabilités anormales cumulées de sociétés visées par une OPA, offre publique d'achat). Que dit-il de chacune des formes d'efficience ?}
+\begin{enumerate}
+\item \textbf{Avant l'annonce}, la rentabilité anormale cumulée part d'environ $-3$ vers le jour $-45$ et atteint 13 la veille : près de la moitié du niveau final. Des agents ont acheté avant la nouvelle officielle (fuites, initiés, ou anticipation). C'est le test de la forme forte (bloc 5) : si la décision était déjà prise, l'information privée rapportait un gain anormal. \textbf{La forme forte est rejetée.}
+\item \textbf{Le jour J}, le cours saute encore de 12 points environ. L'information privée n'était donc pas entièrement dans le prix, ce qui \textbf{confirme} ce rejet.
+\item \textbf{Après}, la courbe est à peu près plate. Acheter une fois l'annonce connue ne rapporte plus rien d'anormal : résultat \textbf{compatible avec la forme semi-forte}.
+\end{enumerate}
+\textbf{Ce qui fait la différence :} écrire «~compatible avec~», non «~prouvé~», et ne rien conclure sur la forme faible, que ce graphique ne teste pas directement.
+\end{examen}
+
+\begin{examen}{Un titre verse $X+x$ dans un an, avec $X=100$, $x=10$, $r=5$\pc. Un seul initié connaît $x$. Pourquoi a-t-il intérêt à fractionner ses ordres ? Quelle hypothèse de l'efficience forte est alors violée ?}
+S'il intervient massivement, le prix monte à $\frac{110}{1{,}05}=104{,}76$ : les autres en déduisent $x=10$ et son avantage disparaît. S'il ne révèle que $x_1=4$, le prix est 99,05 et il gagne $104{,}76-99{,}05=5{,}71$ par titre acheté à ce prix.\\
+L'hypothèse violée est le comportement \textbf{compétitif} : l'initié tient compte de l'effet de ses ordres sur le prix. Le prix reste révélateur, mais \textbf{progressivement} : une deuxième intervention dévoile $x_2=6$. D'où le lien avec la liquidité : plus le marché absorbe d'ordres sans réagir, plus l'initié peut se cacher.
+\end{examen}
+
+\begin{examen}{«~Les investisseurs sont irrationnels, donc les marchés ne peuvent pas être efficients.~» Construisez une réponse en trois temps, puis donnez l'objection la plus sérieuse à l'efficience.}
+\textbf{(1)} L'irrationalité individuelle ne suffit pas : des erreurs non corrélées se compensent dans la demande globale. \textbf{(2)} Même corrélées, elles créent des opportunités que les arbitragistes exploitent, ce qui ramène le prix vers la valeur fondamentale. \textbf{(3)} Cet argument exige que l'arbitrage soit possible : ventes à découvert, faibles coûts, liquidité. Là où ces conditions manquent, l'écart peut durer.\\
+\textbf{L'objection la plus sérieuse} est celle de Grossman et Stiglitz, car elle vaut \emph{même si tous sont rationnels} : si l'information coûte et que le prix la révèle entièrement, personne ne la paie. Il doit donc rester assez d'inefficience pour rémunérer ceux qui cherchent.
+\end{examen}
+
+\begin{controle}[title={AVANT DE RENDRE SA COPIE}]
+Duplication vérifiée état par état \;·\; $\lambda$ négatif $=$ vente à découvert ou emprunt \;·\; sens de l'arbitrage : vendre le cher, acheter le clone \;·\; équilibre $\Rightarrow$ AOA, réciproque fausse \;·\; forme d'efficience toujours précisée, avec son $I_t$ \;·\; «~profit anormal~» $=$ ajusté du risque.
+\end{controle}
+\end{document}

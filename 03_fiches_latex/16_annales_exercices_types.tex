@@ -20,7 +20,7 @@ Revente d'un titre & W_m=\text{coupons capitalisés jusqu'en }m+P_m & richesse �
 %==================================================================
 \partie{PARTIE A · L'EXAMEN DU 5 JANVIER 2026, QUESTION PAR QUESTION}
 
-Ce sujet est l'exemple réel \textbf{le plus récent} du format. Ce n'est \textbf{pas un pronostic} : il montre le type et le niveau des questions, pas ce qui tombera. Il compte cinq questions ; ni barème ni durée n'y figurent.
+Ce sujet est le \textbf{seul exemple réel} dont on dispose. Ce n'est \textbf{pas un pronostic} : il montre le type et le niveau des questions, pas ce qui tombera. Il compte cinq questions ; ni barème ni durée n'y figurent.
 
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{\raggedright\arraybackslash}p{47mm}L>{\raggedright\arraybackslash}p{33mm}@{}}
@@ -59,10 +59,10 @@ La question III part des mêmes données que l'exercice 9 du TD (600\,000~€, 4
 \draw[-{Latex[length=2mm]},rouge,line width=.8pt] (4,-.48) to[out=205,in=-25] node[midway,below=1pt]{$\div(1+i_4)^4$, une seule fois, sur le total} (0,-.48);
 \end{tikzpicture}}
 \begin{piege}
-Écrire $F_1(1+i_1)^{-1}(1+r_1)^3+F_2(1+i_2)^{-2}(1+r_2)^2+\dots$ : on actualise $F_1$ sur 1 an alors qu'il est touché en 4. La VAN est \textbf{surestimée}. Avec $I=1000$, flux $200, 300, 300, 400$, $i_1=5$\pc, $x=10$\pc, $r_1=3$\pc, $y=10$\pc : formule juste $\mathbf{-34{,}32}$ (rejet) ; formule fausse $+65{,}54$ (accepté). L'erreur \textbf{inverse la décision}.
+Écrire $F_1(1+i_1)^{-1}(1+r_1)^3+F_2(1+i_2)^{-2}(1+r_2)^2+\dots$ : on actualise $F_1$ sur 1 an alors qu'il est touché en 4. La VAN est \textbf{surestimée}. Avec $I=1000$, flux $200, 300, 300, 400$, $i_1=5$\pc, $x=10$\pc, $r_1=3$\pc, $y=10$\pc : formule juste $\mathbf{-34{,}32}$ (rejet) ; formule fausse $+65{,}54$ (accepté). L'erreur inverse \textbf{ici} la décision. C'est la forme imprimée dans le cours (séances 1 et 2, p. 24), à corriger : fiche 15.
 \end{piege}
 \begin{validite}[title={CONVENTION À ÉCRIRE SUR LA COPIE}]
-Le corrigé lit $i_4$ comme un \textbf{taux d'échéance 4 ans}, appliqué aux 4 années, et $r_1$ comme un taux \textbf{bloqué} pendant tout le placement. Si l'on lisait des taux annuels successifs, comme à la question IV, le dénominateur serait $(1+i_1)(1+i_2)(1+i_3)(1+i_4)$.
+\textbf{À retenir :} la lecture du corrigé, car l'énoncé parle d'un taux « d'échéance 1 an ». $i_4$ est un taux d'échéance 4 ans, appliqué aux 4 années ; $r_1$ est bloqué pendant tout le placement.\\ \textbf{Autre lecture} (taux annuels successifs, comme à la question IV) : dénominateur $(1+i_1)(1+i_2)(1+i_3)(1+i_4)$ \emph{et} numérateur $F_1(1+r_1)(1+r_2)(1+r_3)+F_2(1+r_2)(1+r_3)+F_3(1+r_3)+F_4$. Sur les données du piège : $-0{,}31$, même décision.
 \end{validite}
 \begin{source}
 Corrigé, p. 1 : le flux $F_3$ est dit réinvesti « pendant deux ans ». Lire \textbf{un an} (de la fin de l'année 3 à la fin de l'année 4). La formule finale du corrigé est juste.
@@ -124,17 +124,17 @@ Corrigé, p. 3 : $i_2\approx15{,}55$\pc{} est une troncature ; l'arrondi est \te
 %------------------------------------------------------------------
 \bloc{Question IV : revendre une obligation, quel scénario préférer ?}
 \idee{La richesse à la revente a deux morceaux : les coupons replacés (taux \textbf{passés}) et le prix de revente (taux \textbf{futurs}).}
-\begin{examen}{Obligation de nominal 1000, émise et remboursée sans prime, 6 ans, coupon annuel 60. Taux annuels, scénario 1 : 4\pc, 5\pc, 6,5\pc, 5,5\pc, 4,5\pc, 3\pc{} (années 1 à 6) ; scénario 2 : 5\pc{} chaque année. L'acheteur revend à la fin de la 3\textsuperscript{e} année, juste après le 3\textsuperscript{e} coupon. Quel scénario lui est le plus favorable ? (Taux d'actualisation $=$ taux de capitalisation.)}
+\begin{examen}{Obligation de nominal 1000, émise et remboursée sans prime, 6 ans, coupon annuel 60. Taux annuels, scénario 1 : 4\pc, 5\pc, 6,5\pc, 5,5\pc, 4,5\pc, 3\pc{} (années 1 à 6) ; scénario 2 : 5\pc{} chaque année. L'acheteur \textbf{à l'émission} revend à la fin de la 3\textsuperscript{e} année, juste après le 3\textsuperscript{e} coupon. Quel scénario lui est le plus favorable ? (Taux d'actualisation $=$ taux de capitalisation.)}
 \[ P_3=\frac{60}{1+r_4}+\frac{60}{(1+r_4)(1+r_5)}+\frac{1060}{(1+r_4)(1+r_5)(1+r_6)}\qquad W_3=60(1+r_2)(1+r_3)+60(1+r_3)+60+P_3 \]
 \begin{tabularx}{\linewidth}{@{}Xrrrrrr@{}}
 \toprule
- & Coupon 1 & Coupon 2 & Coupon 3 & Revente $P_3$ & \textbf{Richesse} $W_3$ & Rendement $r^*$\\ \midrule
+ & Coupon 1 & Coupon 2 & Coupon 3 & Revente $P_3$ & \textbf{Richesse} $W_3$ & Rendement effectif $r^*$\\ \midrule
 Scénario 1 & 67,10 & 63,90 & 60,00 & 1044,76 & \textbf{1235,76} & 7,31\pc\\
 Scénario 2 & 66,15 & 63,00 & 60,00 & 1027,23 & \textbf{1216,38} & 6,75\pc\\
 \bottomrule
 \end{tabularx}\par\smallskip
 \textbf{Scénario 1}, avec 19,38 de plus. Les deux effets vont dans le même sens : $r_3=6{,}5\pc>5\pc$ améliore les coupons replacés ($+1{,}85$), et les taux des années 4 à 6, en moyenne 4,33\pc, relèvent le prix de revente ($+17{,}53$).\\
-\textbf{Ce qui fait la différence :} dire que le titre est acheté \textbf{1000 dans les deux cas} (aucune prime à l'émission), ce qui autorise à comparer les seules richesses ; puis donner $r^*$, défini par $1000(1+r^*)^3=W_3$.
+\textbf{Ce qui fait la différence :} dire que le titre est acheté \textbf{1000 dans les deux cas} (aucune prime à l'émission), ce qui autorise à comparer les seules richesses ; puis donner $r^*$, défini par $1000(1+r^*)^3=W_3$. Au pair, le taux actuariel à l'émission est de 6\pc{} (exercice 13) ; $r^*>6$\pc{} dans les deux cas : les deux scénarios sont favorables, le premier davantage. Le prix de 1000 est fixé à l'émission, avant que les taux ne baissent ; ce n'est pas la valeur du titre à 5\pc{} (1050,76).
 \end{examen}
 \coupure
 \begin{piege}
@@ -144,7 +144,7 @@ Scénario 2 & 66,15 & 63,00 & 60,00 & 1027,23 & \textbf{1216,38} & 6,75\pc\\
 \begin{exemple}[title={VARIANTE PLUS DURE}]
 \textbf{L'acheteur conserve finalement le titre jusqu'à l'échéance. La conclusion change-t-elle ? Répondre sans refaire tout le calcul.}\\
 Multiplier $P_3$ par $(1+r_4)(1+r_5)(1+r_6)$ redonne exactement les flux des années 4 à 6 capitalisés jusqu'en 6. Donc $W_6=W_3(1+r_4)(1+r_5)(1+r_6)$.\\
-Scénario 1 : $1235{,}76\times1{,}055\times1{,}045\times1{,}03=1403{,}27$. Scénario 2 : $1216{,}38\times1{,}05^3=\mathbf{1408{,}11}$. \textbf{Oui, elle s'inverse.} Sans revente, le risque de réalisation disparaît ; il ne reste que le réinvestissement, pénalisé par les taux bas des années 4 à 6.
+Scénario 1 : $1235{,}76\times1{,}055\times1{,}045\times1{,}03=1403{,}27$. Scénario 2 : $1216{,}38\times1{,}05^3=\mathbf{1408{,}11}$. \textbf{Oui, elle s'inverse.} Sans revente, le risque de réalisation disparaît ; il ne reste que le réinvestissement, pénalisé par les taux bas des années 5 et 6 (4,5 et 3\pc), malgré $r_4=5{,}5$\pc.
 \end{exemple}
 
 %------------------------------------------------------------------
@@ -155,7 +155,7 @@ Scénario 1 : $1235{,}76\times1{,}055\times1{,}045\times1{,}03=1403{,}27$. Scén
 \[ G=\frac{\sum_{k=1}^{n}k(k+1)\,C_k(1+i)^{-k}}{\sum_{k=1}^{n}C_k(1+i)^{-k}}=(1+i)^2\,\frac{P''(i)}{P(i)}>0\qquad(C_n\text{ inclut le remboursement}) \]
 \textbf{Pourquoi.} (1) La duration remplace la courbe par sa tangente : c'est un développement de Taylor à l'ordre 1, valable pour de \emph{petites} variations. La convexité ajoute l'ordre 2 :
 $\frac{\Delta P}{P}\approx-\frac{D}{1+i}\Delta i+\frac{G}{2(1+i)^2}(\Delta i)^2$.
-(2) Ce terme est toujours positif : à variation de taux égale, le porteur gagne plus à la baisse qu'il ne perd à la hausse. (3) À prix, taux et duration égaux, et pour un déplacement parallèle de la courbe, on préfère donc le titre le plus convexe.\\
+(2) Ce terme est positif pour une obligation à flux fixes : à variation de taux égale, le porteur gagne plus à la baisse qu'il ne perd à la hausse. (3) À prix, taux et duration égaux, et pour un déplacement parallèle de la courbe, on préfère donc le titre le plus convexe.\\
 \textbf{À joindre :} la courbe, sa tangente, et un exemple chiffré.
 \end{examen}
 \coupure
@@ -196,8 +196,8 @@ $C=\sum_{k=1}^{2}\frac{Y}{(1+i)^k}+\sum_{k=3}^{6}\frac{2Y}{(1+i)^k}+\sum_{k=7}^{
 \coupure
 \begin{source}
 \textbf{Exercice 2}, corrigé p. 2 : « $x=5000$ (à vérifier) » est \textbf{faux}. Avec 5000, la valeur actuelle des annuités serait $10\,659{,}46$~€ et non $10\,000$~€.\\
-\textbf{Exercice 1, question subsidiaire}, corrigé p. 1 : « pour quel $i$ la valeur au 1/1/2026 dépasse-t-elle 50 ? ». Le corrigé \emph{élève} la valeur de 2024 à la puissance $2+\frac{2}{12}$ ; il faut la \emph{multiplier} par $(1+i)^2$ (l'exposant $2+\frac2{12}$ correspond au 1/3/2026). Une fois l'inéquation corrigée, \textbf{aucun taux positif ou nul ne convient} : à $i=0$ la valeur est 45, la somme des flux, puis elle décroît.\\
-\emph{Preuve.} Pour $u=1+i\ge1$ : $V(u)=-100u^{11/4}+30u^{31/12}-15u^{23/12}+90u^{3/4}+40$ ; $V'(u)\le(-275+77{,}5+67{,}5)\,u^{7/4}<0$.
+\textbf{Exercice 1, question subsidiaire}, corrigé p. 1 : « pour quel $i$ la valeur au 1/1/2026 dépasse-t-elle 50 ? ». Le corrigé \emph{élève} la valeur de 2024 à la puissance $2+\frac{2}{12}$ ; il faut la \emph{multiplier} par $(1+i)^2$ (l'exposant $2+\frac2{12}$ correspond au 1/3/2026). Une fois l'inéquation corrigée, \textbf{aucun taux positif ou nul ne convient} : à $i=0$ la valeur est 45, la somme des flux, puis elle décroît. Il faudrait un taux négatif, inférieur à environ $-3{,}3$\pc.\\
+\emph{Preuve} (dans $V'$, on supprime le terme en $u^{11/12}$, négatif, et on majore les autres puissances par $u^{7/4}$). Pour $u=1+i\ge1$ : $V(u)=-100u^{11/4}+30u^{31/12}-15u^{23/12}+90u^{3/4}+40$ ; $V'(u)\le(-275+77{,}5+67{,}5)\,u^{7/4}<0$.
 \end{source}
 
 %------------------------------------------------------------------
@@ -258,7 +258,7 @@ Exercice 16 : traiter 2\pc{} et 5\pc{} en intérêts simples sur 2 ans donnerait
  & \textbf{Énoncé} & \textbf{Clé et résultat}\\ \midrule
 11 & Émission à 99\pc, coupon 5\pc, 8 ans, remboursement à 100\pc{} plus une prime $p$. Quelle prime pour un taux actuariel de 6\pc{} ? &
 $99=5\,\frac{1-1{,}06^{-8}}{0{,}06}+\frac{100+p}{1{,}06^8}\Rightarrow p=99\times1{,}06^8-5\,\frac{1{,}06^8-1}{0{,}06}-100=\mathbf{8{,}30}$\pc{} du nominal\\
-12 & Trois titres à 5 ans. T1 : prix 97, coupon 5,5\pc, amorti en tranches égales. T2 : prix 105, coupon 8\pc, in fine. T3 : zéro-coupon, prix 70. Lequel choisir selon le taux actuariel ? &
+12 & Trois titres à 5 ans. T1 : prix 97, coupon 5,5\pc, amorti en tranches égales. T2 : prix 105, coupon 8\pc, in fine, \textbf{coupon tout juste détaché}. T3 : zéro-coupon, prix 70. Lequel choisir selon le taux actuariel ? &
 Flux de T1 : coupon sur le capital \textbf{restant dû}, soit 25,5 ; 24,4 ; 23,3 ; 22,2 ; 21,1.\newline
 $x_1=6{,}66$\pc{} ; $x_2=6{,}79$\pc{} ; $x_3=\left(\frac{100}{70}\right)^{1/5}-1=\mathbf{7{,}39}$\pc. On retient \textbf{T3}, si l'on peut se passer de revenus avant l'échéance (limites : question 8).\\
 \bottomrule
@@ -268,7 +268,7 @@ $x_1=6{,}66$\pc{} ; $x_2=6{,}79$\pc{} ; $x_3=\left(\frac{100}{70}\right)^{1/5}-1
 Obligation de coupon $c$, nominal $N$, cotée et remboursée au pair. Juste après un détachement de coupon, notons $n$ le nombre d'années restantes. Le taux actuariel $r$ vérifie
 \[ N=\sum_{k=1}^{n}\frac{cN}{(1+r)^k}+\frac{N}{(1+r)^n}=cN\,\frac{1-(1+r)^{-n}}{r}+N(1+r)^{-n}. \]
 On regroupe les termes en $N$ : $N\left[1-(1+r)^{-n}\right]=cN\,\dfrac{1-(1+r)^{-n}}{r}$, soit $r\cdot\dfrac{1-(1+r)^{-n}}{r}=c\cdot\dfrac{1-(1+r)^{-n}}{r}$.\\[3pt]
-La fraction est la somme $\sum_{k=1}^{n}(1+r)^{-k}$, strictement positive : on simplifie, et il reste $r=c$. Le résultat ne dépend pas de $n$ ; il vaut donc à \textbf{toute} date de détachement tant que le titre cote au pair.
+($r\ne0$ : à taux nul, la valeur serait $N(1+nc)>N$.) La fraction est la somme $\sum_{k=1}^{n}(1+r)^{-k}$, strictement positive : on simplifie, et il reste $r=c$. Le résultat ne dépend pas de $n$ ; il vaut donc à \textbf{toute} date de détachement tant que le titre cote au pair.
 \end{demo}
 
 %------------------------------------------------------------------

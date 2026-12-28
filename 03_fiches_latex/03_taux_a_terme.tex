@@ -11,12 +11,12 @@ Position & f=r_2+\frac{T_1}{T_2-T_1}\,(r_2-r_1) & courbe croissante : $f>r_2$ ; 
 Prix & \frac{b_{T_1}}{b_{T_2}}=(1+f)^{T_2-T_1} & le rapport de deux facteurs d'actualisation
 \end{tabularx}
 \end{formule}
-{\footnotesize\color{gris}\textbf{Notations.} $r_1,r_2$ : taux zéro-coupon au comptant pour les durées $T_1<T_2$ ; $d=T_2-T_1$. Le cours de MF1 note le taux à terme $f_2(1)$, celui de maths fi $f_{a,b}$, avec $i_a,i_b$ pour les taux au comptant. La ligne « Position » est exacte en taux continus ; en taux annuels, le \emph{sens} reste vrai.}
+{\footnotesize\color{gris}\textbf{Notations.} $r_1,r_2$ : taux zéro-coupon au comptant pour les durées $T_1<T_2$ ; $d=T_2-T_1$. Le cours de MF1 note le taux à terme $f_2(1)$, celui de maths fi $f_{a,b}$, avec $i_a,i_b$ pour les taux au comptant. La ligne « Position » est exacte en taux continus ; en taux annuels, le \emph{sens} reste vrai ; en taux proportionnels, $f$ peut être légèrement sous $r_2$ quand la courbe monte très peu.}
 
 %------------------------------------------------------------------
 \bloc{Définition}
 \idee{Un taux au comptant s'applique dès aujourd'hui ; un taux à terme se fixe aujourd'hui pour une opération qui commencera plus tard.}
-\schema{Placer deux ans d'un coup, ou un an puis un an à terme : même résultat, sinon arbitrage.}{%
+\schema{Placer jusqu'en $T_2$ d'un coup, ou jusqu'en $T_1$ puis à terme : même résultat, sinon arbitrage.}{%
 \begin{tikzpicture}[x=4.2cm,y=1cm]
 \draw[fleche](-.05,0)--(2.35,0) node[right,font=\sffamily\scriptsize]{temps};
 \foreach \x/\l in {0/0,1/$T_1$,2/$T_2$}{\draw(\x,.08)--(\x,-.08);\node[below,font=\sffamily\footnotesize] at (\x,-.08){\l};}
@@ -44,7 +44,7 @@ Tout se passe comme si l'on prêtait $(1+r_1)^{T_1}$ en $T_1$ pour recevoir $(1+
 \toprule Convention & \textbf{Relation} & \textbf{Taux à terme}\\ \midrule
 \rule{0pt}{15pt}Taux annuels composés & $(1+f)^d=\dfrac{(1+r_2)^{T_2}}{(1+r_1)^{T_1}}$ & $f=\left[\dfrac{(1+r_2)^{T_2}}{(1+r_1)^{T_1}}\right]^{1/d}-1$\\[11pt]
 Taux continus & $e^{fd}=\dfrac{e^{r_2T_2}}{e^{r_1T_1}}$ & $f=\dfrac{r_2T_2-r_1T_1}{d}$\\[11pt]
-Proportionnels (moins d'un an) & $1+fd=\dfrac{1+r_2T_2}{1+r_1T_1}$ & $f=\dfrac1d\left[\dfrac{1+r_2T_2}{1+r_1T_1}-1\right]$\\[8pt]
+Proportionnels postcomptés & $1+fd=\dfrac{1+r_2T_2}{1+r_1T_1}$ & $f=\dfrac1d\left[\dfrac{1+r_2T_2}{1+r_1T_1}-1\right]$\\[8pt]
 \bottomrule
 \end{tabularx}
 \begin{exemple}
@@ -110,26 +110,26 @@ La moyenne est \textbf{géométrique} en taux annuels. Elle n'est arithmétique 
 « La courbe est croissante, donc les taux vont monter. » Conclusion abusive : une courbe croissante s'explique aussi par une \textbf{prime de terme} exigée par ceux qui prêtent à long terme, même si le marché attend des taux stables. \hors{Hors cours}
 \end{piege}
 \begin{validite}
-Pas de coûts de transaction, mêmes taux pour prêter et emprunter, même risque de crédit sur les deux échéances. Un taux à terme négatif correspond à $b_{T_2}>b_{T_1}$ : cela arrive quand la courbe est très inversée.
+Pas de coûts de transaction, mêmes taux pour prêter et emprunter, même risque de crédit sur les deux échéances. Un taux à terme négatif correspond à $b_{T_2}>b_{T_1}$ : cela arrive quand la courbe est très inversée, ou quand les taux au comptant sont eux-mêmes négatifs.
 \end{validite}
 
 %==================================================================
 \partie{QUESTIONS PROBABLES À L'EXAMEN · hypothèse : épreuve exigeante, centrée sur les obligations}
 
 \begin{examen}{Établissez, sans formule toute faite, la relation entre taux à terme et taux au comptant. Précisez les hypothèses.}
-Tableau de flux du bloc 2 : prêter sur $T_2$, emprunter le même montant sur $T_1$. Flux nul en 0, $-(1+r_1)^{T_1}$ en $T_1$, $+(1+r_2)^{T_2}$ en $T_2$. Le rendement de cette position sur $d$ périodes vaut $\frac{(1+r_2)^{T_2}}{(1+r_1)^{T_1}}$ ; par absence d'arbitrage, il égale $(1+f)^d$. Hypothèses : absence d'arbitrage, taux prêteur $=$ taux emprunteur, pas de défaut, taux zéro-coupon.
+Tableau de flux du bloc 2 : prêter sur $T_2$, emprunter le même montant sur $T_1$. Flux nul en 0, $-(1+r_1)^{T_1}$ en $T_1$, $+(1+r_2)^{T_2}$ en $T_2$. Le facteur de capitalisation de cette position sur $d$ périodes vaut $\frac{(1+r_2)^{T_2}}{(1+r_1)^{T_1}}$ ; par absence d'arbitrage, il égale $(1+f)^d$. Hypothèses : absence d'arbitrage, taux prêteur $=$ taux emprunteur, pas de défaut, taux zéro-coupon.
 \end{examen}
 
 \begin{examen}{Les taux ZC à 1 et 2 ans sont 5\pc{} et 5,514\pc. Une banque vous propose de prêter ou d'emprunter dans un an, pour un an, à 5,5\pc. Montrez comment gagner sans risque sur 1 million d'euros.}
 Taux implicite : $6{,}03$\pc{} $>5{,}5$\pc. Le taux de la banque est trop bas : on lui \textbf{emprunte} à terme et on \textbf{prête} à terme synthétiquement.\par\smallskip
 \begin{tabular}{@{}lrrr@{}}
 \toprule & 0 & 1 an & 2 ans\\ \midrule
-Prêter 1 M€ sur 2 ans à 5,514\pc & $-1\,000\,000$ & & $+1\,113\,317$\\
+Prêter 1 M€ sur 2 ans à 5,514\pc & $-1\,000\,000$ & & $+1\,113\,320$\\
 Emprunter 1 M€ sur 1 an à 5\pc & $+1\,000\,000$ & $-1\,050\,000$ &\\
 Emprunter à terme à 5,5\pc & & $+1\,050\,000$ & $-1\,107\,750$\\ \midrule
-\textbf{Total} & 0 & 0 & \textbf{$+5\,567$}\\ \bottomrule
+\textbf{Total} & 0 & 0 & \textbf{$+5\,570$}\\ \bottomrule
 \end{tabular}\par\smallskip
-\textbf{Ce qui fait la différence :} emprunter 1\,050\,000~€ à terme, et non 1\,000\,000~€, pour annuler le flux de l'année 1.
+\textbf{Ce qui fait la différence :} emprunter 1\,050\,000~€ à terme, et non 1\,000\,000~€, pour annuler le flux de l'année 1. Si la banque cotait plus de 6,03\pc, on ferait l'inverse : lui prêter à terme, emprunter sur 2 ans et prêter sur 1 an.
 \end{examen}
 
 \begin{examen}{Taux continus au comptant : 5,3\pc{} à 2 ans et 6,5\pc{} à 5 ans. Calculez le taux à terme entre 2 et 5 ans. Vérifiez avec les taux à terme annuels 6,5 ; 7,7 ; 7,7\pc.}
@@ -142,7 +142,7 @@ $3{,}6$\pc{} vient de la formule en taux continus, $\frac{0{,}75\times3{,}4-0{,}
 \end{examen}
 
 \begin{examen}{Le taux à 1 an est de 5\pc. Jusqu'où le taux ZC à 2 ans peut-il descendre sans que le taux à terme devienne négatif ? Que signifierait un taux à terme négatif ?}
-$f\ge0\iff(1+r_2)^2\ge1{,}05\iff r_2\ge\sqrt{1{,}05}-1=2{,}47$\pc. En dessous, $b_2>b_1$ : 1~€ dans deux ans vaudrait plus cher que 1~€ dans un an. Si l'on peut garder la monnaie sans coût, c'est un arbitrage : on finance 1~€ en 1 et on le conserve jusqu'en 2.
+$f\ge0\iff(1+r_2)^2\ge1{,}05\iff r_2\ge\sqrt{1{,}05}-1=2{,}47$\pc. En dessous, $b_2>b_1$ : 1~€ dans deux ans vaudrait plus cher que 1~€ dans un an. Si l'on peut garder la monnaie sans coût, c'est un arbitrage : on emprunte $b_2$ contre 1~€ à rendre en 2, on place $b_1$ pour recevoir 1~€ en 1, que l'on garde jusqu'en 2 pour rembourser. Gain immédiat et sans risque : $b_2-b_1>0$.
 \end{examen}
 
 \begin{examen}{Vrai ou faux : si la courbe des taux au comptant est croissante, la courbe des taux à terme l'est aussi.}
@@ -150,6 +150,6 @@ $f\ge0\iff(1+r_2)^2\ge1{,}05\iff r_2\ge\sqrt{1{,}05}-1=2{,}47$\pc. En dessous, $
 \end{examen}
 
 \begin{controle}[title={AVANT DE RENDRE SA COPIE}]
-Taux ZC et non actuariels \;·\; puissance $1/d$ \;·\; $r_2$ compris entre $r_1$ et $f$ \;·\; convention écrite (annuel, continu, proportionnel) \;·\; recomposer : $(1+r_1)^{T_1}(1+f)^d=(1+r_2)^{T_2}$.
+Taux ZC et non actuariels \;·\; puissance $1/d$ \;·\; $r_2$ compris entre $r_1$ et $f$ (taux annuels ou continus) \;·\; convention écrite (annuel, continu, proportionnel) \;·\; recomposer : $(1+r_1)^{T_1}(1+f)^d=(1+r_2)^{T_2}$.
 \end{controle}
 \end{document}

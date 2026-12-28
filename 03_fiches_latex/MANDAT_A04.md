@@ -16,3 +16,16 @@
 **Livrable** : `02_verifications/fiches/audit_XX.md` par fiche : `| # | Page/bloc | Gravité (CRITIQUE, IMPORTANTE, MINEURE) | Constat | Preuve ou calcul | Correction exacte proposée |`, puis verdict `VALIDÉE` ou `À CORRIGER`. CRITIQUE : un lecteur apprendrait une erreur ou perdrait des points. N'invente pas de défaut.
 
 **Réponse finale** (moins de 250 mots) : verdict par fiche, puis chaque constat CRITIQUE ou IMPORTANT en une ligne.
+
+---
+
+# Contre-vérification (second tour)
+
+Pour chaque fiche de ton lot, lis `02_verifications/fiches/audit_XX.md`, puis la source `.tex` actuelle et le PDF final.
+
+1. **Chaque constat** : corrigé, partiellement corrigé, non corrigé, ou refusé à bon droit ? Vérifie dans le texte, pas dans un compte rendu.
+2. **Régressions** : tout passage ajouté ou modifié est relu comme s'il était neuf (nombre recalculé en python3, démonstration refaite, renvoi à une autre fiche exact, notation cohérente).
+3. **Rendu** : regarde chaque page du PDF final à 95 dpi au moins (débordement, chevauchement, bloc coupé, page presque vide).
+4. **Confidentialité** : aucun nom d'enseignant, d'étudiant ou d'université (exception voulue : « Cours M.E.R.O. » en sous-titre de la fiche 00).
+
+Livrable : `02_verifications/fiches/contre_verification_<lot>.md`, avec un tableau `| Fiche | Constats | Corrigés | Restants | Nouveaux défauts |`, puis le détail des restants et des nouveaux (gravité, preuve, correction exacte), et un verdict par fiche : `VALIDÉE` (rien de critique ni d'important) ou `À CORRIGER`. Mêmes interdits que ci-dessus.

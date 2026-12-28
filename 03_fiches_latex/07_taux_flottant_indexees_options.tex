@@ -1,0 +1,248 @@
+\documentclass[10pt]{article}
+\usepackage{fiche}
+% Réserve de place stricte : saut de page seulement s'il reste moins de #1 (évite les grands blancs avant un \bloc)
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\newpage\fi}
+\begin{document}
+\fiche{07}{Taux flottant, indexées, clauses optionnelles}{Des coupons qui bougent, des options cachées : qui les détient, qui les paie, ce qu'elles font au prix}{Marchés Financiers 1}
+
+\begin{formule}[title={L'ESSENTIEL EN CINQ LIGNES}]\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries}l>{$}l<{$}X@{}}
+Taux flottant & \text{taux nominal}_t=\text{référence}_t+\text{marge} & le coupon suit le marché, donc le \textbf{prix} reste proche du nominal\\
+Indexée & \text{flux}_t=\text{flux de base}\times I_t/I_0 & $I$ : indice ; OATi : coupon \emph{et} capital suivent les prix\\
+Callable & V=V_{\text{classique}}-\text{call} & option à l'\textbf{émetteur}, qui la paie par un coupon plus élevé\\
+Putable & V=V_{\text{classique}}+\text{put} & option au \textbf{porteur}, qui la paie par un coupon plus faible\\
+Convertible & V=V_{\text{obligation nue}}+\text{option} & option au \textbf{porteur} : échanger le titre contre des actions
+\end{tabularx}
+\end{formule}
+{\footnotesize\color{gris}\textbf{Notations.} Celles de la fiche 01 : nominal $V_n$, taux facial $k$, taux exigé $r$, $a_T(r)=\frac{1-(1+r)^{-T}}{r}$. $\rho_t$ : taux de référence de la période $t$ ; $m$ : marge fixée à l'émission ; $s$ : spread exigé par le marché ; $K$ : prix de remboursement anticipé.}
+
+%------------------------------------------------------------------
+\bloc{Les obligations à taux flottant}
+\idee{Le coupon n'est pas fixé d'avance : il se recale régulièrement sur le marché.}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}lXX@{}}
+\toprule & \textbf{Taux révisable} & \textbf{Taux variable}\\ \midrule
+Référence du coupon versé en $t$ & conditions de taux en \textbf{$t-1$} & conditions de taux en \textbf{$t$}\\
+Coupon connu… & au \textbf{début} de la période & à la \textbf{fin} de la période\\
+\bottomrule
+\end{tabularx}\par\smallskip
+\begin{itemize}
+\item \textbf{Références} : marché monétaire (EURIBOR, LIBOR, EONIA) ou marché obligataire (un TEC : l'OAT TEC 10, par exemple). \hors{Hors cours : l'EONIA a été remplacé par l'€STR, et le LIBOR n'est plus publié}
+\item \textbf{Marge} : fixée \textbf{une fois pour toutes} à l'émission ; elle dépend de la note de l'émetteur.
+\end{itemize}
+
+%------------------------------------------------------------------
+\bloc{Pourquoi leur prix fluctue peu}
+\idee{Un titre à taux fixe absorbe la hausse des taux par son prix ; un titre à taux flottant l'absorbe par son coupon.}
+\begin{formule}
+\[ \text{À une date de coupon, si }m=s:\quad V=V_n\qquad\qquad\text{Entre deux dates (révisable) :}\quad S=\frac{1-\tau}{1+r} \]
+{\footnotesize $1-\tau$ : temps restant jusqu'à la prochaine révision, en fraction d'année.}
+\end{formule}
+\begin{demo}[title={DÉMONSTRATION · LE PRIX REVIENT AU PAIR}]\hors{Hors cours : le cours affirme le résultat sans le démontrer}
+Titre à taux révisable, coupon annuel. Notons $V_t$ sa valeur en $t$, juste après le coupon. À l'échéance, on reçoit $V_n$ : posons $V_T=V_n$. Supposons $V_t=V_n$, quels que soient les taux qui prévaudront en $t$. En $t-1$, le taux $\rho_t$ vient d'être fixé et tout est connu à un an :
+\[ V_{t-1}=\frac{V_n(\rho_t+m)+V_n}{1+\rho_t+s}=V_n\,\frac{1+\rho_t+m}{1+\rho_t+s}=V_n\quad\text{si }m=s\text{ à chaque date} \]
+De proche en proche, $V_{T-1}=V_{T-2}=\dots=V_0=V_n$. Le taux du coupon et le taux d'actualisation bougent ensemble : ils se simplifient, \textbf{sans prévoir les taux futurs}.
+\end{demo}
+\begin{demo}[title={DÉMONSTRATION · SENSIBILITÉ JUSQU'À LA PROCHAINE RÉVISION}]\hors{Hors cours}
+Entre deux dates, le prochain coupon $c_1$ est déjà fixé, et le titre vaudra $V_n$ juste après. C'est un \textbf{flux unique} $V_n+c_1$ dans $1-\tau$ année : $V_\tau=\frac{V_n+c_1}{(1+r)^{1-\tau}}$. Sa duration est $1-\tau$, sa sensibilité $\frac{1-\tau}{1+r}$, \textbf{quelle que soit l'échéance finale}.
+\end{demo}
+\begin{minipage}[c]{.5\linewidth}
+\begin{exemple}
+Coupon de 5\pc{} fixé aujourd'hui, prochaine révision dans un an. Les taux passent aussitôt de 5 à 6\pc.\\
+\textbf{Flottant} : $\frac{105}{1{,}06}=99{,}06$, soit $-0{,}94$\pc.\\
+\textbf{Taux fixe 5\pc, 10 ans} : $92{,}64$, soit $-7{,}36$\pc.\\
+Le flottant réagit comme un titre à \textbf{un} an (le titre court C de la diapo 37), même s'il lui reste dix ans à courir.
+\end{exemple}
+\end{minipage}\hfill
+\begin{minipage}[c]{.48\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=4.5cm,xmin=2,xmax=9.3,ymin=70,ymax=130,xlabel={taux de marché juste après la fixation (\%)},ylabel={prix},xtick={2,3,...,9},ytick={70,80,...,130},legend style={at={(1,1.02)},anchor=north east}]
+\addplot[rouge,very thick,densely dashed,domain=2.2:9,samples=50]{5*(1-(1+x/100)^(-10))/(x/100)+100*(1+x/100)^(-10)};\addlegendentry{taux fixe, 10 ans}
+\addplot[bleu,very thick,domain=2.2:9,samples=20]{105/(1+x/100)};\addlegendentry{taux révisable, 10 ans}
+\fill[encre](axis cs:5,100)circle(2pt);
+\end{axis}\end{tikzpicture}
+\end{minipage}
+\begin{piege}[title={PIÈGE · LE RISQUE DE CRÉDIT, LUI, RESTE ENTIER}]
+La marge $m$ est figée. Si le spread exigé $s$ augmente, le même calcul à rebours donne, pour une référence $\rho$ constante :
+\[ V-V_n=(m-s)\,V_n\,a_T(\rho+s)\qquad\text{\hors{Hors cours}} \]
+5 ans, $\rho=3\pc$, $m=0{,}5\pc$, $s$ passe de 0,5 à 2\pc{} : $V=100-1{,}5\times a_5(5\pc)=93{,}51$. C'est \textbf{exactement} la perte d'un titre à taux fixe de coupon 3,5\pc. «~Flottant~» veut dire peu sensible aux \emph{taux}, pas au \emph{spread}.
+\end{piege}
+\begin{validite}
+Référence égale au taux de la période du coupon (Euribor 12 mois pour un coupon annuel), marge égale au spread exigé jusqu'à l'échéance, ni plancher ni plafond de coupon. Avec une référence longue comme un TEC, le prix n'est plus exactement le pair. À taux \emph{variable}, le coupon suit le marché jusqu'à son paiement : l'effet résiduel d'un déplacement parallèle est encore plus faible. \hors{Hors cours}
+\end{validite}
+
+%------------------------------------------------------------------
+\bloc{Taux fixe ou taux variable ?}
+\idee{Le prêteur veut un taux qui suivra la hausse ; l'emprunteur veut l'éviter. Leurs choix sont opposés.}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}lXX@{}}
+\toprule Anticipation & \textbf{Investisseur (prêteur)} & \textbf{Émetteur (emprunteur)}\\ \midrule
+Hausse des taux & taux \textbf{variable} : ses coupons monteront, son prix tiendra & taux \textbf{fixe} : il verrouille son coût\\
+Baisse des taux & taux \textbf{fixe} : il garde son coupon, son prix montera & taux \textbf{variable} : son coût baissera\\
+\bottomrule
+\end{tabularx}\par\smallskip
+Le choix dépend aussi du risque que l'on accepte : revenu connu et prix incertain (fixe), ou revenu incertain et prix stable (variable).
+\begin{piege}
+Anticiper une hausse ne suffit pas : il faut une hausse \textbf{supérieure à celle déjà inscrite dans la courbe}. Fixe 2 ans à $y_2$ contre révisable à $r_1$ puis $x$, coupons replacés à $x$ : égalité si $y_2(1+x)+1+y_2=r_1(1+x)+1+x$, soit
+\[ x=\frac{1+y_2}{1+r_1-y_2}-1=\frac{1{,}055}{0{,}995}-1=6{,}03\pc\qquad(r_1=5\pc,\ y_2=5{,}5\pc) \]
+C'est le \textbf{taux à terme implicite} de la fiche 03.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Les obligations indexées}
+\idee{Le coupon, et parfois le capital, suivent une variable économique : inflation, or, indice boursier, action de l'émetteur, panier d'actions.}
+\begin{formule}
+\[ \text{OATi : }\quad \text{coupon}_t=k\times V_n\,\frac{I_t}{I_0},\qquad V_r=V_n\,\frac{I_T}{I_0}\qquad\text{($I$ : indice des prix)} \]
+\end{formule}
+\begin{exemple}
+$V_n=1000$, $k=1\pc$, inflation 2\pc{} par an, 3 ans. Coupons : $10{,}20$ ; $10{,}40$ ; $10{,}61$. Remboursement : $1000\times1{,}02^3=1061{,}21$.
+\end{exemple}
+\begin{demo}[title={DÉMONSTRATION · C'EST LE TAUX RÉEL QUI COMPTE}]\hors{Hors cours}
+Inflation constante $i$, taux nominal exigé $r$ : $V=\sum_t\frac{kV_n(1+i)^t}{(1+r)^t}+\frac{V_n(1+i)^T}{(1+r)^T}=\sum_t\frac{kV_n}{(1+r_{\text{réel}})^t}+\frac{V_n}{(1+r_{\text{réel}})^T}$ avec $1+r_{\text{réel}}=\frac{1+r}{1+i}$, le \textbf{taux réel}.\\
+10 ans, $k=1\pc$. Inflation de 2 à 3\pc, taux nominal de 3,02 à 4,03\pc{} : le taux réel reste à 1\pc, l'OATi reste à 1000, un titre classique au pair (3,02\pc) perd 8,2\pc. Mais si le taux réel passe de 1 à 1,5\pc, l'OATi tombe à 953,89.
+\end{demo}
+
+%------------------------------------------------------------------
+\bloc{La clause de rachat en bourse}
+\idee{L'émetteur achète ses propres titres sur le marché, au prix du marché, au lieu de les rembourser au prix prévu.}
+\textbf{Quand ?} Dès que le prix de marché est inférieur au prix de remboursement, donc, pour un titre remboursé au pair, quand les taux sont montés au-dessus du taux facial ($r>k$, fiche 01).
+\begin{exemple}
+10 ans, 6\pc, remboursée au pair ; le marché passe à 7\pc. Rachat à $92{,}98$ au lieu de 100 : plus-value de $7{,}02$ par titre. L'intérêt de la constater dépend notamment de la fiscalité.
+\end{exemple}
+\begin{piege}
+Ne pas confondre avec le remboursement anticipé. Rachat en bourse : au \textbf{prix du marché}, sur une partie des titres, avec des porteurs qui acceptent de vendre ; utile si les taux \textbf{montent}. Remboursement anticipé : à un \textbf{prix fixé d'avance}, imposé au porteur ; utile à l'émetteur si les taux \textbf{baissent}.
+\end{piege}
+
+%------------------------------------------------------------------
+\needspace{17\baselineskip}
+\bloc{Remboursement anticipé : callable et putable}
+\idee{Une option est cachée dans l'obligation. Celui qui la détient l'exerce contre l'autre ; il doit donc la payer.}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}lXX@{}}
+\toprule & \textbf{Callable} (au gré de l'émetteur) & \textbf{Putable} (au gré du souscripteur)\\ \midrule
+Option contenue & un \textbf{call} : racheter le titre à $K$ & un \textbf{put} : revendre le titre à $K$\\
+Exercée quand & les taux \textbf{baissent} ($V>K$) : l'émetteur se refinance moins cher & les taux \textbf{montent} ou la signature se dégrade ($V<K$) : le porteur récupère $K$ et replace mieux\\
+Prix de la clause & coupon \textbf{plus élevé}, ou prix d'émission plus bas & coupon \textbf{plus faible}, ou prix d'émission plus haut\\
+Décomposition & $V=V_{\text{classique}}-\text{call}$ & $V=V_{\text{classique}}+\text{put}$\\
+\bottomrule
+\end{tabularx}\par\smallskip
+Option \textbf{européenne} : exerçable à une seule date. \textbf{Américaine} : à tout moment jusqu'à son terme.
+\begin{demo}
+Le jour de l'exercice, l'émetteur d'un callable verse le moins cher des deux : $\min(V;K)={V-\max(V-K;0)}$, soit l'obligation classique moins un call. Le porteur d'un putable prend le mieux des deux : $\max(V;K)={V+\max(K-V;0)}$, soit l'obligation classique plus un put. Deux portefeuilles qui ont les mêmes flux ont le même prix (absence d'arbitrage) : la décomposition vaut donc aussi \textbf{avant} l'exercice.
+\end{demo}
+\begin{minipage}[t]{.49\linewidth}\centering
+{\sffamily\bfseries\footnotesize Le jour de l'exercice (9 ans restants)}\par
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=5cm,xmin=1,xmax=11.6,ymin=70,ymax=142,xlabel={taux de marché (\%)},ylabel={prix},xtick={2,4,6,8,10},ytick={70,80,...,140},legend style={at={(1,1.03)},anchor=north east}]
+\addplot[gris,thick,densely dotted,domain=1.8:11,samples=60]{6*(1-(1+x/100)^(-9))/(x/100)+100*(1+x/100)^(-9)};\addlegendentry{classique}
+\addplot[bleu,very thick,domain=1.8:11,samples=93]{min(100,6*(1-(1+x/100)^(-9))/(x/100)+100*(1+x/100)^(-9))};\addlegendentry{callable $=\min(V;100)$}
+\addplot[rouge,very thick,dashed,domain=1.8:11,samples=93]{max(100,6*(1-(1+x/100)^(-9))/(x/100)+100*(1+x/100)^(-9))};\addlegendentry{putable $=\max(V;100)$}
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\centering
+{\sffamily\bfseries\footnotesize Un an avant l'exercice (10 ans restants)}\par
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=5cm,xmin=1,xmax=11.6,ymin=70,ymax=142,xlabel={taux de marché (\%)},ylabel={prix},xtick={2,4,6,8,10},ytick={70,80,...,140},legend style={at={(1,1.03)},anchor=north east},restrict x to domain=1.5:11]
+\addplot[gris,thick,densely dotted,domain=1.8:11,samples=60]{6*(1-(1+x/100)^(-10))/(x/100)+100*(1+x/100)^(-10)};\addlegendentry{classique}
+\addplot[bleu,very thick] coordinates{(1.00,104.95)(1.25,104.69)(1.50,104.43)(1.75,104.17)(2.00,103.91)(2.25,103.64)(2.50,103.38)(2.75,103.10)(3.00,102.82)(3.25,102.52)(3.50,102.20)(3.75,101.85)(4.00,101.47)(4.25,101.04)(4.50,100.57)(4.75,100.03)(5.00,99.42)(5.25,98.73)(5.50,97.96)(5.75,97.10)(6.00,96.16)(6.25,95.13)(6.50,94.02)(6.75,92.84)(7.00,91.60)(7.25,90.30)(7.50,88.96)(7.75,87.60)(8.00,86.21)(8.25,84.82)(8.50,83.43)(8.75,82.05)(9.00,80.68)(9.25,79.33)(9.50,78.00)(9.75,76.69)(10.00,75.41)(10.25,74.16)(10.50,72.93)(10.75,71.73)(11.00,70.55)(11.25,69.40)(11.50,68.28)(11.75,67.18)(12.00,66.10)};\addlegendentry{callable}
+\addplot[rouge,very thick,dashed] coordinates{(1.00,147.36)(1.25,144.39)(1.50,141.50)(1.75,138.69)(2.00,135.94)(2.25,133.27)(2.50,130.67)(2.75,128.14)(3.00,125.69)(3.25,123.31)(3.50,121.01)(3.75,118.80)(4.00,116.68)(4.25,114.65)(4.50,112.74)(4.75,110.94)(5.00,109.26)(5.25,107.70)(5.50,106.28)(5.75,104.99)(6.00,103.84)(6.25,102.82)(6.50,101.91)(6.75,101.13)(7.00,100.45)(7.25,99.86)(7.50,99.35)(7.75,98.90)(8.00,98.52)(8.25,98.17)(8.50,97.86)(8.75,97.58)(9.00,97.32)(9.25,97.07)(9.50,96.83)(9.75,96.60)(10.00,96.37)(10.25,96.15)(10.50,95.93)(10.75,95.71)(11.00,95.50)(11.25,95.28)(11.50,95.07)(11.75,94.85)(12.00,94.64)};\addlegendentry{putable}
+\end{axis}\end{tikzpicture}
+\end{minipage}
+{\sffamily\footnotesize\color{gris}Coupon 6\pc, $K=100$. À droite, modèle simple \hors{Hors cours} : courbe plate au taux $r$ ; option exerçable une fois, dans un an, après le coupon ; taux dans un an $\tilde r$ gaussien, d'écart-type 1,5 point, centré de façon à redonner le prix de l'obligation classique. Callable $=\left(6+\E[\min(V_9(\tilde r);100)]\right)/(1+r)$, donc au plus $106/(1+r)$ ; putable : $\max$ au lieu de $\min$.\par}
+\smallskip
+\begin{minipage}[c]{.56\linewidth}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule \textbf{À $r=5\pc$, un an avant} & \textbf{Prix} & \textbf{Sensib.} & \textbf{Convexité}\\ \midrule
+Classique & 107,72 & 7,5 & $+72$\\
+Callable & 99,42 & 2,7 & \textcolor{rouge}{$\mathbf{-121}$}\\
+Putable & 109,26 & 5,9 & $+183$\\
+\bottomrule
+\end{tabularx}\par{\sffamily\footnotesize\color{gris}Mesures obtenues en déplaçant le taux de $\pm1$ point.}
+\end{minipage}\hfill
+\begin{minipage}[c]{.42\linewidth}
+\textbf{Lecture.} Taux bas : le callable \textbf{plafonne} près de $K$, il sera remboursé. Taux hauts : le putable a un \textbf{plancher}. De l'autre côté, là où l'option ne vaut plus rien, chacun rejoint l'obligation classique.
+\end{minipage}
+\begin{demo}[title={DÉMONSTRATION · LA CONVEXITÉ NÉGATIVE DU CALLABLE}]\hors{Hors cours}
+Le jour de l'exercice, soit $\bar r$ le taux tel que $V(\bar r)=K$. À gauche de $\bar r$, le prix est constant : pente nulle. À droite, il suit $V$ : pente $V'(\bar r)<0$. La pente \textbf{diminue} en traversant $\bar r$ : la courbe est concave à cet endroit. Avant l'exercice, l'incertitude arrondit cet angle, mais la zone concave subsiste (tableau). Le porteur a vendu une option : il gagne beaucoup moins qu'avec un titre classique si les taux baissent et, s'ils montent beaucoup, il perd presque autant.
+\end{demo}
+\begin{piege}
+\textbf{Deux compensations à ne pas mélanger.} À l'\emph{émission}, celui qui \textbf{reçoit} l'option la paie, par le coupon ou par le prix (diapo 29). À l'\emph{exercice}, la partie qui \textbf{demande} le remboursement verse une pénalité à celle qui le subit (diapo 9) : $K$ est alors supérieur au pair pour un callable, inférieur pour un putable.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Convertibles et OBSA : une option sur l'action}
+\idee{Le porteur prête à l'entreprise et garde un droit sur la hausse de son action. Il accepte un coupon plus faible.}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}lXX@{}}
+\toprule & \textbf{Obligation convertible} & \textbf{OBSA}\\ \midrule
+Composition & un seul titre hybride & obligation classique $+$ bon de souscription d'actions (BSA), une \textbf{option d'achat}\\
+Option détachable ? & non & oui : le BSA se négocie à part après l'émission\\
+À l'exercice \hors{Hors cours} & l'obligation \textbf{disparaît} contre des actions & l'obligation \textbf{subsiste} ; le porteur paie les actions\\
+\bottomrule
+\end{tabularx}\par\smallskip
+\textbf{Si l'action chute}, le porteur est protégé : son titre se comporte comme une obligation classique. La conversion peut être permise à tout instant ou à des dates fixées par le contrat.\par
+\begin{minipage}[c]{.54\linewidth}
+\begin{formule}
+\[ \text{À l'échéance : }\quad\max(V_r\,;\,n\,A_T)=V_r+n\,\max\!\left(A_T-\tfrac{V_r}{n};0\right) \]
+{\footnotesize $n$ : nombre d'actions par obligation ; $A_T$ : cours de l'action.}
+\end{formule}
+\begin{exemple}
+1000~€, 5 ans, coupon 3\pc, convertible en 20 actions ; un titre classique de même signature rapporte 6\pc.\\
+\textbf{Obligation nue} : $1000-30\,a_5(6\pc)=873{,}63$. Émise au pair, l'\textbf{option} est donc payée $126{,}37$ : c'est la valeur actuelle des 30~€ de coupon abandonnés chaque année.\\
+\textbf{Conversion} rentable si l'action dépasse 50~€. À 65~€ : 1300 ; à 30~€ : on garde 1000.
+\end{exemple}
+\end{minipage}\hfill
+\begin{minipage}[c]{.44\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=5cm,xmin=0,xmax=84,ymin=0,ymax=1750,xlabel={cours de l'action à l'échéance (€)},ylabel={valeur (€)},xtick={0,25,50,75},ytick={500,1000,1500},legend style={at={(.02,1.02)},anchor=north west}]
+\addplot[bleu,very thick] coordinates{(0,1000)(50,1000)(80,1600)};\addlegendentry{convertible}
+\addplot[gris,thick,densely dashed] coordinates{(0,0)(50,1000)};\addlegendentry{20 actions}
+\addplot[rouge,thick,dotted] coordinates{(50,1000)(80,1000)};\addlegendentry{obligation classique}
+\draw[gris,dotted](axis cs:50,0)--(axis cs:50,1000);
+\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Hors défaut de l'émetteur}
+\end{minipage}
+\begin{piege}
+«~La convertible ne peut pas perdre.~» Le plancher est l'\textbf{obligation nue}, et il bouge : il baisse si les taux ou le spread montent. Or une chute de l'action s'accompagne souvent d'un spread plus élevé. À 8\pc{} au lieu de 6\pc, l'obligation nue ci-dessus tombe à 800,36.
+\end{piege}
+
+%==================================================================
+\partie{QUESTIONS PROBABLES À L'EXAMEN · hypothèse : épreuve exigeante, centrée sur les obligations}
+
+\begin{examen}{Pourquoi le prix d'une obligation à taux révisable varie-t-il peu ? Démontrez-le, puis calculez l'effet d'une hausse de 4 à 5\pc{} quatre mois avant la révision (coupon en cours : 4). Comparez à un titre à taux fixe 4\pc{} de 10 ans.}
+Démonstration par récurrence du bloc 2 : $V_{t-1}=V_n\frac{1+\rho_t+m}{1+\rho_t+s}=V_n$. Entre deux dates, un seul flux compte : 104 dans $\frac13$ d'année.\\
+\rule{0pt}{13pt}$\frac{104}{1{,}04^{1/3}}=102{,}65$ devient $\frac{104}{1{,}05^{1/3}}=102{,}32$, soit $-0{,}32\pc$ (sensibilité $\frac{1/3}{1{,}04}=0{,}32$). Le titre à taux fixe perd $7{,}72\pc$.\\[3pt]
+\textbf{Ce qui fait la différence :} préciser que c'est vrai pour le risque de taux, pas pour le spread, puisque la marge est figée.
+\end{examen}
+
+\begin{examen}{Le taux à 1 an est de 5\pc{} et le titre 2 ans au pair offre 5,5\pc. Vous prévoyez un taux à 1 an de 5,8\pc{} dans un an. «~Les taux vont monter, je choisis donc le révisable.~» Êtes-vous d'accord ?}
+\textbf{Non.} Pour 100~€, coupons replacés à 5,8\pc{} : fixe, $5{,}5\times1{,}058+105{,}5=111{,}32$ ; révisable, $5\times1{,}058+105{,}8=111{,}09$. Le fixe gagne, malgré une hausse de 0,8 point.\\
+Le seuil est $\frac{1{,}055}{0{,}995}-1=6{,}03\pc$, le taux à terme implicite. On compare son anticipation \textbf{au taux à terme}, pas au taux d'aujourd'hui.
+\end{examen}
+
+\begin{examen}{Un émetteur a émis un titre callable à 10 ans, coupon 6\pc, remboursable à 102 à une seule date, dans 3 ans. Ce jour-là, le taux est de 4\pc. Que fait-il ? À partir de quel taux exerce-t-il ? Le porteur, lui, a-t-il fait une bonne affaire ?}
+\textbf{Il exerce.} Les 7 années restantes valent $100+2\,a_7(4\pc)=112{,}00$ ; il les rachète 102 : gain de 10,00, soit 2 par an pendant 7 ans ($12{,}00$) moins la pénalité de 2. Seuil : $V_7(r)=102$, soit $r=5{,}65\pc$, et non 6\pc : la pénalité retarde l'exercice. Si l'option restait exerçable ensuite (américaine), le seuil serait plus bas encore : attendre garde une valeur.\\[3pt]
+\textbf{Le porteur} affiche un beau taux sur 3 ans ($100=\frac{6}{1+r}+\frac{6}{(1+r)^2}+\frac{108}{(1+r)^3}$, soit $6{,}62\pc$).\\[3pt] Mais il doit replacer 102 à 4\pc. Sur 10 ans, avec des coupons replacés à 4\pc, il obtient $4{,}74\pc$ par an, contre $5{,}58\pc$ sans rappel. Le rappel survient justement quand il est difficile de bien replacer.
+\end{examen}
+
+\begin{examen}{Un émetteur rachète 92,98 en bourse une dette de 100 à 10 ans et 6\pc, alors que le taux est de 7\pc. «~Il crée 7,02 de valeur par titre.~» Discutez.}
+Le gain comptable existe : 7,02 de moins à rembourser. Mais, \textbf{hors impôts et frais, la valeur créée est nulle}. S'il emprunte $92{,}98$ à 7\pc{} pour racheter, il peut servir cette nouvelle dette avec exactement les flux supprimés (6 par an, puis 106), dont la valeur à 7\pc{} est justement $92{,}98$. Il a échangé une dette contre une autre de même valeur.\\
+L'opération se justifie par la fiscalité, par une réduction de l'endettement affiché ou par des titres jugés sous-évalués.
+\end{examen}
+
+\begin{examen}{Dans le modèle du bloc 6, à 6\pc{} : classique 100, callable 96,16, putable 103,84. Déduisez la valeur des options, puis commentez les prix à 3\pc{} (125,59 ; 102,82 ; 125,69) et à 9\pc{} (80,75 ; 80,68 ; 97,32).}
+Call $=100-96{,}16=3{,}84$ ; put $=103{,}84-100=3{,}84$.\par\smallskip
+\begin{tabular}{@{}lrrr@{}}
+\toprule & \textbf{Classique} & \textbf{Callable} & \textbf{Putable}\\ \midrule
+De 6 à 3\pc & $+25{,}6\pc$ & $+6{,}9\pc$ & $+21{,}0\pc$\\
+De 6 à 9\pc & $-19{,}3\pc$ & $-16{,}1\pc$ & $-6{,}3\pc$\\ \bottomrule
+\end{tabular}\par\smallskip
+Le classique gagne plus qu'il ne perd (convexité positive). Le callable fait l'\textbf{inverse} : la hausse du prix est bloquée par le remboursement à 100. Le putable est le mieux protégé, mais il coûte plus cher. Pour être émis à 100, il faudrait, dans ce modèle, un coupon de 7,2\pc{} pour le callable et de 4,8\pc{} pour le putable.
+\end{examen}
+
+\begin{examen}{Une convertible (1000~€, 3 ans restants, coupon 3\pc, 20 actions, conversion possible à tout instant) cote 1150. L'action vaut 52~€ et un titre classique de même signature rapporte 6\pc. Décomposez ce prix. Que faire si elle cotait 1030 ?}
+\textbf{Obligation nue} : $1000-30\,a_3(6\pc)=919{,}81$. Option : $1150-919{,}81=230{,}19$. \textbf{Valeur de conversion} : $20\times52=1040$ ; le porteur paie donc $10{,}6\pc$ de plus que les actions, pour garder la protection obligataire et la suite de la hausse.\\
+À 1030, \textbf{arbitrage} : acheter la convertible, convertir aussitôt, vendre 20 actions à 1040, gain 10 (hors frais). Le prix ne peut donc être inférieur ni à l'obligation nue, ni à la valeur de conversion.
+\end{examen}
+
+\begin{examen}{Vrai ou faux, en justifiant. (a) Une OATi protège contre toute hausse des taux. (b) Un putable et une convertible ont un coupon plus faible pour la même raison. (c) Un callable au coupon de 6,5\pc{} vaut mieux qu'un classique à 6\pc.}
+\textbf{(a) Faux.} Elle protège de l'\emph{inflation}. Si le taux \textbf{réel} passe de 1 à 1,5\pc, le titre à 10 ans du bloc 4 perd 4,6\pc.\\
+\textbf{(b) Vrai.} Dans les deux cas, le porteur détient l'option et la paie par le coupon. Seul le sous-jacent change : le prix de l'obligation pour l'un, l'action pour l'autre.\\
+\textbf{(c) On ne peut pas conclure.} Le demi-point rémunère l'option vendue à l'émetteur. Il est insuffisant si l'option vaut plus : au bloc 6, il faudrait 7,2\pc.
+\end{examen}
+
+\begin{controle}[title={AVANT DE RENDRE SA COPIE}]
+Qui détient l'option ? C'est lui qui la paie à l'émission \;·\; callable $\le$ classique $\le$ putable, à coupon égal \;·\; rachat en bourse : taux en hausse ; rappel : taux en baisse \;·\; flottant : risque de \emph{taux} faible, risque de \emph{spread} entier \;·\; révisable : $t-1$ ; variable : $t$.
+\end{controle}
+\end{document}

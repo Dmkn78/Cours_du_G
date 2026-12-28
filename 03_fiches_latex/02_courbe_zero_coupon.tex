@@ -23,18 +23,19 @@ Structure par terme à l'instant $t$ $=$ ensemble des taux au comptant $r_n(t)$ 
 \begin{tikzpicture}
 \foreach \k/\ti in {0/Normale,1/Inversée,2/Pentification,3/Aplatissement}{
 \begin{scope}[xshift=\k*4.45cm]
- \draw[fleche](0,0)--(3.7,0) node[pos=.98,below,font=\sffamily\tiny]{maturité};\draw[fleche](0,0)--(0,2.15);
+ \draw[fleche](0,0)--(3.7,0) node[pos=.86,below,font=\sffamily\scriptsize]{maturité};\draw[fleche](0,0)--(0,2.05) node[pos=.93,left,font=\sffamily\scriptsize]{taux};
  \node[font=\sffamily\bfseries\footnotesize] at (1.8,2.35){\ti};
  \ifnum\k=0 \draw[bleu,very thick,domain=0.15:3.4,samples=40] plot(\x,{.45+1.05*(1-exp(-\x))});\fi
  \ifnum\k=1 \draw[gris,dashed,thick,domain=0.15:3.4,samples=40] plot(\x,{.45+1.05*(1-exp(-\x))});\draw[rouge,very thick,domain=0.15:3.4,samples=40] plot(\x,{1.85-1.15*(1-exp(-\x))});\fi
  \ifnum\k=2 \draw[gris,dashed,thick,domain=0.15:3.4,samples=40] plot(\x,{.45+1.05*(1-exp(-\x))});\draw[rouge,very thick,domain=0.15:3.4,samples=40] plot(\x,{.45+1.5*(1-exp(-\x))});\fi
  \ifnum\k=3 \draw[gris,dashed,thick,domain=0.15:3.4,samples=40] plot(\x,{.45+1.05*(1-exp(-\x))});\draw[rouge,very thick,domain=0.15:3.4,samples=40] plot(\x,{.45+.5*(1-exp(-\x))});\fi
 \end{scope}}
-\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}En pointillés : la courbe normale de départ. En rouge : la nouvelle courbe.}
+\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Pointillés : courbe normale de départ. \textbf{Inversion} : les taux courts passent au-dessus des longs. \textbf{Pentification} : l'écart entre longs et courts augmente. \textbf{Aplatissement} : il diminue.}
 \end{center}
 \begin{validite}
 Une courbe est \textbf{datée} ; elle porte sur des taux \textbf{au comptant} (opération qui commence aujourd'hui), \textbf{annualisés}, d'un \textbf{même} risque de crédit. La forme ascendante est la plus courante ; la forme dépend des anticipations du marché.
 \end{validite}
+\textbf{Plusieurs courbes à la même date.} Les marchés sont partiellement cloisonnés : à durée égale, le taux obligataire de première qualité diffère du taux monétaire (fiscalité, réglementation). On distingue aussi taux actuariels et proportionnels, TATIF et zéro-coupon. Pour construire une courbe, il faut des taux \cle{purs} (zéro-coupon) et \cle{homogènes} (un même émetteur : l'État, avec les OAT).
 
 %------------------------------------------------------------------
 \bloc{Pourquoi le taux zéro-coupon, et pas le taux actuariel}
@@ -42,13 +43,13 @@ Une courbe est \textbf{datée} ; elle porte sur des taux \textbf{au comptant} (o
 \begin{tabularx}{\linewidth}{@{}>{\bfseries}l X X@{}}
 \toprule & \textbf{Taux zéro-coupon $r_T$} & \textbf{Taux actuariel (TATIF $y_T$)}\\ \midrule
 Nature & taux \textbf{pur} d'une seule échéance & moyenne implicite des taux de $1$ à $T$\\
-Dépend du coupon ? & non & oui, dès que la courbe n'est pas plate\\
+Dépend du coupon ? & non & oui, en général (non si la courbe est plate)\\
 Actualise… & tout flux tombant en $T$ & seulement les flux du titre dont il est tiré\\
 Observable ? & directement jusqu'à 1 an environ & oui, sur les emprunts d'État\\
 \bottomrule
 \end{tabularx}
 \begin{exemple}
-Courbe ZC : 5\pc{} ; 5,51\pc{} ; 6,04\pc. Trois titres \textbf{de même échéance}, 3 ans, correctement évalués :\\
+Courbe ZC : 5\pc{} ; 5,514\pc{} ; 6,041\pc. Trois titres \textbf{de même échéance}, 3 ans, correctement évalués :\\
 coupon 2\pc : prix 89,24, taux actuariel 6,026\pc \;·\; coupon 6\pc : prix 100,00, taux 6,000\pc \;·\; coupon 10\pc : prix 110,76, taux 5,977\pc.\\
 Aucun n'est « moins cher » : plus le coupon est gros, plus le taux actuariel est tiré vers les taux courts, ici plus bas.
 \end{exemple}
@@ -56,7 +57,7 @@ Aucun n'est « moins cher » : plus le coupon est gros, plus le taux actuariel e
 Choisir l'obligation qui a le taux actuariel le plus élevé suppose une courbe plate et des titres comparables. Avec une courbe pentue, l'écart de taux actuariel peut ne refléter que la différence de coupon.
 \end{piege}
 \begin{demo}[title={DÉMONSTRATION · COURBE CROISSANTE $\Rightarrow r_T>y_T$}]
-Pour un titre au pair, $1=y_T\sum_{t\le T}(1+y_T)^{-t}+(1+y_T)^{-T}=y_T\sum_{t\le T}(1+r_t)^{-t}+(1+r_T)^{-T}$. Supposons $r_1<\dots<r_T\le y_T$. Alors tous les facteurs du membre de droite dépasseraient ceux du membre de gauche ou leur seraient égaux, l'un au moins strictement : la somme de droite dépasserait 1, contradiction. Donc $r_T>y_T$. \hors{Raisonnement hors diapos}
+Pour un titre au pair avec $y_T>0$ et $T\ge2$, $1=y_T\sum_{t\le T}(1+y_T)^{-t}+(1+y_T)^{-T}=y_T\sum_{t\le T}(1+r_t)^{-t}+(1+r_T)^{-T}$. Supposons $r_1<\dots<r_T\le y_T$. Alors tous les facteurs du membre de droite dépasseraient ceux du membre de gauche ou leur seraient égaux, l'un au moins strictement : la somme de droite dépasserait 1, contradiction. Donc $r_T>y_T$. \hors{Raisonnement hors diapos}
 \end{demo}
 
 %------------------------------------------------------------------
@@ -87,7 +88,7 @@ Titre au pair, nominal 1 : flux $y_T$ de $1$ à $T-1$, puis $1+y_T$ en $T$, prix
 \end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Exemple du cours : Euribor 1 an 5\pc, TATIF 2 ans 5,5\pc, TATIF 3 ans 6\pc}
 \end{center}
 \begin{controle}
-Remettre les $b_t$ dans le titre à 3 ans : $6\times0{,}95238+6\times0{,}89822+106\times0{,}83865=100{,}00$. Et les $b_t$ doivent \textbf{décroître} avec l'échéance.
+Remettre les $b_t$ dans le titre à 3 ans : $6\times0{,}95238+6\times0{,}89822+106\times0{,}83865=100{,}00$. Et les $b_t$ \textbf{décroissent} avec l'échéance tant que les taux à terme sont positifs.
 \end{controle}
 \begin{piege}
 Dans le numérateur et dans chaque terme de la somme, on utilise $y_T$, le coupon \textbf{du titre $T$}, et non $y_t$. L'erreur classique est d'actualiser le coupon de l'année 2 du titre à 3 ans avec $y_2$ au lieu de $r_2$.
@@ -102,8 +103,8 @@ Dans le numérateur et dans chaque terme de la somme, on utilise $y_T$, le coupo
 \end{formule}
 \begin{tabularx}{\linewidth}{@{}rrr>{\rule[-6pt]{0pt}{17pt}\raggedright\arraybackslash}Xr@{}}
 \toprule \textbf{Éch.} & \textbf{Coupon} & \textbf{Prix} & \textbf{Calcul} & \textbf{ZC continu}\\ \midrule
-0,25 & 0 & 97,5 & $4\times\frac{2{,}5}{97{,}5}=10{,}256$\pc{} trimestriel, puis $4\ln(1+\frac{0{,}10256}{4})$ & 10,127\pc\\
-0,50 & 0 & 95 & $2\times\frac{5}{95}=10{,}526$\pc{} semestriel, puis $2\ln(1+\frac{0{,}10526}{2})$ & 10,259\pc\\
+0,25 & 0 & 97,5 & $4\times\frac{2{,}5}{97{,}5}=10{,}256$\pc{} trimestriel, puis $4\ln\frac{100}{97{,}5}$ & 10,127\pc\\
+0,50 & 0 & 95 & $2\times\frac{5}{95}=10{,}526$\pc{} semestriel, puis $2\ln\frac{100}{95}$ & 10,259\pc\\
 1,00 & 0 & 90 & $\ln\frac{100}{90}$ & 10,536\pc\\
 1,50 & 8 & 96 & $4e^{-0{,}10259\times0{,}5}+4e^{-0{,}10536}+104e^{-1{,}5r}=96$ & 10,684\pc\\
 2,00 & 12 & 101,5 & $6e^{-0{,}10259\times0{,}5}+6e^{-0{,}10536}+6e^{-0{,}10684\times1{,}5}+106e^{-2r}=101{,}5$ & 10,870\pc\\
@@ -134,23 +135,23 @@ Acceptable si les deux points sont proches. Limites : la courbe a des \textbf{an
 \end{formule}
 \begin{exemple}
 Quatre titres, trois échéances. Flux (100) à 97,00 ; (4 ; 104) à 99,20 ; (5 ; 5 ; 105) à 100,40 ; (3 ; 3 ; 103) à 94,60.\\
-Bootstrapping : le 3\textsuperscript{e} titre donne $r_3=4{,}90$\pc, le 4\textsuperscript{e} donne $5{,}01$\pc : contradiction. Moindres carrés : $\widehat b=(0{,}97003\,;0{,}91656\,;0{,}86495)$, soit $r=(3{,}09$\pc$\,;4{,}45$\pc$\,;4{,}95$\pc$)$, avec des écarts de prix de $+0{,}15$ et $-0{,}15$ sur les deux titres à 3 ans.
+Bootstrapping : le 3\textsuperscript{e} titre donne $r_3=4{,}90$\pc, le 4\textsuperscript{e} donne $5{,}01$\pc : contradiction. Moindres carrés : $\widehat b=(0{,}97003\,;0{,}91656\,;0{,}86495)$, soit $r=(3{,}09\,;\,4{,}45\,;\,4{,}95)$ en \%, avec des écarts de prix de $+0{,}15$ et $-0{,}15$ sur les deux titres à 3 ans.
 \end{exemple}
 \begin{tabularx}{\linewidth}{@{}>{\bfseries}lXX@{}}
 \toprule & \textbf{Bootstrapping} & \textbf{Moindres carrés}\\ \midrule
-Condition & un titre par échéance & au moins autant de titres que d'échéances\\
+Condition & un titre par échéance & au moins autant de titres que d'échéances, et des flux à chaque échéance ($F$ de rang $T$)\\
 Ajustement & exact sur chaque titre & approché, erreurs réparties\\
 Défaut & une cotation aberrante contamine toutes les échéances suivantes & ne redonne pas exactement les prix\\
 \bottomrule
 \end{tabularx}
 
 %------------------------------------------------------------------
-\bloc{Le garde-fou : l'arbitrage de démantèlement}
+\bloc{Le garde-fou : l'arbitrage de démantèlement \hors{diapo 34, exclue en MF1 ; le raisonnement d'arbitrage, lui, reste évaluable}}
 \idee{Une obligation à coupons est un panier de zéro-coupons. Si le panier et l'obligation n'ont pas le même prix, on achète l'un et on vend l'autre.}
 \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
 \toprule \textbf{Titre 3 ans, coupon 6, coté 99,20} & \textbf{0} & \textbf{1} & \textbf{2} & \textbf{3}\\ \midrule
 Acheter l'obligation & $-99{,}20$ & $+6$ & $+6$ & $+106$\\
-Vendre 6 ZC à 1 an, 6 ZC à 2 ans, 106 ZC à 3 ans & $+100{,}00$ & $-6$ & $-6$ & $-106$\\ \midrule
+Vendre 6 ZC à 1 an, 6 à 2 ans, 106 à 3 ans, de nominal 1~€, aux prix $b_t$ du bloc 4 & $+100{,}00$ & $-6$ & $-6$ & $-106$\\ \midrule
 \textbf{Total} & \textcolor{vert}{\textbf{$+0{,}80$}} & 0 & 0 & 0\\
 \bottomrule
 \end{tabularx}
@@ -162,13 +163,13 @@ Le sens compte : obligation \textbf{sous-cotée}, on l'achète et on vend les z�
 \partie{QUESTIONS PROBABLES À L'EXAMEN · hypothèse : épreuve exigeante, centrée sur les obligations}
 
 \begin{examen}{Trois titres de nominal 100 : un zéro-coupon à 1 an coté 97,09 ; une obligation 2 ans, coupon 4\pc, cotée 99,00 ; une obligation 3 ans, coupon 4,5\pc, cotée 97,50. Reconstruisez la courbe zéro-coupon.}
-$b_1=0{,}97090$, donc $r_1=3{,}00$\pc.\\
-$b_2=\frac{99-4\times0{,}97090}{104}=0{,}91458$, donc $r_2=b_2^{-1/2}-1=4{,}57$\pc.\\
-$b_3=\frac{97{,}5-4{,}5\,(0{,}97090+0{,}91458)}{104{,}5}=0{,}85182$, donc $r_3=b_3^{-1/3}-1=5{,}49$\pc.\\
+$b_1=0{,}97090$, donc $r_1=3{,}00$\pc.\\[3pt]
+$b_2=\frac{99-4\times0{,}97090}{104}=0{,}91458$, donc $r_2=b_2^{-1/2}-1=4{,}57$\pc.\\[4pt]
+$b_3=\frac{97{,}5-4{,}5\,(0{,}97090+0{,}91458)}{104{,}5}=0{,}85182$, donc $r_3=b_3^{-1/3}-1=5{,}49$\pc.\\[4pt]
 \textbf{Attention :} ces titres ne cotent pas au pair, la formule en $y_T$ ne s'applique pas. Il faut repartir de $P=\sum F_tb_t$.
 \end{examen}
 
-\begin{examen}{Il n'existe aucun zéro-coupon sur le marché. Deux obligations à 2 ans de nominal 100 cotent 100,04 (coupon 4\pc) et 107,62 (coupon 8\pc). Trouvez le taux zéro-coupon à 2 ans.}
+\begin{examen}{Il n'existe aucun zéro-coupon sur le marché. Deux obligations à 2 ans de nominal 100 cotent 100,04 (titre A, coupon 4\pc) et 107,62 (titre B, coupon 8\pc). Trouvez le taux zéro-coupon à 2 ans.}
 On \textbf{fabrique} un zéro-coupon en éliminant le flux de l'année 1 : acheter 2 titres A et vendre 1 titre B.\\
 Année 1 : $2\times4-8=0$. Année 2 : $2\times104-108=100$. Coût : $2\times100{,}04-107{,}62=92{,}46$.\\
 Donc $r_2=\left(\frac{100}{92{,}46}\right)^{1/2}-1=4{,}00$\pc.\\
@@ -176,7 +177,7 @@ Donc $r_2=\left(\frac{100}{92{,}46}\right)^{1/2}-1=4{,}00$\pc.\\
 \end{examen}
 
 \begin{examen}{Pourquoi le taux actuariel d'une obligation à coupons n'est-il pas un bon taux pour actualiser un flux isolé de même échéance ?}
-(1) C'est une moyenne des taux de toutes les dates de flux : il n'est « pur » d'aucune. (2) Il dépend du coupon : deux titres de même échéance et de même risque ont des taux actuariels différents dès que la courbe n'est pas plate. (3) Avec une courbe croissante, il est inférieur au taux ZC de même échéance, donc il surévalue le flux. Il faut utiliser $b_T=(1+r_T)^{-T}$.
+(1) C'est une moyenne des taux de toutes les dates de flux : il n'est « pur » d'aucune. (2) Il dépend du coupon : deux titres de même échéance et de même risque ont en général des taux actuariels différents quand la courbe n'est pas plate. (3) Avec une courbe croissante, il est inférieur au taux ZC de même échéance, donc il surévalue le flux. Il faut utiliser $b_T=(1+r_T)^{-T}$.
 \end{examen}
 
 \begin{examen}{Un titre 3 ans, coupon 10\pc, cote 110,20 alors que la courbe ZC est (5\pc{} ; 5,51\pc{} ; 6,04\pc). Y a-t-il un arbitrage ? Décrivez-le précisément.}
@@ -186,11 +187,11 @@ On achète l'obligation, on vend à découvert 10 ZC à 1 an, 10 à 2 ans et 110
 \end{examen}
 
 \begin{examen}{Un étudiant affirme : « le TATIF à 3 ans vaut 6\pc, donc le facteur d'actualisation à 3 ans est $1{,}06^{-3}=0{,}8396$. » Corrigez-le et chiffrez l'erreur sur un flux de 1 million d'euros.}
-$1{,}06^{-3}$ n'est juste que si la courbe est plate. Ici $b_3=0{,}83865$, soit $r_3=6{,}04$\pc. L'erreur est de $839\,619-838\,645=974$~€ de surévaluation. Elle grandit avec la pente de la courbe et avec l'échéance.
+$1{,}06^{-3}$ suppose $r_3=y_3$, ce qui est le cas si la courbe est plate. Ici $b_3=0{,}83865$, soit $r_3=6{,}04$\pc. L'erreur est de $839\,619-838\,645=974$~€ de surévaluation. Elle est nulle si la courbe est plate ; pour les premières échéances, elle augmente avec la pente et avec l'échéance.
 \end{examen}
 
 \begin{examen}{Comparez bootstrapping, interpolation et moindres carrés. Quand utiliser chacun ?}
-\textbf{Bootstrapping} : un titre fiable par échéance ; courbe exacte, mais les erreurs se propagent. \textbf{Interpolation} : compléter entre deux points déjà connus ; simple, mais angles et taux à terme irréguliers. \textbf{Moindres carrés} : titres nombreux ou prix bruités ; courbe lissée qui ne redonne pas exactement les prix. En pratique, on bootstrappe ou on ajuste, puis on interpole.
+\textbf{Bootstrapping} : un titre fiable par échéance ; courbe exacte, mais les erreurs se propagent. \textbf{Interpolation} : compléter entre deux points déjà connus ; simple, mais angles et taux à terme irréguliers. \textbf{Moindres carrés} \hors{hors cours} : titres nombreux ou prix bruités ; courbe de compromis qui ne redonne pas exactement les prix. En pratique, on bootstrappe ou on ajuste, puis on interpole.
 \end{examen}
 
 \begin{controle}[title={AVANT DE RENDRE SA COPIE}]

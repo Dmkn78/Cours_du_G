@@ -1,0 +1,310 @@
+\documentclass[10pt]{article}
+\usepackage{fiche}
+% Réserve de place stricte : saut de page seulement s'il reste moins de #1 (évite les grands blancs avant un \bloc)
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\newpage\fi}
+\begin{document}
+\fiche{01}{Obligation à taux fixe}{Flux, prix, taux actuariel, coupon couru : tout calculer et tout démontrer}{Marchés Financiers 1 · Maths financières}
+
+\begin{formule}[title={L'ESSENTIEL EN CINQ LIGNES}]\aere
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries}l>{$\displaystyle}l<{$}X@{}}
+Prix & V=\sum_{t=1}^{T}\frac{F_t}{(1+r)^t} & valeur actuelle des coupons et du remboursement ; décroissante et convexe en $r$\\
+Taux actuariel & r\ \text{tel que}\ \sum_{t=1}^{T}\frac{F_t}{(1+r)^t}=\text{prix payé} & c'est le TRI du placement conservé jusqu'à l'échéance\\
+Écart au pair & V-V_n=(k-r)\,V_n\,a_T(r) & titre in fine remboursé au pair : $V>V_n\iff r<k$\\
+Entre deux coupons & V_\tau=(1+r)^{\tau}\,V_0 & $V_0$ : valeur à la date du dernier coupon, calculée au taux \textbf{d'aujourd'hui} ; $\tau$ : fraction d'année écoulée\\
+Coupon couru & cc=k\,V_n\,\tau & prix payé $=$ prix pied de coupon $+$ coupon couru
+\end{tabularx}
+\end{formule}
+{\footnotesize\color{gris}\textbf{Notations.} $a_T(r)=\sum_{t=1}^T(1+r)^{-t}=\frac{1-(1+r)^{-T}}{r}$ : valeur actuelle de 1~€ par an pendant $T$ ans. MF1 : $k$, $V_n$, $V_e$, $V_r$, $T$, $r$. Maths fi, dans le même ordre : $c$, $N$, $E$, $R$, $n$, $r$ ; les taux d'actualisation par échéance y sont notés $i_m$ et le prix $P$ ou $V$.}
+\begin{controle}[title={CE QUI EST AU PROGRAMME}]
+\textbf{Exclu en Marchés Financiers 1 :} «~La cotation des obligations~», diapos 18-19, et les techniques d'émission, diapos 32-34. \textbf{Ambigu :} les diapos 20-21 (exemple, lemme, propriétés 1 et 2) portent le même titre, mais le programme ne les exclut pas : \textbf{à réviser par prudence}. \textbf{Évaluable :} la valeur entre deux coupons (diapo 12) et, \textbf{en maths financières}, le coupon couru (séance 3, p. 1).
+\end{controle}
+
+%------------------------------------------------------------------
+\bloc{La carte d'identité d'une obligation}
+\idee{Une obligation est un prêt découpé en titres : l'émetteur emprunte, le porteur reçoit des coupons puis le capital.}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}lcX@{}}
+\toprule Élément & MF1 / maths fi & \textbf{Rôle}\\ \midrule
+Taux facial (nominal, de coupon) & $k$ / $c$ & coupon $=k\times V_n$ ; annuel en zone euro, semestriel aux États-Unis, au Royaume-Uni, au Japon\\
+Valeur faciale (nominale) & $V_n$ / $N$ & base de calcul du coupon et de la cotation\\
+Prix d'émission & $V_e$ / $E$ & ce que paie le souscripteur : au pair ($=V_n$), au-dessous ou au-dessus\\
+Prix de remboursement & $V_r$ / $R$ & ce que reçoit le porteur à la fin ; l'écart $V_r-V_n$ est la prime de remboursement\\
+Durée et profil & $T$ / $n$ & nombre d'échéances, et rythme de remboursement du capital\\
+\bottomrule
+\end{tabularx}
+\schema{Trois profils pour le même emprunt : nominal 100, taux facial 5,5\pc, 5 ans. En clair les intérêts, en foncé le capital remboursé.}{%
+\begin{tikzpicture}[x=.62cm,y=.021cm]
+\foreach \o/\ti in {0/In fine,8.6/Séries égales,17.2/Annuités constantes}{
+ \draw[fleche](\o+.2,0)--(\o+6.6,0);\node[anchor=base,font=\sffamily\bfseries\footnotesize] at (\o+3.2,124){\ti};
+ \foreach \t in {1,...,5}{\node[below,font=\sffamily\scriptsize] at (\o+\t,0){\t};}}
+\foreach \t/\i/\am/\f in {1/5.5/0/5{,}5,2/5.5/0/5{,}5,3/5.5/0/5{,}5,4/5.5/0/5{,}5,5/5.5/100/105{,}5}{
+ \fill[bleu](\t-.3,0)rectangle(\t+.3,\am);\filldraw[fill=bleu!25,draw=bleu,line width=.3pt](\t-.3,\am)rectangle(\t+.3,\am+\i);\node[above,font=\sffamily\scriptsize] at (\t,\am+\i){\f};}
+\foreach \t/\i/\am/\f in {1/5.5/20/25{,}5,2/4.4/20/24{,}4,3/3.3/20/23{,}3,4/2.2/20/22{,}2,5/1.1/20/21{,}1}{
+ \fill[bleu](8.6+\t-.3,0)rectangle(8.6+\t+.3,\am);\filldraw[fill=bleu!25,draw=bleu,line width=.3pt](8.6+\t-.3,\am)rectangle(8.6+\t+.3,\am+\i);\node[above,font=\sffamily\scriptsize] at (8.6+\t,\am+\i){\f};}
+\foreach \t/\i/\am in {1/5.5/17.918,2/4.515/18.903,3/3.475/19.943,4/2.378/21.040,5/1.221/22.197}{
+ \fill[bleu](17.2+\t-.3,0)rectangle(17.2+\t+.3,\am);\filldraw[fill=bleu!25,draw=bleu,line width=.3pt](17.2+\t-.3,\am)rectangle(17.2+\t+.3,\am+\i);\node[above,font=\sffamily\scriptsize] at (17.2+\t,\am+\i){23{,}4};}
+\end{tikzpicture}}
+\begin{itemize}
+\item La plupart des obligations sont \textbf{in fine}, notamment les emprunts d'État (OAT, T-bonds, Bunds).
+\item \textbf{Émetteurs} : États, sociétés, institutions financières, collectivités publiques. En cas de liquidation, les obligataires sont remboursés \textbf{avant} les actionnaires.
+\item \textbf{Les compartiments du marché des taux.} \emph{MF1} (diapo 4) : court terme, marché monétaire, moins de 2 ans ; moyen terme, de 2 à 7 ans ; long terme, marché obligataire, plus de 7 ans. \emph{Maths fi} (séance 3, p. 1) : une seule frontière, 2 ans.
+\item Trois familles : à taux fixe (cette fiche), à taux flottant et à clauses optionnelles (fiche 07).
+\end{itemize}
+\begin{piege}
+Dans les séries égales, le \emph{capital} remboursé est constant et l'intérêt se calcule sur le \textbf{capital restant dû} : les flux baissent. Écrire $20+5{,}5$ chaque année est l'erreur type de l'exercice 12.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Le taux actuariel brut (TAB)}
+\idee{Un seul taux résume le placement : celui qui rend le prix payé égal à la valeur actuelle des flux promis.}
+\begin{formule}
+\[ V_e=\sum_{t=1}^{T}\frac{F_t}{(1+r)^t}\qquad\text{in fine :}\qquad V_e=k\,V_n\,a_T(r)+\frac{V_r}{(1+r)^T} \]
+\end{formule}
+\begin{exemple}
+12 ans, $k=5$\pc, $V_e=960$, $V_r=V_n=1000$. Flux : $-960$ ; 50 de l'année 1 à 11 ; 1050 en 12.\\
+$960=\sum_{t=1}^{11}\frac{50}{(1+r)^t}+\frac{1050}{(1+r)^{12}}\Rightarrow r=5{,}46$\pc. Émise au pair, elle rapporterait exactement $k=5$\pc.
+\end{exemple}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}lXX@{}}
+\toprule & \textbf{Pour le souscripteur} & \textbf{Pour l'émetteur}\\ \midrule
+TAB & rentabilité avant impôt sur le revenu & coût avant impôt et avant frais d'émission\\
+Taux actuariel \emph{net} & plus faible : frais de dossier et d'assurance, impôt & relevé par les frais d'émission et d'assurance, abaissé par la déductibilité des intérêts\\
+\bottomrule
+\end{tabularx}\par\smallskip
+Frais et fiscalité diffèrent : à TAB commun, \textbf{les deux parties n'ont pas le même taux net}. Si le remboursement n'est pas in fine, on calcule le TAB sur l'ensemble de l'emprunt, et non sur un titre isolé.
+\begin{validite}
+Le TAB est un taux \textbf{promis}. On ne l'obtient que si le titre est gardé jusqu'à l'échéance, si l'émetteur ne fait pas défaut (fiche 06) et si les coupons sont replacés \textbf{au taux $r$}. Ici, avec des coupons replacés à 3\pc, on a $50\times\frac{1{,}03^{12}-1}{0{,}03}+1000=1709{,}60$ en année 12, soit $\left(\frac{1709{,}60}{960}\right)^{1/12}-1=4{,}93$\pc{} par an ; à 8\pc, on obtient 6,08\pc. Seul un zéro-coupon supprime ce risque.
+\end{validite}
+
+%------------------------------------------------------------------
+\bloc{Trouver un taux actuariel à la main : l'interpolation \hors{En maths fi : bisection et Newton, fiche 15}}
+\idee{L'équation n'a pas de solution explicite. On encadre le prix entre deux taux, puis on fait une règle de trois.}
+\begin{formule}
+\[ V(r_1)>P>V(r_2)\quad(r_1<r_2)\qquad\Longrightarrow\qquad \widehat r=r_1+(r_2-r_1)\,\frac{V(r_1)-P}{V(r_1)-V(r_2)} \]
+\end{formule}
+\begin{minipage}[c]{.52\linewidth}
+\begin{enumerate}[itemsep=3pt]
+\item \textbf{Point de départ} \hors{Hors cours} : revenu annuel moyen divisé par capital moyen.\\[2pt]
+$r_0\approx\dfrac{kV_n+(V_r-V_e)/T}{(V_e+V_r)/2}=\dfrac{50+40/12}{980}=5{,}44\pc$\rule[-9pt]{0pt}{0pt}
+\item \textbf{Encadrer} : $V(5{,}4\pc)=965{,}33$ ; $V(5{,}5\pc)=956{,}91$.
+\item \textbf{Interpoler} : $5{,}4+0{,}1\times\frac{965{,}33-960}{965{,}33-956{,}91}=5{,}463$\pc.
+\item \textbf{Vérifier} en recalculant $V(\widehat r)$.
+\end{enumerate}\smallskip
+Plus l'encadrement est large, plus l'erreur est grande : 5,477\pc{} entre 5 et 6\pc, mais 5,95\pc{} entre 3 et 9\pc.
+\end{minipage}\hfill
+\begin{minipage}[c]{.46\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=5.2cm,xmin=2,xmax=10.2,ymin=620,ymax=1330,xlabel={taux (\pc)},ylabel={prix},xtick={3,5,7,9},ytick={700,800,900,1000,1100,1200}]
+\addplot[bleu,very thick,domain=2.2:10,samples=60]{50*(1-(1+x/100)^(-12))/(x/100)+1000*(1+x/100)^(-12)} node[pos=.03,right,font=\sffamily\scriptsize]{\ prix exact};
+\addplot[rouge,thick,dashed] coordinates{(3,1199.08)(9,713.571)};
+\fill[rouge](axis cs:3,1199.08)circle(1.6pt)(axis cs:9,713.571)circle(1.6pt);
+\addplot[gris,thin] coordinates{(2,960)(10,960)} node[pos=.99,above left,font=\sffamily\scriptsize]{$P=960$};
+\draw[bleu,dashed](axis cs:5.463,960)--(axis cs:5.463,620) node[pos=.72,left,font=\sffamily\scriptsize]{exact 5,46};
+\draw[rouge,dashed](axis cs:5.955,960)--(axis cs:5.955,620) node[pos=.72,right,font=\sffamily\scriptsize]{corde 5,95};
+\end{axis}\end{tikzpicture}
+\end{minipage}
+\begin{demo}[title={DÉMONSTRATION · L'INTERPOLATION SURESTIME LE TAUX}]
+$V$ est convexe : entre $r_1$ et $r_2$, la corde est au-dessus de la courbe, donc $V(\widehat r)<P=V(r)$. Comme $V$ est décroissante, $\widehat r>r$. L'erreur a donc un sens connu : dans le doute, on arrondit vers le bas. \hors{Hors cours}
+\end{demo}
+
+%------------------------------------------------------------------
+\bloc{Au-dessus ou au-dessous du pair : la formule de l'écart}
+\idee{Un titre qui paie plus que le marché ($k>r$) vaut plus que son nominal, et réciproquement.}
+\begin{formule}
+\[ \textbf{Lemme : }\ \sum_{t=1}^{T}\frac{r}{(1+r)^t}+\frac{1}{(1+r)^T}=1\qquad\Longrightarrow\qquad V(r)=V_n+(k-r)\,V_n\,a_T(r)+\frac{V_r-V_n}{(1+r)^T} \]
+\end{formule}
+\begin{demo}
+\textbf{Lemme :} $r\,a_T(r)+(1+r)^{-T}=r\,\frac{1-(1+r)^{-T}}{r}+(1+r)^{-T}=1$. \textbf{Formule :} le lemme multiplié par $V_n$ donne $V_n=rV_n\,a_T(r)+V_n(1+r)^{-T}$. On le retranche de $V(r)=kV_n\,a_T(r)+V_r(1+r)^{-T}$.
+\end{demo}
+\begin{demo}[title={DÉMONSTRATION · POSITION DU TAB PAR RAPPORT À $k$},breakable=false]
+On évalue le titre au taux $r=k$ : $V(k)=V_n+(V_r-V_n)(1+k)^{-T}$. Le TAB vérifie $V(r)=V_e$ et $V$ est strictement décroissante, donc $r>k\iff V(k)>V_e$, soit
+\[ r>k\iff\underbrace{(V_r-V_n)(1+k)^{-T}}_{\text{prime de remboursement actualisée}}>\underbrace{V_e-V_n}_{\text{surprix payé à l'émission}} \]
+\textbf{Les trois cas du cours} en découlent : $V_e=V_n=V_r$ donne $r=k$ ; $V_e<V_n<V_r$ donne $r>k$ (membre de gauche positif, de droite négatif) ; $V_e>V_n>V_r$ donne $r<k$.
+\end{demo}
+\begin{demo}[title={DÉMONSTRATION · EXERCICE 13 : TITRE COTÉ ET REMBOURSÉ AU PAIR}]
+À une date de coupon où il reste $n$ coupons : $N=cN\,a_n(r)+N(1+r)^{-n}$, donc $N\left[1-(1+r)^{-n}\right]=cN\,a_n(r)$. Or $1-(1+r)^{-n}=r\,a_n(r)$, d'où $rN\,a_n(r)=cN\,a_n(r)$. Comme $a_n(r)>0$, $r=c$. Le raisonnement ne dépend pas de $n$ : il vaut à \textbf{toute} date de détachement tant que le titre cote au pair.
+\end{demo}
+\begin{exemple}[title={EXEMPLE CHIFFRÉ · EXERCICE 11 : LA PRIME CACHÉE}]
+Émission à 99, 8 ans, coupon 5\pc, remboursement à $100+p$. Pour un taux actuariel de 6\pc :
+$99=5\,a_8(6\pc)+\frac{100+p}{1{,}06^8}$, d'où $p=8{,}30$\pc{} du nominal.\\
+\textbf{Lecture :} il manque 1 point de coupon par an, soit $\frac{1{,}06^8-1}{0{,}06}=9{,}90$ une fois capitalisé ; la décote d'émission en rend déjà $1\times1{,}06^8=1{,}59$. Reste $9{,}90-1{,}59=8{,}30$ (sans arrondi intermédiaire).
+\end{exemple}
+\begin{piege}
+Les cas du cours ne couvrent pas tout : si $V_e$ et $V_r$ sont \textbf{du même côté} du pair, seul le critère général tranche (question 1). Par ailleurs, la formule d'écart suppose un titre in fine. Au pair avec amortissements, on garde pourtant $V(k)=V_n$, car $K_t=K_{t-1}(1+k)-F_t$ (capital restant dû) donne $\sum F_t(1+k)^{-t}=K_0$.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{La relation prix-taux}
+\idee{Les flux sont fixés ; seul le taux exigé bouge. Il est au dénominateur : quand il monte, le prix baisse.}
+\begin{minipage}[c]{.54\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=5.8cm,xmin=2.6,xmax=10.6,ymin=55,ymax=165,xlabel={taux de marché $r$ (\pc)},ylabel={prix (nominal 100)},xtick={3,4,...,10},ytick={60,80,...,160},legend pos=north east]
+\addplot[rouge,very thick,densely dashed,domain=3:10.2,samples=60]{6*(1-(1+x/100)^(-30))/(x/100)+100*(1+x/100)^(-30)};\addlegendentry{30 ans}
+\addplot[bleu,very thick,domain=3:10.2,samples=60]{6*(1-(1+x/100)^(-10))/(x/100)+100*(1+x/100)^(-10)};\addlegendentry{10 ans}
+\addplot[gris,very thick,dash dot,domain=3:10.2,samples=40]{6*(1-(1+x/100)^(-2))/(x/100)+100*(1+x/100)^(-2)};\addlegendentry{2 ans}
+\draw[encre,dotted](axis cs:6,55)--(axis cs:6,100);
+\fill[encre](axis cs:6,100)circle(2.2pt) node[above right,font=\sffamily\scriptsize]{pair : $r=k=6$\pc};
+\node[font=\sffamily\scriptsize,text=gris,fill=white,inner sep=1pt] at (axis cs:4.45,62){$r<k$ : prix $>$ pair};
+\node[font=\sffamily\scriptsize,text=gris,fill=white,inner sep=1pt] at (axis cs:7.5,62){$r>k$ : prix $<$ pair};
+\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Trois titres in fine, même coupon 6\pc}
+\end{minipage}\hfill
+\begin{minipage}[c]{.44\linewidth}
+\begin{formule}
+\[ V'(r)=\frac{\dd V}{\dd r}<0,\qquad V''(r)=\frac{\dd^2V}{\dd r^2}>0 \]
+\end{formule}
+\textbf{Lectures du schéma}
+\begin{itemize}
+\item Toutes les courbes passent par $(k\,;V_n)$ : au taux $r=k$, la durée n'a aucun effet.
+\item Ici, plus le titre est long, plus la courbe est raide. Ordres de grandeur : une hausse de 5 à 6\pc{} fait perdre 16,67\pc{} à une rente perpétuelle, 0,94\pc{} à un titre à 1 an.
+\item La courbe est creusée vers le haut : une baisse des taux fait gagner plus qu'une hausse égale ne fait perdre.
+\end{itemize}
+\end{minipage}
+\begin{demo}
+$V'(r)=-\sum_t tF_t(1+r)^{-t-1}<0$ et $V''(r)=\sum_t t(t+1)F_t(1+r)^{-t-2}>0$ dès que les flux sont positifs. \textbf{Conséquence :} $V$ décroît strictement de $+\infty$ (quand $r\to-1$) à $0$ (quand $r\to+\infty$), donc un prix positif correspond à \textbf{un et un seul} taux actuariel.
+\end{demo}
+\begin{exemple}
+10 ans, coupon 6, émise au pair à 6\pc. Juste après, le marché exige 7\pc{} : $V_{0^+}=\sum_{t=1}^{10}\frac{6}{1{,}07^t}+\frac{100}{1{,}07^{10}}=92{,}98$. Personne ne paie 100 pour un coupon de 6 quand 100 rapportent 7 ailleurs. Prévoir l'ampleur de la baisse : fiches 04 et 05.
+\end{exemple}
+
+%------------------------------------------------------------------
+\bloc{Ce qui fait bouger le prix : le niveau des taux et la signature}
+\idee{Le marché exige un taux \textbf{pour ce risque et cette durée}. S'il change, c'est que l'un des deux termes a bougé.}
+\begin{formule}
+\[ V_0=\sum_{t=1}^{T}\frac{F_t}{(1+r_0)^t},\qquad r_0=\text{taux sans risque de même durée}+\text{spread de signature} \]
+\end{formule}
+Si le taux actuariel $r_0^*$ tiré du prix coté s'en écarte, il y a une opportunité d'arbitrage : on achète le titre si $r_0^*>r_0$ (il est trop bon marché), et les ordres d'achat ramènent le prix à l'équilibre.
+\begin{exemple}[title={EXEMPLE CHIFFRÉ · DIAPO 17}]
+Titre X : 10 ans, $k=5{,}6$\pc, $V_n=1000$. Émission à $5{,}4=4{,}8+0{,}6$ (en \%) : $V_e=1015{,}15$.\\
+Un an plus tard, coupon détaché, il reste 9 flux. Les taux d'État passent à 5,3\pc, la note de A à BB, le spread à 1,1\pc{} : le marché exige $6{,}4$\pc{} et le titre vaut $946{,}52$. À conditions inchangées (5,4\pc), il aurait valu $1013{,}97$, arrondi à 1014 : la dépréciation est de $1014-946{,}52=\mathbf{67{,}48}$. Partage entre taux et signature : fiche 06.
+\end{exemple}
+\textbf{Où lire $r_0$ ?} Les rendements des emprunts d'État servent de référence de long terme presque sans risque. Le \cle{TEC$n$} est le taux actuariel d'une OAT fictive d'échéance exactement $n$ ans ($n=2$, 5, 7, 10, 15, 20), interpolé entre les deux OAT qui l'encadrent et publié par le CNO. À ne pas confondre avec un \cle{indice obligataire de rentabilité} : il suit la \emph{valeur} d'un portefeuille (coupons plus variations de prix), comme le GBI de JP Morgan, et non un taux.
+
+%------------------------------------------------------------------
+\bloc{Entre deux coupons : la valeur grandit au taux $r$}
+\idee{Aucun flux ne tombe entre deux coupons : la valeur se capitalise comme un compte d'épargne, puis chute du montant du coupon.}
+\begin{formule}
+\[ V_\tau=(1+r_\tau)^{\tau}\left[\frac{F_1}{1+r_\tau}+\frac{F_2}{(1+r_\tau)^2}+\dots+\frac{F_T}{(1+r_\tau)^T}\right],\qquad\tau=\frac{J_c}{N_a} \]
+{\footnotesize $J_c$ : jours écoulés depuis le dernier coupon ; $N_a$ : nombre exact de jours de l'année de coupon (365 ou 366) ; $T$ : nombre de coupons \textbf{restants}.}
+\end{formule}
+\begin{minipage}[c]{.5\linewidth}
+\begin{demo}
+À la date $\tau$, le flux $F_t$ tombe dans $t-\tau$ années. Donc
+\[ V_\tau=\sum_tF_t(1+r)^{-(t-\tau)}=(1+r)^{\tau}\sum_tF_t(1+r)^{-t}. \]
+\end{demo}
+\begin{exemple}[title={EXEMPLE CHIFFRÉ · DIAPO 14}]
+Nominal 1, $k=5$\pc, coupon au 1\textsuperscript{er} juin, échéance au 01/06/$n{+}10$. Au 03/03/$n$ (année bissextile), il reste \textbf{onze} flux. Avec $r=6$\pc{} et $\tau=0{,}757$ :\\
+crochet $=0{,}9211$ ; $V_\tau=1{,}06^{0{,}757}\times0{,}9211=0{,}963$.
+\end{exemple}
+\end{minipage}\hfill
+\begin{minipage}[c]{.48\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=5.4cm,xmin=0,xmax=5.35,ymin=98,ymax=121.5,xlabel={temps (années)},ylabel={prix},xtick={0,1,...,5},ytick={100,105,110,115,120},legend style={at={(1,1.02)},anchor=north east}]
+\addplot[bleu,very thick,domain=0:1,samples=8]{112.988*1.05^x};\addlegendentry{plein coupon}
+\addplot[rouge,thick,dashed,domain=0:1,samples=8]{112.988*1.05^x-8*x};\addlegendentry{pied de coupon}
+\foreach \j/\v in {1/110.638,2/108.170,3/105.578,4/102.857}{
+ \addplot[bleu,very thick,domain=\j:\j+1,samples=8,forget plot]{\v*1.05^(x-\j)};
+ \addplot[rouge,thick,dashed,domain=\j:\j+1,samples=8,forget plot]{\v*1.05^(x-\j)-8*(x-\j)};}
+\foreach \j/\h/\b in {1/118.638/110.638,2/116.170/108.170,3/113.578/105.578,4/110.857/102.857,5/108/100}{\addplot[bleu,very thick,forget plot] coordinates{(\j,\h)(\j,\b)};}
+\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}5 ans, coupon 8\pc, taux constant 5\pc}
+\end{minipage}
+\begin{piege}
+$\tau$ mesure le temps \textbf{écoulé}, pas le temps restant. Et l'on n'oublie pas le prochain coupon : le 3 mars, onze flux restent à venir, et non dix.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Coupon couru, pied et plein coupon \hors{Maths fi : au programme · MF1 : 18-19 exclues, 20-21 par prudence}}
+\idee{L'acheteur touchera tout le prochain coupon ; il rembourse donc au vendeur la part déjà gagnée.}
+\begin{formule}
+\[ \underbrace{V_\tau}_{\substack{\text{plein coupon}\\ \text{(prix payé)}}}=\underbrace{\text{cours}\times V_n}_{\substack{\text{pied de coupon}\\ \text{(prix coté, en \%)}}}+\underbrace{k\,V_n\,\tau}_{\text{coupon couru}}\qquad\qquad\text{pour 100 de nominal : }\ C_\tau=C'_\tau-100\,k\,\tau \]
+\end{formule}
+\begin{exemple}[title={EXEMPLE CHIFFRÉ · MATHS FI}]
+Achat le 15/09/2026, nominal 2000, coupon 8\pc{} versé le 25/04, échéance 25/04/2027, cours 102. Du 25/04 au 15/09 : 143 jours. À payer : $2000\left(102\pc+\frac{143}{365}\times8\pc\right)=2040+62{,}68=2102{,}68$~€.\\
+\textbf{Taux actuariel :} un seul flux, 2160 dans 222 jours : $\left(\frac{2160}{2102{,}68}\right)^{365/222}-1=4{,}52$\pc, loin des 8\pc{} du coupon.
+\end{exemple}
+\begin{exemple}[title={EXEMPLE CHIFFRÉ · DIAPO 20}]
+Nominal 5000, $k=6{,}9$\pc, cours 112,10, 88 jours courus, 10 flux restants. $cc=6{,}9\times\frac{88}{365}=1{,}66$ ; plein coupon $113{,}76$ ; prix payé $5000\times1{,}1376=5688$~€. Taux actuariel :\\ ${113{,}76=(1+r)^{0{,}24}\left[6{,}9\,a_{10}(r)+100(1+r)^{-10}\right]}$, d'où $r=5{,}28$\pc.
+\end{exemple}
+\textbf{Pourquoi coter pied de coupon ?} Le prix plein monte et chute mécaniquement chaque année (schéma ci-dessus). Le prix pied de coupon efface ces dents de scie : ses mouvements reflètent surtout les taux et la signature.
+\begin{formule}[title={PROPRIÉTÉS 1 ET 2 (MF1, DIAPO 21 : À RÉVISER PAR PRUDENCE)}]
+\textbf{1.} En date de coupon, $C_\tau=100\iff r_\tau=k$.\qquad \textbf{2.} Entre deux coupons, si $r_\tau=k$, alors $C_\tau$ est \textbf{légèrement inférieur} à 100.
+\end{formule}
+\begin{demo}
+\textbf{1.} En $\tau=0$, le couru est nul et la formule d'écart donne $C_0=100+100(k-r)\,a_T(r)$, qui vaut 100 si et seulement si $r=k$. En $\tau=1$, le coupon vient de tomber : on est ramené au cas précédent avec $T-1$ flux.\\
+\textbf{2.} Si $r=k$, le crochet vaut 1 (lemme), donc $C_\tau=100\left[(1+r)^\tau-r\tau\right]$. Posons $g(\tau)=(1+r)^\tau-r\tau$ : $g(0)=g(1)=1$ et $g''(\tau)=\left[\ln(1+r)\right]^2(1+r)^\tau>0$ pour $r>0$. Une fonction strictement convexe est sous sa corde : $g(\tau)<1$ pour $0<\tau<1$.
+\end{demo}
+\begin{validite}
+L'écart est minuscule : au plus fort (vers $\tau=\frac12$), environ $-100\,\frac{r^2}{8}$, soit $-0{,}045$ pour $r=6$\pc{} (exact : $-0{,}044$). Il vient de ce que le coupon couru est \textbf{linéaire} en $\tau$ alors que la valeur se capitalise de façon \textbf{exponentielle}. La propriété 1 en $\tau=1$ suppose $T\ge2$ : à l'échéance, un titre remboursé au pair vaut 100 quel que soit $r$.
+\end{validite}
+
+%------------------------------------------------------------------
+\bloc{Taux d'actualisation et taux actuariel : ne pas confondre}
+\begin{formule}
+\[ \underbrace{\sum_{m=1}^{n}\frac{C_m}{(1+i_m)^m}+\frac{R}{(1+i_n)^n}}_{\text{un taux par échéance : on \textbf{calcule} une valeur}}\;=\;P\;=\;\underbrace{\sum_{m=1}^{n}\frac{C_m}{(1+r)^m}+\frac{R}{(1+r)^n}}_{\text{un taux unique : on le \textbf{déduit} du prix}} \]
+\end{formule}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}lXX@{}}
+\toprule & \textbf{Taux d'actualisation $i_m$} & \textbf{Taux actuariel $r$}\\ \midrule
+Origine & donnée du marché (courbe zéro-coupon, prime de défaut incluse) & résultat : le TRI, connu \emph{après} le prix\\
+Portée & commun à tous les titres de même risque & propre à \textbf{ce} titre et à son échéancier\\
+Nombre & un par échéance & un seul, moyenne implicite des $i_m$\\
+\bottomrule
+\end{tabularx}\par\smallskip
+Même échéance mais flux différents : \textbf{taux actuariels en général différents} quand la courbe n'est pas plate, sans arbitrage pour autant (fiche 02). Taux donnés année par année : fiche 03, bloc 4.
+
+%------------------------------------------------------------------
+\bloc{Choisir avec le taux actuariel, et savoir quand s'en méfier}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Xrlrr@{}}
+\toprule \textbf{Exercice 12 (tous à 5 ans)} & \textbf{Prix} & \textbf{Flux} & \textbf{TRI} & \textbf{Duration}\\ \midrule
+Titre 1 : 5,5\pc, tranches égales & 97 & 25,5 ; 24,4 ; 23,3 ; 22,2 ; 21,1 & 6,66\pc & 2,78 ans\\
+Titre 2 : 8\pc, in fine au pair & 105 & 8 ; 8 ; 8 ; 8 ; 108 & 6,79\pc & 4,33 ans\\
+Titre 3 : zéro-coupon & 70 & 100 en année 5 & \textbf{7,39\pc} & 5,00 ans\\
+\bottomrule
+\end{tabularx}\end{center}
+\textbf{Réponse selon le critère :} le titre 3. Le corrigé ajoute : sous-évaluation «~probable~», donc opportunité d'achat, à condition de pouvoir se passer de revenus jusqu'à l'échéance. \textbf{Ce que le critère ne dit pas :}
+\begin{itemize}
+\item \cle{Risque de réinvestissement.} Le TRI suppose les flux replacés au TRI. Le titre 3 n'a rien à replacer : ses 7,39\pc{} sont acquis à 5 ans, sauf défaut. En contrepartie, il ne verse aucun revenu avant l'échéance.
+\item \cle{Risque de réalisation.} En cas de revente anticipée, le titre 3 est le plus sensible aux taux (duration 5). Baisse des taux : mauvaise pour les coupons replacés, bonne pour la revente ; hausse : l'inverse. L'équilibre se fait à l'horizon de la duration (fiche 04, bloc 5).
+\item \cle{Comparabilité.} Un TRI plus élevé peut rémunérer un défaut plus probable, une faible liquidité ou une courbe pentue. L'écart ne prouve une sous-évaluation qu'à risque égal, une fois les flux actualisés avec la courbe zéro-coupon.
+\end{itemize}
+\begin{exemple}[title={EXEMPLE CHIFFRÉ · EXERCICE 17 : PORTEFEUILLE SUR MESURE}]
+Titres A (coupon 4) et B (coupon 6), nominal 100. On veut un nominal de 20\,000~€ et 1080~€ de coupons : $x+y=200$ et $4x+6y=1080$, d'où $x=60$ et $y=140$. Coupon moyen : 5,4\pc. Ce système fixe les \emph{coupons}, pas la valeur de marché ni la duration.
+\end{exemple}
+\begin{source}
+Diapo 13 : 92,971 écrit, 92,976 exact. \;Diapo 14 : 89 jours écrits du 03/03 au 01/06, il y en a 90 ($\tau=0{,}754$) ; le prix arrondi ne change pas. \;Diapos 14 et 18 à 20 : il manque les \textbf{crochets} après $(1+r)^\tau$, qui multiplie aussi le remboursement ; sans eux, l'exemple de la diapo 14 donnerait 0,939. \;Diapo 12 : $\tau=J_c/365$ ; la définition générale est $J_c/N_a$ (diapo 18). \;Diapo 17 : 67,84 écrit, lire 67,48. \;Maths fi, séance 3, p. 5 : une baisse des taux \textbf{augmente} les facteurs d'actualisation (le texte dit «~réduire~»).
+\end{source}
+
+%==================================================================
+\partie{QUESTIONS PROBABLES À L'EXAMEN · hypothèse : épreuve exigeante, centrée sur les obligations}
+
+\begin{examen}{Une obligation in fine de taux facial 4\pc{} est émise à 101 et remboursée à 103. Son taux actuariel est-il supérieur ou inférieur à 4\pc ? Démontrez, puis discutez selon la durée.}
+Au taux $k$, la valeur est $V(k)=100+3\times1{,}04^{-T}$ (lemme). $V$ étant strictement décroissante, $r>k\iff V(k)>101\iff3\times1{,}04^{-T}>1\iff T<\frac{\ln3}{\ln1{,}04}=28{,}0$ ans.\\
+Pour $T=10$ : $r=4{,}12$\pc. Pour $T=40$ : $r=3{,}98$\pc. \textbf{Ce qui fait la différence :} dire que «~émise au-dessus du pair, donc $r<k$~» est faux ici, car la prime de remboursement joue en sens inverse, d'autant moins qu'elle est lointaine.
+\end{examen}
+
+\begin{examen}{Obligation 5 ans, coupon 4\pc, remboursée au pair, cotée 103,50. Trouvez son taux actuariel sans solveur et donnez le sens de votre erreur.}
+Cote au-dessus du pair, donc $r<4$\pc. Départ : $\frac{4-3{,}5/5}{101{,}75}=3{,}24$\pc. Encadrement : $V(3\pc)=104{,}58$ ; $V(3{,}5\pc)=102{,}26$.\\[3pt]
+$\widehat r=3+0{,}5\times\frac{104{,}58-103{,}50}{104{,}58-102{,}26}=3{,}23$\pc. Exact : $3{,}231$\pc.\\
+L'interpolation surestime le taux, car la corde passe au-dessus d'une courbe convexe et décroissante.
+\end{examen}
+
+\begin{examen}{Le 10/09/2026, vous évaluez une obligation de nominal 1000, coupon 5\pc{} versé le 15 mars, échéance 15/03/2030. Le marché exige 4\pc. Donnez la valeur, le coupon couru et le prix pied de coupon. Que devient ce dernier si le taux passe à 4,5\pc ? \hors{Maths fi}}
+179 jours écoulés, $\tau=\frac{179}{365}=0{,}4904$ ; quatre flux restent : 50, 50, 50, 1050.\\
+$V_0=1000\left[1+0{,}01\,a_4(4\pc)\right]=1036{,}30$ ; $V_\tau=1036{,}30\times1{,}04^{0{,}4904}=1056{,}42$~€.\\
+Couru : $50\times0{,}4904=24{,}52$. Pied de coupon : $1031{,}90$, soit un cours de $103{,}19$\pc.\\
+À 4,5\pc : $V_\tau=1040{,}15$ ; pied de coupon $1015{,}63$. Le couru ne dépend pas du taux : toute la baisse (16,27) passe dans le prix pied de coupon.
+\end{examen}
+
+\begin{examen}{«~Six mois après un coupon, le titre à 5 ans et 6\pc{} cote 99,96 pied de coupon, donc sous le pair. Son taux actuariel dépasse donc 6\pc.~» Validez ou corrigez. \hors{MF1, diapo 21}}
+\textbf{Faux.} À $r=k=6$\pc{} exactement, avec $\tau=\frac12$, le cours vaut $100\left(1{,}06^{1/2}-0{,}03\right)=99{,}956$ (propriété 2). Le titre cote $99{,}96>99{,}956$ : son taux est donc \emph{très légèrement inférieur} à 6\pc{} (5,999\pc).\\
+\textbf{Ce qui fait la différence :} l'équivalence «~sous le pair $\iff r>k$~» n'est exacte qu'aux dates de coupon.
+\end{examen}
+
+\begin{examen}{Le titre X de la diapo 17 vaut 1015,15 à l'émission et 1013,97 un an plus tard, alors que ni les taux ni la signature n'ont bougé. Expliquez. Le porteur a-t-il perdu de l'argent ?}
+$V-V_n=(k-r)V_n\,a_T(r)$ : la surcote de 15,15 paie d'avance dix coupons supérieurs de 2~€ à ceux du marché. Il n'en reste que neuf, donc 13,97. Quand $T\to0$, $a_T\to0$ : \textbf{le prix rejoint le pair}, en baissant s'il était au-dessus, en montant s'il était au-dessous.\\
+Pas de perte : $\frac{1013{,}97+56}{1015{,}15}-1=5{,}4$\pc, exactement le taux actuariel. Le coupon de 5,6\pc{} finance la baisse du prix.
+\end{examen}
+
+\begin{examen}{Exercice 12 : à quelle condition le titre 2 rapporterait-il plus que le titre 3 sur 5 ans, malgré son TRI plus faible ? Le titre 3 est-il forcément sous-évalué ?}
+100~€ placés dans le titre 3 donnent $\frac{100}{0{,}7}=142{,}86$ à coup sûr (sans défaut). Pour 105~€, il faut donc $150=100+8\,\frac{(1+x)^5-1}{x}$, soit des coupons replacés à $x=11{,}2$\pc{} par an. Pour le titre 1, le seuil est de 8,3\pc. En dessous, le titre 3 l'emporte : la conclusion du critère est ici \textbf{robuste}, pour un horizon de 5 ans.\\
+Sous-évalué ? \textbf{Pas démontré.} Il le serait si la courbe était plate à 6,79\pc{} et les risques égaux (il vaudrait alors 72,01). Une courbe croissante, un émetteur moins bien noté ou un titre peu liquide expliquent aussi un TRI plus élevé.
+\end{examen}
+
+\begin{controle}[title={AVANT DE RENDRE SA COPIE}]
+$r<k\iff$ au-dessus du pair (titre in fine remboursé au pair, en date de coupon) \;·\; dernier flux $=$ coupon $+$ remboursement $V_r$, et non $V_n$ \;·\; $\tau$ écoulé, crochets écrits \;·\; prix payé $=$ pied de coupon $+$ couru \;·\; taux trouvé réinjecté dans l'équation du prix.
+\end{controle}
+\end{document}

@@ -1,0 +1,279 @@
+\documentclass[10pt]{article}
+\usepackage{fiche}
+\renewcommand{\needspace}[1]{\Needspace{#1}}% saut de page seulement si la place manque vraiment
+\begin{document}
+\fiche{10}{Choix dans l'incertain et critère espérance-variance}{Utilité espérée, aversion au risque, prime de risque, et ce que la variance oublie}{Marchés Financiers 1}
+
+\begin{formule}[title={L'ESSENTIEL EN CINQ LIGNES}]\aere
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries}l>{$\displaystyle}l<{$}X@{}}
+Critère d'utilité & \max_{d\in D}\;E\big[U(\tilde W(d))\big] & l'agent rationnel maximise l'utilité espérée (EU), pas le gain espéré\\
+Aversion au risque & E[U(\tilde W)]<U(E(\tilde W)) & pour \textbf{toute} loterie non certaine $\iff U$ strictement \textbf{concave}\\
+Équivalent certain & U(K)=E[U(\tilde W)] & somme sûre $K$ jugée équivalente à la loterie ; $K<E(\tilde W)$ si l'agent est averse\\
+Prime de risque & E(R)-\text{taux sans risque} & ce qu'il faut offrir en plus pour faire détenir le titre risqué\\
+Critère E-V & \max_d\;f\big[E(\tilde W),\sigma(\tilde W)^2\big] & $f$ croissante en $E$, décroissante en $\sigma^2$ ; justifié dans deux cas
+\end{tabularx}
+\end{formule}
+{\footnotesize\color{gris}\textbf{Notations.} $\tilde W$ : gain ou richesse future, aléatoire. $K$ : équivalent certain. $\sigma(\tilde W)^2$ : variance. La constante de l'utilité quadratique est notée $\alpha$ sur la diapo 81 et $\beta$ sur la diapo 90 : c'est la même. On écrit ici $\beta$.}\par\smallskip
+\textbf{L'agent rationnel} interprète correctement l'information et choisit ce qui maximise ses préférences. Trois questions structurent la fiche : quel \textbf{critère} de choix (blocs 1, 2 et 6) ? Quelle \textbf{attitude face au risque} (blocs 3 et 4) ? Comment \textbf{réviser} ses anticipations quand une information arrive (bloc 5) ?
+
+%------------------------------------------------------------------
+\bloc{Le critère de l'espérance et ses deux échecs}
+\idee{Classer les placements par leur gain moyen revient à dire que le risque ne compte pas. L'expérience dit le contraire.}
+\begin{formule}
+\[ E(\tilde W)=\sum_{i=1}^{n}p_iW_i\qquad\text{($W_i$ : gain dans l'état de la nature $i$, de probabilité $p_i$)} \]
+\end{formule}
+Ce critère a deux conséquences : on préfère l'actif de plus forte espérance ; on est \textbf{indifférent} entre $\tilde W$ et la somme sûre $E(\tilde W)$.\\
+\textbf{Échec 1.} Une chance sur deux de gagner 20\,000~€, sinon rien : $E(\tilde W)=10\,000$~€. La plupart des gens préfèrent pourtant 10\,000~€ sûrs.\\
+\textbf{Échec 2, le paradoxe de Saint-Pétersbourg.} On lance une pièce jusqu'au premier «~face~». S'il sort au $n$-ième lancer, on gagne $2^n$ euros. Combien payer pour jouer ?
+\begin{demo}
+Il faut $n-1$ «~pile~» puis un «~face~» : probabilité $\left(\frac12\right)^n$. Donc $\displaystyle E(\tilde W)=\sum_{n=1}^{\infty}\frac{1}{2^n}\,2^n=\sum_{n=1}^{\infty}1=\infty$. Le critère de l'espérance conseille de payer n'importe quel prix, ce que personne n'accepte.
+\end{demo}
+\textbf{Explication commune aux deux échecs :} l'utilité marginale décroît. Les 10\,000 premiers euros financent des projets plus importants que les 10\,000 suivants ; 20\,000~€ valent donc moins que deux fois 10\,000~€.
+
+%------------------------------------------------------------------
+\bloc{L'utilité espérée}
+\idee{On transforme d'abord chaque gain en satisfaction $U(W)$, puis on prend la moyenne. L'ordre des deux opérations change tout.}
+\begin{formule}
+\[ E[U(\tilde W)]=\sum_ip_iU(W_i),\qquad \tilde W_1\text{ préféré à }\tilde W_2\iff E[U(\tilde W_1)]>E[U(\tilde W_2)] \]
+\end{formule}
+\begin{demo}[title={DÉMONSTRATION · SAINT-PÉTERSBOURG RÉSOLU AVEC $U=\ln$}]
+$\displaystyle E[U(\tilde W)]=\sum_{n\ge1}\frac{1}{2^n}\ln(2^n)=\ln2\sum_{n\ge1}\frac{n}{2^n}$. Posons $S=\sum_{n\ge1}\frac{n}{2^n}$ (somme finie, car $\frac{n}{2^n}<\left(\frac34\right)^n$). Alors $2S=\sum_{n\ge1}\frac{n}{2^{n-1}}=\sum_{n\ge0}\frac{n+1}{2^n}=S+\sum_{n\ge0}\frac{1}{2^n}=S+2$, donc $S=2$.\\
+$E[U(\tilde W)]=2\ln2$. La somme sûre $K$ équivalente vérifie $\ln K=2\ln2$, soit $K=4$~€ : un prix fini, et modeste, pour une espérance infinie.
+\end{demo}
+\textbf{D'où vient ce critère ?} De l'axiomatique de von Neumann et Morgenstern : qui respecte ces principes se comporte \emph{comme s'il} maximisait l'espérance d'une fonction $U$ qui lui est propre.\par\smallskip
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{\hsize=1.12\hsize}X>{\hsize=.88\hsize}X@{}}
+\toprule
+\textbf{Axiome} & \textbf{Énoncé, pour des loteries $A$, $B$, $C$} & \textbf{Ce qu'il exclut}\\ \midrule
+1. Comparabilité & on préfère $A$, ou on préfère $B$, ou on est indifférent & l'agent qui ne sait pas choisir\\
+2. Transitivité & $A\succeq B$ et $B\succeq C\Rightarrow A\succeq C$ & les préférences qui tournent en rond\\
+3. Continuité & $A\succeq B\succeq C\Rightarrow B\sim\alpha A+(1-\alpha)C$ pour un $\alpha\in[0,1]$ & un gain ou une perte «~sans prix~»\\
+4. Indépendance & $A\succeq B\iff\alpha A+(1-\alpha)C\succeq\alpha B+(1-\alpha)C$ & l'influence d'une composante commune\\
+\bottomrule
+\end{tabularx}
+\begin{piege}
+$\alpha A+(1-\alpha)C$ désigne un \textbf{tirage au sort} : jouer $A$ avec la probabilité $\alpha$, $C$ sinon. Ce n'est pas un portefeuille qui mélange les gains. C'est pour cela que $E[U]$ y est linéaire : $\alpha E[U(A)]+(1-\alpha)E[U(C)]$.
+\end{piege}
+\begin{source}
+\textbf{Diapo 74} : la préférence stricte de l'axiome 1 y est notée $\succeq$ («~préféré ou indifférent~») ; lire $\succ$. Le paramètre $\alpha$ de l'axiome 3 n'est unique que si $A\succ C$, et l'équivalence de l'axiome 4 suppose $\alpha\neq0$ (avec $\alpha=0$, les deux membres sont identiques).
+\end{source}
+
+%------------------------------------------------------------------
+\bloc{Aversion au risque : tout est dans la courbure de $U$}
+\idee{Averse au risque : à espérance égale, on préfère la somme sûre, et cela pour \textbf{toute} loterie. Cela équivaut à une utilité concave.}
+\begin{minipage}[c]{.6\linewidth}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{$}l<{$}X@{}}
+\toprule
+Attitude & \text{\textbf{Critère}} & \textbf{Forme de $U$}\\ \midrule
+Averse & E[U(\tilde W)]<U(E(\tilde W)) & concave, $U''<0$\\
+Neutre & E[U(\tilde W)]=U(E(\tilde W)) & linéaire, $U''=0$\\
+\emph{Risk lover} & E[U(\tilde W)]>U(E(\tilde W)) & convexe, $U''>0$\\
+\bottomrule
+\end{tabularx}\par\smallskip
+Seul l'agent \textbf{neutre} peut s'en tenir au critère de l'espérance : c'est le cas particulier d'une utilité linéaire. L'agent «~standard~» du cours est averse : $U'>0$ (plus de richesse vaut mieux) et $U''<0$ (chaque euro de plus compte moins).
+\end{minipage}\hfill
+\begin{minipage}[c]{.37\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=4.4cm,xmin=0,xmax=1.1,ymin=0,ymax=1.1,xlabel={richesse $W$},ylabel={utilité $U$},xtick=\empty,ytick=\empty,grid=none]
+\addplot[bleu,very thick,domain=0:1,samples=80]{sqrt(x)};
+\addplot[gris,thick,dashed,domain=0:1,samples=2]{x};
+\addplot[rouge,thick,dash dot,domain=0:1,samples=60]{x^2};
+\node[font=\sffamily\scriptsize,text=bleu,anchor=south east] at (axis cs:.36,.62){averse};
+\node[font=\sffamily\scriptsize,text=gris,anchor=center,fill=white,inner sep=1pt] at (axis cs:.5,.5){neutre};
+\node[font=\sffamily\scriptsize,text=rouge,anchor=north west] at (axis cs:.68,.42){risk lover};
+\end{axis}\end{tikzpicture}
+\end{minipage}
+\begin{demo}[title={DÉMONSTRATION · CONCAVITÉ $\Leftrightarrow$ AVERSION}]
+\textbf{($\Rightarrow$)} Notons $m=E(\tilde W)$. Une fonction strictement concave est sous sa tangente en $m$ : $U(W)<U(m)+U'(m)(W-m)$ pour tout $W\neq m$. On prend l'espérance ; comme $E(\tilde W-m)=0$, il reste $E[U(\tilde W)]<U(m)$ dès que $\tilde W$ n'est pas certaine.\\
+\textbf{($\Leftarrow$)} Si l'agent est averse face à \emph{toute} loterie à deux issues $a\neq b$ : $pU(a)+(1-p)U(b)<U(pa+(1-p)b)$ pour tout $p\in\,]0,1[$. C'est exactement la définition de la stricte concavité.
+\end{demo}
+\textbf{Trois utilités usuelles} (croissantes et concaves sur leur domaine) :\quad $\ln W$ pour $W>0$ ;\quad exponentielle négative $-e^{-aW}$, $a>0$ ;\quad quadratique $W-\beta W^2$, $\beta>0$, pour $W<\frac{1}{2\beta}$ seulement.
+
+%------------------------------------------------------------------
+\bloc{Équivalent certain et prime de risque}
+\idee{Si le taux sans risque est nul, l'équivalent certain est le prix maximal que l'agent accepte de payer. La décote par rapport au gain espéré crée la prime de risque.}
+\begin{formule}
+\[ U(K)=E[U(\tilde P)]\iff K=U^{-1}\big(E[U(\tilde P)]\big)\qquad\qquad 1+E(R)=\frac{E(\tilde P)}{\text{prix payé}}\qquad\qquad \text{prime}=E(R)-\text{taux sans risque} \]
+\end{formule}
+\begin{minipage}[c]{.55\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=6.3cm,xmin=0,xmax=172,ymin=2.9,ymax=5.35,xlabel={prix futur du titre $X$},ylabel={$U=\ln$},xtick={30,87.72,110,150},xticklabels={30,{$K=87{,}7$},110,150},x tick label style={font=\sffamily\scriptsize},ytick={3.4012,4.4742,4.7005,5.0106},yticklabels={{3,40},{4,47},{4,70},{5,01}},grid=none]
+\addplot[bleu,very thick,domain=19:165,samples=90]{ln(x)};
+\addplot[gris,thick,dashed] coordinates {(30,3.4012)(150,5.0106)};
+\draw[gris!70,dotted,line width=.7pt] (axis cs:30,2.9)--(axis cs:30,3.4012)--(axis cs:0,3.4012);
+\draw[gris!70,dotted,line width=.7pt] (axis cs:150,2.9)--(axis cs:150,5.0106)--(axis cs:0,5.0106);
+\draw[gris!70,dotted,line width=.7pt] (axis cs:110,2.9)--(axis cs:110,4.7005)--(axis cs:0,4.7005);
+\draw[rouge,line width=.8pt] (axis cs:110,4.4742)--(axis cs:0,4.4742);
+\draw[rouge,line width=.8pt,-{Latex[length=1.8mm]}] (axis cs:87.72,4.4742)--(axis cs:87.72,2.9);
+\fill[encre] (axis cs:110,4.7005) circle (2pt);\fill[encre] (axis cs:110,4.4742) circle (2pt);\fill[rouge] (axis cs:87.72,4.4742) circle (2pt);
+\node[font=\sffamily\scriptsize,anchor=north west,inner sep=2pt,align=left] at (axis cs:111,4.44){$E[U(\tilde P)]$\\sur la corde};
+\node[font=\sffamily\scriptsize,anchor=south east,inner sep=2pt] at (axis cs:109,4.74){$U(E(\tilde P))$, sur la courbe};
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.43\linewidth}
+\textbf{Lire le schéma en trois temps}
+\begin{enumerate}
+\item La \textbf{corde} relie les deux issues. À l'abscisse $E(\tilde P)=110$, elle donne l'utilité espérée, 4,47.
+\item La courbe est au-dessus : 110 sûrs vaudraient 4,70. L'écart vertical est la perte de satisfaction due au risque.
+\item On revient à la courbe à hauteur 4,47 : l'abscisse est l'équivalent certain, $K=87{,}72$.
+\end{enumerate}
+Plus $U$ est courbée, plus $K$ s'éloigne de 110.
+\end{minipage}
+\begin{exemple}[title={EXEMPLE CHIFFRÉ · DEUX TITRES DE MÊME ESPÉRANCE, UTILITÉ LOG, TAUX SANS RISQUE NUL}]
+\leavevmode\par\smallskip
+\begin{tabularx}{\linewidth}{@{}Xrrrrrr@{}}
+\textbf{Titre} (probabilités 2/3 et 1/3) & $E(\tilde P)$ & $\sigma$ & $E[U(\tilde P)]$ & $K$ & $E(\tilde P)-K$ & \textbf{prime si prix $=K$}\\ \midrule
+$X$ : 150 ou 30 & 110 & 56,6 & 4,4742 & 87,72 & 22,28 & $\frac{110}{87{,}72}-1=25{,}4$\pc\\[3pt]
+$Y$ : 120 ou 90 & 110 & 14,1 & 4,6916 & 109,03 & 0,97 & $\frac{110}{109{,}03}-1=0{,}9$\pc
+\end{tabularx}\par\smallskip
+Même espérance, mais $Y$ est moins dispersé : on accepte de le payer plus cher, donc on en exige moins.\\
+{\footnotesize Calculez $K$ avec l'utilité non arrondie : $e^{4{,}47}=87{,}36$, et non 87,72.}
+\end{exemple}
+\begin{source}
+\textbf{Diapo 77} : elle «~reprend l'exemple précédent~» mais pose un prix maximal de 90,62~€, d'où une prime de $\frac{110}{90{,}62}-1=21{,}4$\pc. Pour l'investisseur logarithmique de la diapo 75, ce prix est 87,72~€ et la prime 25,4\pc. À taux sans risque nul, 90,62 est l'équivalent certain d'investisseurs \textbf{moins averses} que le logarithmique. Prenez-le comme une \emph{donnée} : il ne se déduit pas de $U=\ln$.\\
+\textbf{Diapo 78} : lire «~prix supérieur à \textbf{90,62}~» (et non 9,62) et «~même $E(\tilde P)$~» (et non même $E(R)$ : si $E(R)$ était la même, la prime le serait aussi).
+\end{source}
+\begin{demo}[title={POUR ALLER PLUS LOIN · DE QUOI DÉPEND LA PRIME ?}]
+\hors{Hors cours} Notons $m=E(\tilde W)$, $\pi=m-K$. Pour un risque \textbf{petit} : $E[U(\tilde W)]\approx U(m)+\frac12\sigma^2U''(m)$ et $U(m-\pi)\approx U(m)-\pi U'(m)$. On égalise : $\pi\approx\frac12\,\sigma^2\left(-\frac{U''(m)}{U'(m)}\right)$. La prime est le produit d'un \textbf{risque} ($\sigma^2$) et d'une \textbf{aversion} (la courbure relative). Avec $U=\ln$ : $\pi\approx\frac{\sigma^2}{2m}$, soit 0,91 pour $Y$ (exact : 0,97), mais 14,5 pour $X$ (exact : 22,3), dont le risque n'est pas petit.
+\end{demo}
+
+%------------------------------------------------------------------
+\bloc{Réviser ses anticipations : la règle de Bayes}
+\idee{Une nouvelle ne change pas les gains possibles dans chaque état, elle change leurs \textbf{probabilités}. Seule la part non anticipée fait bouger le prix.}
+\begin{formule}
+\[ Pr(A_i|B)=\frac{Pr(B|A_i)\,Pr(A_i)}{Pr(B)},\qquad Pr(B)=\sum_{i=1}^{N}Pr(B|A_i)\,Pr(A_i) \]
+\end{formule}
+$A_1,\dots,A_N$ : états \textbf{incompatibles} qui couvrent tous les cas. $Pr(A_i)$ : probabilité \emph{a priori}. $Pr(A_i|B)$ : probabilité \emph{a posteriori}, une fois $B$ connu.
+\begin{demo}
+$Pr(A_i\cap B)=Pr(A_i|B)Pr(B)=Pr(B|A_i)Pr(A_i)$ : on isole $Pr(A_i|B)$. Et $B$ se découpe selon les états : $Pr(B)=\sum_iPr(A_i\cap B)$.
+\end{demo}
+\begin{exemple}[title={EXEMPLE CHIFFRÉ · L'ENTREPRISE REÇOIT LA MAUVAISE NOTE $B$}]
+\leavevmode\par\smallskip
+\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+\textbf{État (croissance)} & $P_1$ & $Pr(A_i)$ & $Pr(B|A_i)$ & \textbf{produit} & $Pr(A_i|B)$\\ \midrule
+$A_1$ : forte & 150 & 0,40 & 0,15 & 0,060 & 0,121\\
+$A_2$ : modérée & 100 & 0,35 & 0,60 & 0,210 & 0,424\\
+$A_3$ : faible & 30 & 0,25 & 0,90 & 0,225 & 0,455\\ \midrule
+Total & & 1 & & $Pr(B)=0{,}495$ & 1
+\end{tabularx}\par\smallskip
+Prix futur espéré : $0{,}40\times150+0{,}35\times100+0{,}25\times30=102{,}50$ \textbf{avant} la note, $74{,}24$ \textbf{après}. Le cours baisse dès aujourd'hui, alors que rien n'est encore arrivé à l'entreprise.
+\end{exemple}
+\begin{piege}
+Les $Pr(B|A_i)$ ne somment pas à 1 (ici 1,65) ; ce sont les $Pr(A_i|B)$ qui somment à 1. Contrôlez toujours cette somme. La diapo 85 affiche 0,425 pour $A_2$ ; la valeur arrondie est 0,424. La diapo 83 oublie de préciser que les $A_i$ doivent couvrir tous les cas ; sans cela, la formule de $Pr(B)$ n'est plus valable en général.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Le critère espérance-variance (E-V)}
+\idee{Résumer un placement par deux nombres : ce qu'il rapporte en moyenne, et sa dispersion.}
+\begin{formule}
+\[ \max_d f\big[E(\tilde W(d)),\sigma(\tilde W(d))^2\big]\ \Longrightarrow\
+\begin{cases}\min\ \sigma(\tilde W(d))^2 & \text{s.c. } E(\tilde W(d))=k_e\\ \max\ E(\tilde W(d)) & \text{s.c. } \sigma(\tilde W(d))^2=k_h\end{cases}
+\quad k_e=E(\tilde W(d^*)),\ k_h=\sigma(\tilde W(d^*))^2 \]
+\end{formule}
+\begin{demo}
+Soit $d^*$ optimale. S'il existait $d$ de même espérance $k_e$ et de variance plus faible, $f$, \textbf{strictement} décroissante en $\sigma^2$, serait plus élevée en $d$ : contradiction. De même s'il existait $d$ de même variance et d'espérance plus forte. Donc $d^*$ résout les deux programmes. \textbf{La réciproque est fausse :} chaque niveau $k_e$ donne une solution ; c'est l'aversion au risque, donc $f$, qui choisit parmi elles (frontière efficiente, fiche 11).
+\end{demo}
+\textbf{Quand E-V est-il compatible avec l'utilité espérée ?} Le cours donne deux cas.
+\begin{demo}[title={CAS 1 · UTILITÉ QUADRATIQUE, LOI QUELCONQUE}]
+$U(W)=W-\beta W^2$, $\beta>0$. Comme $E(\tilde W^2)=\sigma(\tilde W)^2+E(\tilde W)^2$ :
+\[ E[U(\tilde W)]=E(\tilde W)-\beta E(\tilde W^2)=E(\tilde W)\big(1-\beta E(\tilde W)\big)-\beta\,\sigma(\tilde W)^2. \]
+Seuls $E$ et $\sigma^2$ interviennent. La dérivée en $\sigma^2$ est $-\beta<0$ ; la dérivée en $E$ est $1-2\beta E(\tilde W)>0$ tant que $E(\tilde W)<\frac{1}{2\beta}$.
+\end{demo}
+\begin{demo}[title={CAS 2 · RICHESSE NORMALE, UTILITÉ CROISSANTE ET CONCAVE QUELCONQUE}]
+On écrit $\tilde W=m+\sigma Z$, $Z$ normale centrée réduite. $E[U(m+\sigma Z)]$ ne dépend que de $m$ et $\sigma$. Sens de variation \hors{démonstration hors diapos} :
+$\dfrac{\partial E[U]}{\partial m}=E[U'(m+\sigma Z)]>0$ ;\quad
+$\dfrac{\partial E[U]}{\partial\sigma}=E[Z\,U'(m+\sigma Z)]=\displaystyle\int_0^{\infty}\!z\,\big[U'(m+\sigma z)-U'(m-\sigma z)\big]\varphi(z)\,\dd z<0$, car $\varphi$ est symétrique et $U'$ décroissante.\\
+\hors{Hors cours} Avec $U(W)=-e^{-aW}$, tout se résume à $K=m-\frac a2\sigma^2$ : l'équivalent certain est l'espérance, diminuée d'une pénalité proportionnelle à la variance.
+\end{demo}
+\begin{minipage}[c]{.4\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=4.7cm,xmin=0,xmax=265,ymin=0,ymax=74,xlabel={richesse $W$},ylabel={$U(W)$},xtick={0,125,250},ytick={0,62.5},yticklabels={0,{62,5}},grid=none]
+\addplot[bleu,very thick,domain=0:125,samples=50]{x-.004*x^2};
+\addplot[rouge,very thick,dashed,domain=125:250,samples=50]{x-.004*x^2};
+\draw[gris,dash dot] (axis cs:125,0)--(axis cs:125,70);
+\node[font=\sffamily\scriptsize,anchor=south,text=bleu] at (axis cs:62,2){utilisable};
+\node[font=\sffamily\scriptsize,anchor=south,text=rouge] at (axis cs:185,2){absurde};
+\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}$\beta=0{,}004$ : maximum en $\frac{1}{2\beta}=125$}
+\end{minipage}\hfill
+\begin{minipage}[c]{.57\linewidth}
+\begin{validite}
+\textbf{Quadratique :} exige $\beta>0$ ($U''=-2\beta<0$) et \textbf{toute} richesse possible inférieure à $\frac{1}{2\beta}$ ($U'=1-2\beta W>0$). Au-delà, l'agent serait moins satisfait en étant plus riche.\\
+\textbf{Normale :} la loi est symétrique, sans queues épaisses, et autorise des pertes illimitées. Elle est donc incompatible avec $U=\ln$, définie seulement pour $W>0$.
+\end{validite}
+\end{minipage}
+
+%------------------------------------------------------------------
+\bloc{Ce que la variance oublie}
+\idee{La variance ne dit pas de quel côté se trouve le risque : une petite chance de gros gain et une petite chance de grosse perte peuvent avoir la même.}
+\schema{Deux loteries symétriques l'une de l'autre par rapport à 100 : même espérance (100), même écart-type (30).}{%
+\begin{tikzpicture}[x=.031cm,y=2.1cm]
+\foreach \o/\n in {0/{$A$ : asymétrie à droite},270/{$B$ : asymétrie à gauche}}{
+ \draw[fleche](\o,0)--(\o+225,0) node[right,font=\sffamily\scriptsize]{$W$};
+ \draw[gris,dashed](\o+100,0)--(\o+100,1.0);
+ \node[font=\sffamily\scriptsize,below] at (\o+100,-.0){100};
+ \node[font=\sffamily\bfseries\footnotesize] at (\o+105,1.24){\n};}
+\fill[bleu](85,0)rectangle(95,.9);\fill[bleu](185,0)rectangle(195,.1);
+\node[font=\sffamily\scriptsize,left] at (85,.75){90 : prob. 0,9};\node[font=\sffamily\scriptsize,above] at (190,.1){190 : prob. 0,1};
+\fill[rouge!80!black](275,0)rectangle(285,.1);\fill[rouge!80!black](375,0)rectangle(385,.9);
+\node[font=\sffamily\scriptsize,above] at (285,.1){10 : prob. 0,1};\node[font=\sffamily\scriptsize,right] at (385,.75){110 : prob. 0,9};
+\end{tikzpicture}}
+\begin{exemple}
+$Var(A)=0{,}9\times10^2+0{,}1\times90^2=900=Var(B)$. Le critère E-V les juge \textbf{équivalentes}. Avec $U=\ln$ : $K_A=96{,}98$ et $K_B=86{,}55$. L'agent préfère nettement $A$ : il redoute la petite probabilité de presque tout perdre.
+\end{exemple}
+\textbf{Limites à citer.} (1) E-V est une transposition \emph{ad hoc} de l'utilité espérée, justifiée dans les deux cas ci-dessus. (2) La variance ignore l'\textbf{asymétrie} et les \textbf{queues épaisses}. (3) Or les agents averses au risque préfèrent l'asymétrie positive, c'est-à-dire un faible risque de très forte perte \hors{en toute rigueur, si $U'''>0$ : vrai pour $\ln$, faux pour la quadratique, qui y est indifférente}. (4) Chacune des deux hypothèses qui le justifient est elle-même contestable.
+\begin{piege}
+«~Averse au risque~» ne veut pas dire «~refuse le risque~», mais «~demande à être payé pour le porter~». Et «~plus de variance, donc plus de prime~» s'entend \textbf{toutes choses égales par ailleurs} : la question 6 donne un cas où un agent averse préfère la variance la plus forte.
+\end{piege}
+
+%==================================================================
+\partie{QUESTIONS PROBABLES À L'EXAMEN · hypothèse : épreuve exigeante}
+
+\begin{examen}{Définissez l'aversion au risque. Démontrez qu'un agent dont l'utilité est croissante et strictement concave a un équivalent certain inférieur à l'espérance de gain, et qu'il exige une prime de risque positive.}
+\begin{enumerate}
+\item Définition : l'agent préfère recevoir $E(\tilde W)$ avec certitude plutôt que $\tilde W$.
+\item Concavité : $U(W)<U(m)+U'(m)(W-m)$ pour $W\neq m=E(\tilde W)$. En espérance : $E[U(\tilde W)]<U(m)$.
+\item Équivalent certain : $U(K)=E[U(\tilde W)]<U(m)$. Comme $U$ est \textbf{croissante}, $K<m$.
+\item Taux sans risque $r$ : l'agent paie au plus $\frac{K}{1+r}$, car cette somme placée sans risque donnerait $K$. D'où $1+E(R)\ge\frac{m}{K}(1+r)>1+r$ : la prime $E(R)-r$ est positive.
+\end{enumerate}
+\textbf{Ce qui fait la différence :} dire où sert chaque hypothèse. La concavité donne l'étape 2, la croissance l'étape 3.
+\end{examen}
+
+\begin{examen}{Jeu de Saint-Pétersbourg : combien un agent d'utilité $U(W)=\sqrt W$ est-il prêt à payer ? Comparez à l'agent logarithmique. La concavité suffit-elle à résoudre tout paradoxe de ce type ?}
+$E[U]=\sum_{n\ge1}2^{-n}2^{n/2}=\sum_{n\ge1}\left(\frac{1}{\sqrt2}\right)^n=\frac{1}{\sqrt2-1}=1+\sqrt2=2{,}414$. Donc $K=(1+\sqrt2)^2=5{,}83$~€, contre 4~€ avec $\ln$ (comme dans le cours, le gain du jeu est toute la richesse de l'agent) : la racine est moins courbée, l'agent moins averse.\\
+\hors{Hors cours} \textbf{Non.} Avec des gains de $e^{2^n}$, l'agent logarithmique retrouve $\sum2^{-n}2^n=\infty$. Il suffit que $U$ soit bornée pour l'éviter. Autre lecture : le paradoxe suppose une banque aux moyens infinis. Si le jeu s'arrête après 30 lancers et verse alors $2^{30}$ euros (un milliard) même sans «~face~», l'espérance n'est que de $30+1=31$~€.
+\end{examen}
+
+\begin{examen}{Reprenez l'exemple de l'agence de notation, en supposant que la firme reçoit la bonne note $A$. Calculez les probabilités révisées et le prix futur espéré. Montrez que l'annonce d'une note, quelle qu'elle soit, ne change pas en moyenne le prix futur espéré.}
+$Pr(A|A_i)=0{,}85$ ; $0{,}40$ ; $0{,}10$. Produits : $0{,}34$ ; $0{,}14$ ; $0{,}025$, de somme $Pr(A)=0{,}505=1-0{,}495$.\\
+Probabilités révisées : $0{,}673$ ; $0{,}277$ ; $0{,}050$. Prix espéré : $130{,}20$, contre 102,50 avant.\\
+\textbf{Moyenne sur les deux notes :} $0{,}505\times130{,}20+0{,}495\times74{,}24=102{,}50$. L'espérance d'avant contenait déjà les deux possibilités : seule la \textbf{surprise} la déplace. C'est l'idée d'efficience (fiche 08).
+\end{examen}
+
+\begin{examen}{Un investisseur logarithmique étudie les titres $X$ (150 ou 30) et $Y$ (120 ou 90), avec les probabilités 2/3 et 1/3. Le taux sans risque est de 5\pc. Quel prix maximal paie-t-il pour chacun ? Quelle prime de risque en résulte ?}
+Payer $p$ revient à renoncer à $1{,}05\,p$ dans un an. Donc $1{,}05\,p=K$.\\[3pt]
+$X$ : $p=\frac{87{,}72}{1{,}05}=83{,}54$ ; $E(R)=\frac{110}{83{,}54}-1=31{,}67$\pc ; prime $26{,}67$\pc. \quad $Y$ : $p=\frac{109{,}03}{1{,}05}=103{,}84$ ; $E(R)=5{,}94$\pc ; prime $0{,}94$\pc.\\
+\textbf{Réserve attendue :} on suppose que ce titre est toute la richesse de l'agent. S'il en détient d'autres, c'est le risque du \emph{portefeuille} qui compte, et la prime dépend de la diversification (fiches 11 et 12).
+\end{examen}
+
+\begin{examen}{Un agent a l'utilité $U(W)=W-0{,}004\,W^2$. Comparez trois sommes certaines : 110, 120 et 140. Que faut-il en conclure sur l'usage de cette fonction ?}
+$U(110)=61{,}6$ ; $U(120)=62{,}4$ ; $U(140)=61{,}6$. L'agent préférerait 120 à 140, et serait indifférent entre 110 et 140 : \textbf{absurde}.\\
+Cause : $U'(W)=1-0{,}008\,W$ s'annule en $W=125$, puis devient négative. La fonction n'est utilisable que si \emph{toutes} les richesses possibles restent sous $\frac{1}{2\beta}=125$, et pas seulement leur moyenne. C'est la première limite de la justification du critère E-V.
+\end{examen}
+
+\begin{examen}{«~Entre deux placements de même espérance, un investisseur averse au risque choisit toujours celui de plus faible variance.~» Critiquez, à l'aide de : $A'$ = 88 (probabilité 0,9) ou 208 (0,1), et $B$ = 10 (0,1) ou 110 (0,9).}
+\textbf{Faux en général.} $E(A')=E(B)=100$ ; $Var(A')=0{,}9\times12^2+0{,}1\times108^2=1296$ ; $Var(B)=900$. Le critère E-V choisit $B$.\\
+Avec $U=\ln$ : $E[U(A')]=4{,}5634$, $K_{A'}=95{,}90$ ; $E[U(B)]=4{,}4607$, $K_B=86{,}55$. L'agent averse choisit $A'$, \textbf{malgré} une variance plus forte : elle vient d'un gain exceptionnel, celle de $B$ d'une chute à 10, soit 90\pc{} sous la moyenne.\\
+\textbf{Conclure :} l'affirmation est exacte si l'utilité est quadratique (sur sa partie croissante) ou si les gains sont normaux.
+\end{examen}
+
+\begin{examen}{Utilité logarithmique. Quelle probabilité $\alpha$ rend l'agent indifférent entre 100~€ sûrs et une loterie donnant 150~€ avec la probabilité $\alpha$ et 30~€ sinon ? Quel axiome garantit qu'elle existe ? Un étudiant répond $\alpha=58{,}3$\pc. D'où vient son erreur ?}
+$\ln100=\alpha\ln150+(1-\alpha)\ln30\Rightarrow\alpha=\frac{\ln100-\ln30}{\ln150-\ln30}=74{,}8$\pc. C'est l'axiome de \textbf{continuité} ; $\alpha$ est unique car 150 est strictement préféré à 30.\\
+L'étudiant a égalisé les \emph{gains} : $\frac{100-30}{150-30}=58{,}3$\pc, ce qui suppose un agent \textbf{neutre}. L'agent averse exige une probabilité plus forte : la loterie doit alors rapporter 119,8~€ en moyenne pour valoir 100~€ sûrs.
+\end{examen}
+
+\begin{examen}{Le critère espérance-variance est-il fondé théoriquement ? Pourquoi l'utilise-t-on malgré tout pour construire des portefeuilles ?}
+\textbf{Fondement partiel :} il découle de l'utilité espérée si $U$ est quadratique, car $E[U]=E(1-\beta E)-\beta\sigma^2$, ou si la richesse est normale, car la loi tient alors en deux paramètres.\\
+\textbf{Fragilité :} la quadratique cesse d'être croissante au-delà de $\frac{1}{2\beta}$ ; la loi normale exclut l'asymétrie et les queues épaisses.\\
+\textbf{Intérêt :} deux paramètres par titre, plus les covariances, suffisent pour calculer l'espérance et la variance de n'importe quel portefeuille. C'est ce qui rend possible la frontière efficiente de Markowitz (fiche 11). C'est donc une \textbf{approximation commode}, dont il faut énoncer les hypothèses.
+\end{examen}
+
+\begin{controle}[title={AVANT DE RENDRE SA COPIE}]
+$K<E(\tilde W)$ pour un agent averse \;·\; $K$ compris entre le pire et le meilleur gain \;·\; utilité calculée \textbf{avant} la moyenne \;·\; probabilités révisées de somme 1 \;·\; quadratique : $W<\frac{1}{2\beta}$ vérifié sur la plus grande richesse \;·\; E-V : deux cas de validité cités, avec leurs limites.
+\end{controle}
+\end{document}

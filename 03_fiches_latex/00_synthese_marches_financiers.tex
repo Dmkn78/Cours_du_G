@@ -7,37 +7,58 @@
 
 \begin{formule}[title={LE COURS EN UNE PHRASE}]
 \centering Le prix d'un titre est la valeur actuelle de ses flux futurs ; tout le cours cherche \textbf{le bon taux} et mesure \textbf{ce qui se passe quand il change}.
-\[ P_0=\sum_{t}\frac{E(\text{flux}_t)}{(1+\text{taux exigé}_t)^t}\qquad\qquad \text{taux exigé}=\underbrace{\text{taux sans risque}}_{\text{fiches 02, 03}}+\underbrace{\text{prime de risque}}_{\text{fiches 06, 12, 13}} \]
+\[ P_0=\sum_{t}\frac{E(\text{flux}_t)}{(1+\text{taux exigé}_t)^t}\qquad\qquad \text{taux exigé}=\underbrace{\text{taux sans risque}}_{\text{fiches 02, 03}}+\underbrace{\text{prime de risque}}_{\text{fiches 06 ($\pi$), 12, 13}} \]
+{\footnotesize\textbf{Obligation risquée :} flux \emph{espérés} au taux $r+\pi+l$, ou flux \emph{promis} au taux $r+s$. Croiser les deux compte le défaut deux fois (fiche 06).}
 \end{formule}
 
 %------------------------------------------------------------------
-\bloc{Ce qui tombe, ce qui ne tombe pas}
+\bloc{Ce qui peut tomber, ce qui ne tombera pas}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{5.6cm}@{}}
 \toprule \textbf{Partie du cours} & \textbf{À réviser (et fiche)} & \textcolor{exclu}{\textbf{Exclu}} ou \textcolor{vert}{\textbf{bonus}}\\ \midrule
 Introduction & équilibre, arbitrage, efficience, liquidité, marchés parfaits \textbf{(08)} & \textcolor{exclu}{rôle des marchés, titres comme séquences de flux, organisation des marchés}\\
 I. Actions et portefeuilles & actions et indices \textbf{(09)} ; choix dans l'incertain, espérance-variance \textbf{(10)} ; frontière, diversification \textbf{(11)} ; MEDAF \textbf{(12)} ; APT \textbf{(13)} ; performance, gestion pour compte de tiers \textbf{(14)} & \textcolor{exclu}{écriture matricielle à $N$ titres (diapos 116-118 et 137-141) ; gestion alternative}\newline \textcolor{vert}{bonus : gestion dynamique (14)}\\
-II. Obligations et taux & taux fixe \textbf{(01)} ; courbe et taux zéro-coupon \textbf{(02)} ; taux à terme \textbf{(03)} ; duration \textbf{(04)} ; convexité \textbf{(05)} ; crédit \textbf{(06)} ; taux flottant, indexées, options \textbf{(07)} & \textcolor{exclu}{cotation (diapos 18-19) ; techniques d'émission (diapos 32-34)}\\
+II. Obligations et taux & taux fixe \textbf{(01)} ; courbe et taux zéro-coupon \textbf{(02)} ; taux à terme \textbf{(03)} ; duration \textbf{(04)} ; convexité \textbf{(05)} ; crédit \textbf{(06)} ; taux flottant, indexées, options \textbf{(07)} & \textcolor{exclu}{cotation (diapos 18-19 ; les diapos 20-21, de même titre, ne sont pas citées : à lire) ; techniques d'émission (diapos 32-34)}\\
 \bottomrule
 \end{tabularx}
-{\footnotesize\color{gris}Source : programme officiel de révision 2026-2027. « Tout le reste et tous les TD » sont à réviser.\par}
+\par\smallskip{\footnotesize Source : programme officiel de révision 2026-2027. « Tout le reste + tous les TD » sont à réviser. \textbf{Les énoncés de TD de Marchés Financiers 1 ne figuraient pas dans les documents utilisés pour ces fiches : travaillez-les à part.} Exercices corrigés du cours : diapos 166 à 176 (fiche 12).\par}
 
 \bloc{La carte du cours}
 \begin{center}
-\begin{tikzpicture}[node distance=5mm and 6mm,every node/.append style={text width=3.75cm,minimum height=1.12cm}]
-\node[choix,text width=12.6cm,minimum height=.8cm](a){\textbf{Absence d'opportunité d'arbitrage :} mêmes flux, même prix};
-\node[etape,below=of a.south west,anchor=north west](z){\textbf{Zéro-coupon} $b_T$\\ un flux, une date};
-\node[etape,right=of z](m){\textbf{Espérance-variance}\\ aversion au risque};
-\node[etape,right=of m](p){\textbf{APT}\\ plusieurs facteurs};
-\node[etape,below=of z](f){\textbf{Courbe, taux à terme}\\ le temps a un prix};
-\node[etape,below=of m](q){\textbf{Frontière, CML}\\ on diversifie};
-\node[etape,below=of p](s){\textbf{MEDAF, SML}\\ le bêta a un prix};
-\node[etape,below=of f](d){\textbf{Duration, convexité}\\ $\Delta r\to\Delta V$};
-\node[etape,below=of q](c){\textbf{Spread de crédit}\\ le défaut a un prix};
-\node[etape,below=of s](g){\textbf{Performance}\\ Sharpe, Treynor, Jensen};
-\draw[fleche](a.south-|z)--(z);\draw[fleche](a.south-|p)--(p);\draw[fleche](z)--(f);\draw[fleche](f)--(d);\draw[fleche](m)--(q);\draw[fleche](q)--(s);\draw[fleche](p)--(s) node[midway,right,text width=1.6cm,minimum height=0pt,font=\sffamily\tiny,text=gris]{un seul facteur $=M$};
-\draw[fleche](s)--(g);\draw[fleche](f)--(c);\draw[fleche](s)--(c);\draw[fleche](f)--(q) node[midway,above,text width=1cm,minimum height=0pt,align=center,font=\sffamily\tiny,text=gris]{$R_f$};
+\begin{tikzpicture}[node distance=6mm and 9mm,every node/.append style={text width=3.45cm,minimum height=1.12cm},
+  lien/.style={text width=1.5cm,minimum height=0pt,inner sep=1pt,font=\sffamily\scriptsize,text=gris,align=center}]
+\node[etape](z){\textbf{Zéro-coupon} (02)\\ un flux, une date};
+\node[etape,right=of z](v){\textbf{Clauses, flottant} (07)\\ callable $=$ classique $-$ call};
+\node[etape,right=of v](m){\textbf{Aversion au risque} (10)\\ espérance-variance};
+\node[etape,right=of m](p){\textbf{APT} (13)\\ plusieurs facteurs};
+\node[choix,text width=17cm,minimum height=.75cm,above=6mm of $(z.north west)!.5!(p.north east)$](a){\textbf{Absence d'opportunité d'arbitrage} (08) : mêmes flux, même prix};
+\node[etape,below=of z](f){\textbf{Courbe, taux à terme}\\ (02, 03) le temps a un prix};
+\node[etape,below=of v](c){\textbf{Spread de crédit} (06)\\ le défaut a un prix};
+\node[etape,below=of m](q){\textbf{Frontière, CML} (11)\\ on diversifie};
+\node[etape,below=of p](s){\textbf{MEDAF, SML} (12)\\ le bêta a un prix};
+\node[etape,below=of f](d){\textbf{Prix, duration, convexité}\\ (01, 04, 05) $\Delta r\to\Delta V$};
+\node[etape,below=of c](e){\textbf{Efficience} (08)\\ prix $=$ valeur intrinsèque};
+\node[etape,below=of q](g){\textbf{Performance} (14)\\ Sharpe, Treynor, Jensen};
+\node[etape,below=of s](x){\textbf{Prix d'une action} (09)\\ dividendes actualisés};
+\draw[fleche](a.south-|z)--(z);\draw[fleche](a.south-|v)--(v);\draw[fleche](a.south-|p)--(p);
+\draw[fleche](z)--(f);\draw[fleche](f)--(d);\draw[fleche](f)--(c) node[lien,midway,above,text width=8mm]{$r$};
+\draw[fleche](m)--(c) node[lien,midway,above left=-2pt,text width=5mm]{$\pi$};\draw[fleche](c)--(d);
+\draw[fleche](m)--(q);\draw[fleche](q)--(s);\draw[fleche,dashed,{Latex[length=2mm]}-{Latex[length=2mm]}](p)--(s) node[lien,midway,right,text width=1.9cm]{un facteur $=M$};
+\draw[fleche](q)--(g) ;\draw[fleche](s)--(g);\draw[fleche](s)--(x) node[lien,midway,right,text width=6mm]{$r_c$};\draw[fleche](e)--(g) node[lien,midway,above,text width=8mm]{alpha};
 \end{tikzpicture}
 \end{center}
+
+%------------------------------------------------------------------
+\bloc{Dans quel ordre réviser}
+\begin{tabularx}{\linewidth}{@{}>{\color{bleu}\sffamily\bfseries}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{8.6cm}@{}}
+\toprule Priorité & \textbf{Fiches} & \textbf{Vous êtes prêt quand…}\\ \midrule
+1 & 01, puis 04, 05, 02, 03 & vous redémontrez $D$, $C$ et le taux à terme sans regarder\\
+2 & 06, 07, puis 10, 11, 12 & vous tracez CML et SML et placez un titre mal évalué\\
+3 & 13, 09, 08 & vous comparez APT et MEDAF en cinq phrases\\
+4 & 14, puis le bonus de 14 & vous choisissez Sharpe, Treynor ou Jensen selon le client\\
+Fin & sujet blanc de cette fiche ; vos TD ; fiche 18, partie A & en temps réel, sans fiche, puis correction\\
+\bottomrule
+\end{tabularx}\par\smallskip
+{\footnotesize\color{gris}L'ordre place les obligations en tête : c'est une hypothèse sur l'épreuve, pas une information officielle. Le programme, lui, ne hiérarchise pas les parties. La fiche 16 porte sur l'examen de \textbf{maths financières} : n'en prendre que les obligations (questions IV et V, exercices 11 à 15 et 17).\par}
 
 %==================================================================
 \partie{L'ESSENTIEL, THÈME PAR THÈME}
@@ -49,27 +70,30 @@ II. Obligations et taux & taux fixe \textbf{(01)} ; courbe et taux zéro-coupon 
 AOA & pas de stratégie sans mise à flux futurs $\ge0$, dont un gain possible & $F_A=\lambda_1F_B+\lambda_2F_C\Rightarrow P_A=\lambda_1P_B+\lambda_2P_C$\\
 Efficience & les prix reflètent l'information : passée (faible), publique (semi-forte), privée comprise (forte) & forte $\Rightarrow$ semi-forte $\Rightarrow$ faible\\
 Liquidité & acheter ou vendre vite, beaucoup, au prix du marché & profondeur, largeur, élasticité, résilience\\
-Marché parfait & équilibre compétitif $+$ efficience au moins semi-forte $+$ liquidité parfaite $+$ ventes à découvert libres & un repère théorique, pas une description\\
+Marché parfait & équilibre compétitif $+$ efficience au moins semi-forte $+$ liquidité parfaite (ni coûts de transaction, ni impôts discriminants) $+$ ventes à découvert libres & un repère théorique, pas une description\\
 \bottomrule
 \end{tabularx}
 
 \bloc{Obligations : prix, courbe, risque \hors{fiches 01 à 07}}
-{\serre\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{\rule[-11pt]{0pt}{28pt}$\displaystyle}l<{$}>{\raggedright\arraybackslash}X@{}}
+{\serre\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{\rule[-10pt]{0pt}{24pt}$\displaystyle}l<{$}>{\raggedright\arraybackslash}X@{}}
 \toprule Objet & \multicolumn{1}{l}{\textbf{Formule}} & \textbf{Le réflexe}\\ \midrule
 Prix & V=\sum_\theta\frac{F_\theta}{(1+r)^\theta} & au pair $\iff k=r$ en date de coupon\\
-Zéro-coupon & r_T=\left(\frac{1+y_T}{1-y_T\sum_{t<T}b_t}\right)^{1/T}-1 & titres au pair, de proche en proche ; $b_t=(1+r_t)^{-t}$\\
-Taux à terme & (1+f)^{T_2-T_1}=\frac{(1+r_2)^{T_2}}{(1+r_1)^{T_1}} & courbe croissante $\Rightarrow f>r_2$\\
+Zéro-coupon & r_T=\left(\frac{1+y_T}{1-y_T\sum_{t<T}b_t}\right)^{1/T}-1 & titres au pair, de proche en proche ; $b_t=(1+r_t)^{-t}$\\[8pt]
+Taux à terme & (1+f)^{T_2-T_1}=\frac{(1+r_2)^{T_2}}{(1+r_1)^{T_1}} & courbe croissante $\Rightarrow f>r_2$\\[2pt]
 Sensibilité, duration & S=\frac{D}{1+r},\quad D=\sum_\theta\theta\,\frac{F_\theta(1+r)^{-\theta}}{V} & $S=-\frac1V\frac{\dd V}{\dd r}$ ; zéro-coupon : $D=T$ ; rente : $D=\frac{1+r}{r}$\\
 Convexité & C=\frac1V\frac{\dd^2V}{\dd r^2}=\frac{1}{V(1+r)^2}\sum_\theta\frac{\theta(\theta+1)F_\theta}{(1+r)^\theta} & $\frac{\Delta V}{V}\approx-S\Delta r+\frac12C(\Delta r)^2$\\
-Crédit & s=(\pi+l)+p(1-\alpha) & approximation ; $\Delta V\approx-S\,V\,\Delta s$\\
+Crédit & s\approx(\pi+l)+p(1-\alpha) & approximation ; $\Delta V\approx-S\,V\,\Delta s$\\[-5pt]
+Taux flottant & \text{taux nominal}_t=\text{référence}_t+\text{marge} & le prix fluctue très peu ; l'investisseur le préfère s'il prévoit une hausse des taux. Indexée (OATi) : coupon \emph{et} capital suivent l'indice\\
+Clauses & V_{\text{callable}}=V-\text{call},\quad V_{\text{putable}}=V+\text{put} & callable : option à l'émetteur, coupon plus élevé ; putable, convertible : option au porteur, coupon plus faible\\
 \bottomrule
-\end{tabularx}}
+\end{tabularx}}\par\smallskip
 {\footnotesize\color{gris}$y_T$ : taux au pair (TATIF) ; $p$ : probabilité de défaut ; $\alpha$ : taux de recouvrement ; $\pi$ : prime de risque ; $l$ : prime de liquidité.\par}
 
 \bloc{Actions et décision dans l'incertain \hors{fiches 09, 10}}
-{\serre\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{\rule[-11pt]{0pt}{28pt}$\displaystyle}l<{$}>{\raggedright\arraybackslash}X@{}}
+{\serre\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{\rule[-10pt]{0pt}{24pt}$\displaystyle}l<{$}>{\raggedright\arraybackslash}X@{}}
 \toprule Objet & \multicolumn{1}{l}{\textbf{Formule}} & \textbf{Le réflexe}\\ \midrule
 Gordon-Shapiro & P_0=\frac{D_1}{r_a-g} & exige $g<r_a$ ; $D_1$ est le \emph{prochain} dividende\\
+Taux $r_a$ (CMPC) & r_a=(1-e)\,r_c+e\,(1-\tau)\,r_d & $r_c$ vient du MEDAF. Le cours actualise les dividendes à $r_a$ ; en rigueur, $r_c$ (fiche 09)\\
 Rentabilité & R_1=\frac{P_1-P_0+D_1}{P_0} & plus-value \textbf{et} dividende\\
 Utilité espérée & \max E[U(\tilde W)],\ U'>0,\ U''<0 & averse au risque : $E[U(\tilde W)]<U(E[\tilde W])$\\
 Équivalent certain & U(K)=E[U(\tilde W)] & Saint-Pétersbourg, $U=\ln$ : $K=4$ alors que $E(\tilde W)=\infty$\\
@@ -78,15 +102,17 @@ Espérance-variance & \min\sigma^2\ \text{à}\ E\ \text{fixée} & compatible ave
 \end{tabularx}}
 
 \bloc{Portefeuille, MEDAF, APT, performance \hors{fiches 11 à 14}}
-{\serre\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{\rule[-11pt]{0pt}{28pt}$\displaystyle}l<{$}>{\raggedright\arraybackslash}X@{}}
+{\serre\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{\rule[-10pt]{0pt}{24pt}$\displaystyle}l<{$}>{\raggedright\arraybackslash}X@{}}
 \toprule Objet & \multicolumn{1}{l}{\textbf{Formule}} & \textbf{Le réflexe}\\ \midrule
-Deux titres & \sigma_P^2=w^2\sigma_1^2+(1-w)^2\sigma_2^2+2w(1-w)\rho\sigma_1\sigma_2 & $\rho<1$ : le risque est inférieur à la moyenne des risques\\
+Deux titres & \sigma_P^2=w^2\sigma_1^2+(1-w)^2\sigma_2^2+2w(1-w)\rho\sigma_1\sigma_2 & $\rho<1$ et $0<w<1$ : le risque est inférieur à la moyenne des risques\\
+Variance minimale & w_1=\frac{\sigma_2^2-\sigma_{12}}{\sigma_1^2+\sigma_2^2-2\sigma_{12}},\quad\sigma_{12}=\rho\sigma_1\sigma_2 & ce n'est pas le portefeuille tangent (Sharpe maximal)\\
 $N$ titres égaux & \sigma_P^2=\frac1N\overline{\sigma}_j^2+\frac{N-1}{N}\,\overline{\sigma}_{jk} & limite : la \textbf{covariance moyenne}, risque systématique\\
 CML & \mu_Q=R_f+\frac{\mu_M-R_f}{\sigma_M}\,\sigma_Q & portefeuilles \textbf{efficients} seulement ; risque total\\
 SML (MEDAF) & \mu_i=R_f+\beta_i(\mu_M-R_f),\quad\beta_i=\frac{\sigma_{iM}}{\sigma_M^2} & \textbf{tous} les titres à l'équilibre ; risque systématique\\
 Risque & \sigma_i^2=\beta_i^2\sigma_M^2+\sigma_{\epsilon_i}^2 & seul le premier terme est rémunéré\\
 APT & E(R_i)=R_f+\sum_j\lambda_{ij}\big(E(F_j)-R_f\big) & arbitrage, pas de portefeuille de marché requis\\
 Performance & SR=\frac{\overline R-R_f}{\sigma},\quad T=\frac{\overline R-R_f}{\beta},\quad J=\overline R-\left[R_f+\beta(\overline R_M-R_f)\right] & risque total : Sharpe ; systématique : Treynor, Jensen\\
+Gestion collective & \text{valeur liquidative}=\frac{AN_t}{N_t} & actif net / nombre de parts. SICAV : des \textbf{actions} ; FCP : des \textbf{parts}. Mandat : gestion individuelle\\
 \bottomrule
 \end{tabularx}}
 
@@ -97,7 +123,7 @@ Performance & SR=\frac{\overline R-R_f}{\sigma},\quad T=\frac{\overline R-R_f}{\
 \begin{tabularx}{\linewidth}{@{}l>{$\displaystyle}l<{$}>{$\displaystyle}l<{$}>{\raggedright\arraybackslash}X@{}}
 \toprule \textbf{Titre} & \text{\textbf{Prix}} & \text{\textbf{Sensibilité }}-\tfrac{1}{P}\tfrac{\dd P}{\dd r} & \textbf{Lecture}\\ \midrule
 Zéro-coupon & \rule[-10pt]{0pt}{26pt}\frac{F}{(1+r)^T} & \frac{T}{1+r} & un seul flux\\
-Rente, action à dividende constant & \rule[-10pt]{0pt}{26pt}\frac{D}{r} & \frac1r & une action à dividende constant \emph{est} une rente\\
+Rente, action à dividende constant & \rule[-10pt]{0pt}{26pt}\frac{D_1}{r} & \frac1r & une action à dividende constant \emph{est} une rente\\
 Action à dividende croissant & \rule[-10pt]{0pt}{26pt}\frac{D_1}{r-g} & \frac{1}{r-g} & plus $g$ est élevé, plus le titre est « long »\\
 \bottomrule
 \end{tabularx}
@@ -105,36 +131,40 @@ Action à dividende croissant & \rule[-10pt]{0pt}{26pt}\frac{D_1}{r-g} & \frac{1
 $P=D_1(r-g)^{-1}$, donc $\frac{\dd P}{\dd r}=-D_1(r-g)^{-2}$ et $-\frac1P\frac{\dd P}{\dd r}=\frac{1}{r-g}$, si $D_1$ et $g$ ne dépendent pas de $r$. \hors{Prolongement hors diapos}
 \end{demo}
 \begin{exemple}
-$r=9$\pc, $g=3$\pc : sensibilité $\frac{1}{0{,}06}=16{,}7$. Une valeur de croissance réagit donc aux taux comme une obligation très longue : pour $+0{,}5$ point, $\frac{0{,}06}{0{,}065}-1=-7{,}7$\pc{} (l'ordre 1 annonce $-8{,}3$\pc : effet de convexité).
+$r=9$\pc, $g=3$\pc : sensibilité $\frac{1}{0{,}06}=16{,}7$. Une valeur de croissance réagit donc aux taux comme une obligation très longue, si la prime de risque, $D_1$ et $g$ ne bougent pas : pour $+0{,}5$ point, $\frac{0{,}06}{0{,}065}-1=-7{,}7$\pc{} (l'ordre 1 annonce $-8{,}3$\pc : effet de convexité).
 \end{exemple}
 
 \bloc{Quatre mesures de risque, quatre questions}
 \begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4cm}@{}}
 \toprule Mesure & \textbf{Sensibilité à quoi ?} & \textbf{Pour qui ?} & \textbf{Dans un portefeuille}\\ \midrule
 $\sigma$ & à tout : risque total & portefeuille non diversifié, ou unique & \textbf{non linéaire} : la diversification joue\\
-$\beta$ & au marché & titre dans un portefeuille bien diversifié & linéaire : $\beta_P=\sum x_i\beta_i$\\
-$S$ (ou $D$) & au niveau des taux & titre à flux fixes & linéaire : $S_P=\sum x_iS_i$\\
+$\beta$ & au marché & titre dans un portefeuille bien diversifié & linéaire : $\beta_P=\sum w_i\beta_i$\\
+$S$ (ou $D$) & au niveau des taux & titre à flux fixes & linéaire si tous les taux bougent autant : $S_P=\sum w_iS_i$ \hors{hors cours}\\
 $s$ (spread) & à la qualité de l'émetteur & créancier & s'ajoute au taux ; effet $-S\,\Delta s$\\
 \bottomrule
 \end{tabularx}
 \begin{piege}
-Diversifier entre dix obligations d'État de même sensibilité ne réduit \textbf{pas} le risque de taux : c'est un risque commun, non diversifiable, comme le risque de marché pour les actions. Il se traite par la duration.
+Diversifier entre dix obligations d'État de même sensibilité ne réduit \textbf{pas} le risque de taux : c'est un risque commun, non diversifiable, comme le risque de marché pour les actions. Il se traite par la duration. \hors{Hors cours}
 \end{piege}
 
 \bloc{Où sert l'absence d'arbitrage ? Presque partout}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}X@{}}
 \toprule \textbf{Résultat} & \textbf{L'arbitrage qui le démontre}\\ \midrule
-Obligation $=$ panier de zéro-coupons & démanteler le titre, revendre les morceaux (fiche 02)\\
-Taux à terme implicites & prêter long, emprunter court (fiche 03)\\
-$V_0$ avec un taux unique par date & acheter le titre sous-coté, vendre le panier équivalent (fiche 02)\\
-APT & portefeuille sans mise et sans risque de facteur : gain nul (fiche 13)\\
+Obligation $=$ panier de zéro-coupons, un seul taux par date & acheter le moins cher des deux, vendre l'autre (partie II, diapo 72 ; fiche 02)\\
+Taux à terme implicites & prêter long et emprunter court $=$ prêt à terme ; si le taux coté diffère, on prend les deux positions opposées (fiche 03)\\
+Obligation callable $=$ classique $-$ call & mêmes flux dans tous les cas, donc même prix (fiche 07)\\
+APT & portefeuille sans mise, sans risque de facteur \textbf{et bien diversifié} ($\sum w_i\epsilon_i=0$) : gain nul (fiche 13)\\
 \midrule
 \textcolor{rouge}{MEDAF : pas un argument d'arbitrage} & c'est un modèle d'\textbf{équilibre} : tous les investisseurs détiennent $M$ (fiche 12)\\
 \bottomrule
 \end{tabularx}
 
-\bloc{Trois liens que l'on oublie}
+\bloc{Sept liens que l'on oublie}
 \begin{itemize}
+\item \cle{De l'aversion au risque aux primes de risque.} Un agent averse au risque exige en moyenne plus que $R_f$ (fiche 10). C'est la même cause qui crée $\pi$ dans le spread (partie II, diapo 56) et $\mu_M-R_f$ dans le MEDAF.
+\item \cle{De la liquidité au prix.} Un marché peu liquide coûte : prime $l$ dans le taux d'une obligation, décote sur le cours d'une action (partie I, diapo 38).
+\item \cle{De l'indice au MEDAF.} $M$ ne s'observe pas ; un indice boursier l'approche. Bêta, SML et alpha dépendent donc de l'indice choisi (critique de Roll ; partie I, diapo 178).
+\item \cle{De l'efficience à la valeur.} Sur un marché efficient, le prix ne s'écarte pas durablement de la somme des flux actualisés (introduction, diapo 29) : les formules de prix de cette fiche donnent cette valeur.
 \item \cle{Du MEDAF au prix de l'action.} Le MEDAF donne le taux exigé par les actionnaires, $r_c=R_f+\beta(\mu_M-R_f)$ ; on l'emploie dans l'actualisation des dividendes. Une hausse de $\beta$, à dividendes inchangés, fait \textbf{baisser} le prix.
 \item \cle{Du spread à la prime de risque.} Le spread n'est pas « la prime de risque » : une partie, $p(1-\alpha)$, ne fait que compenser la perte attendue. Seuls $\pi$ (et $l$) rémunèrent le porteur.
 \item \cle{De l'efficience à la performance.} Battre l'indice une année ne prouve rien. Il faut un \textbf{alpha} durable, après correction du risque ; et tester l'efficience, c'est toujours tester \emph{en même temps} le modèle qui définit la rentabilité normale. \hors{Seconde partie de la phrase : hors cours}
@@ -145,7 +175,7 @@ APT & portefeuille sans mise et sans risque de facteur : gain nul (fiche 13)\\
 \begin{enumerate}[itemsep=1.5pt]
 \item $\Delta r$ en décimal, \textbf{avant} de l'élever au carré.
 \item $S=\frac{D}{1+r}$ : ne pas mettre $D$ à la place de $S$.
-\item Le terme de convexité s'ajoute \textbf{toujours}.
+\item À flux fixes, le terme de convexité s'ajoute \textbf{toujours}.
 \item Taux au comptant à 3 ans $\neq$ taux de l'année 3.
 \item Le taux actuariel n'est pas un taux zéro-coupon.
 \item Taux à terme sur $d$ années : puissance $1/d$.
@@ -160,54 +190,50 @@ APT & portefeuille sans mise et sans risque de facteur : gain nul (fiche 13)\\
 
 %==================================================================
 \partie{SUJET BLANC · 2 heures, calculatrice · construit pour cette fiche, ce n'est pas un sujet officiel}
+{\small\textbf{Barème et temps conseillés :} question 1 : 7 points, 40 min ; question 2 : 3 points, 15 min ; question 3 : 4 points, 25 min ; question 4 : 3 points, 15 min ; question 5 : 3 points, 20 min ; relecture : 5 min. Durée et barème sont des hypothèses.\par}
 
-\begin{examen}{(Taux et obligation) Les taux au pair des emprunts d'État à 1, 2 et 3 ans sont 3,5\pc{} ; 4,0\pc{} ; 4,4\pc. (a) Reconstruisez la courbe zéro-coupon. (b) Calculez les taux à terme à 1 an dans 1 an et dans 2 ans. (c) Évaluez une obligation d'État 3 ans, nominal 1000, coupon 6\pc. (d) Donnez son taux actuariel, sa duration, sa sensibilité, sa convexité. (e) Le taux monte de 80 points de base : ordres 1 et 2, valeur exacte. (f) Vous revendrez dans 2 ans : que craignez-vous ?}
+\begin{examen}{(Taux et obligation) Les taux au pair des emprunts d'État à 1, 2 et 3 ans sont 3,5\pc{} ; 4,0\pc{} ; 4,4\pc. (a) Reconstruisez la courbe zéro-coupon. (b) Calculez les taux à terme à 1 an dans 1 an et dans 2 ans. (c) Évaluez une obligation d'État 3 ans, nominal 1000, coupon 6\pc. (d) Donnez son taux actuariel, sa duration, sa sensibilité, sa convexité. (e) Le taux monte de 80 points de base : ordres 1 et 2, valeur exacte. (f) Et si le taux \emph{baissait} de 80 points de base ? Comparez.}
 \textbf{(a)} $b_1=\frac{1}{1{,}035}=0{,}96618$ ; $b_2=\frac{1-0{,}040\,b_1}{1{,}040}=0{,}92438$ ; $b_3=\frac{1-0{,}044(b_1+b_2)}{1{,}044}=0{,}87818$. Donc $r_1=3{,}50$\pc ; $r_2=4{,}01$\pc ; $r_3=4{,}43$\pc.\\
 \textbf{(b)} $f_{1\to2}=\frac{b_1}{b_2}-1=4{,}52$\pc ; $f_{2\to3}=\frac{b_2}{b_3}-1=5{,}26$\pc. Au-dessus des taux au comptant : la courbe est croissante.\\
 \textbf{(c)} $V=60\times0{,}96618+60\times0{,}92438+1060\times0{,}87818=1044{,}30$, au-dessus du pair car le coupon dépasse les taux.\\
-\textbf{(d)} $V(4\pc)=1055{,}50$ et $V(5\pc)=1027{,}23$ : interpolation $4{,}40$\pc{} (exact : $r=4{,}392$\pc). $D=2{,}837$ ans ; $S=2{,}718$ ; $C=10{,}22$.\\
+\textbf{(d)} $V(4\pc)=1055{,}50$ et $V(5\pc)=1027{,}23$ : interpolation $4{,}40$\pc{} (exact : $r=4{,}392$\pc). Flux actualisés : $57{,}48$ ; $55{,}06$ ; $931{,}77$. $D=\frac{57{,}48\times1+55{,}06\times2+931{,}77\times3}{1044{,}30}=2{,}837$ ans ; $S=\frac{D}{1{,}04392}=2{,}718$ ; $C=\frac{57{,}48\times2+55{,}06\times6+931{,}77\times12}{1044{,}30\times1{,}04392^2}=10{,}22$. Avec 4,40\pc : mêmes $D$ et $S$, $C=10{,}21$ ; en (e), valeur exacte $1021{,}70$. Les deux sont acceptables.\\[3pt]
 \textbf{(e)} Ordre 1 : $-2{,}174$\pc, soit $1021{,}59$. Ordre 2 : $-2{,}142$\pc, soit $1021{,}94$. Exact : $1021{,}93$.\\
-\textbf{(f)} Horizon $2<D=2{,}84$ : le risque de revente domine, on craint une \textbf{hausse}. Avec $+80$ points de base tout de suite, le rendement annuel sur 2 ans passe de 4,39 à 4,06\pc.
+\textbf{(f)} $V(3{,}592\pc)=1067{,}35$, soit $+23{,}05$ ($+2{,}21$\pc), contre $-22{,}37$ ($-2{,}14$\pc) à la hausse. L'ordre 1 donne $\pm22{,}71$ : il surestime la perte et sous-estime le gain. Cette dissymétrie vient de la convexité (partie II, diapo 51).\\
+\textbf{Prolongement} \hors{maths financières, séance 3 ; absent du cours de Marchés Financiers 1} : pour une revente dans 2 ans, l'horizon est inférieur à $D$ ; on craint une hausse, qui ramènerait le rendement annuel de 4,39 à 4,06\pc{} (courbe plate au taux actuariel).
 \end{examen}
 
 \begin{examen}{(Crédit) Une entreprise émet le même titre que ci-dessus, avec un spread de 1,5 point. (a) Quel est son prix ? (b) Comparez avec l'approximation par la sensibilité. (c) Si le recouvrement est de 40\pc{} et si $\pi+l=0{,}6$ point, quelle probabilité annuelle de défaut le marché retient-il ? (d) Critiquez le résultat.}
 \textbf{(a)} Au taux $4{,}392+1{,}5=5{,}892$\pc : $1002{,}90$.\\
-\textbf{(b)} $-S\,V\,\Delta s=-2{,}718\times1044{,}30\times0{,}015=-42{,}57$, soit $1001{,}73$ : la baisse exacte est de 41,40 ; l'écart vient de la convexité.\\
+\textbf{(b)} $-S\,V\,\Delta s=-2{,}718\times1044{,}30\times0{,}015=-42{,}58$, soit $1001{,}72$ : la baisse exacte est de 41,40 ; l'écart vient de la convexité.\\
 \textbf{(c)} $p=\frac{s-(\pi+l)}{1-\alpha}=\frac{0{,}015-0{,}006}{0{,}6}=1{,}5$\pc.\\
-\textbf{(d)} Le triangle néglige les termes en $rp$ et $sp$ ; il est écrit pour \textbf{une} période, alors que le titre dure 3 ans ; $\pi$ et $l$ varient avec la conjoncture et ne s'observent pas directement.
+\textbf{(d)} Le triangle néglige les termes en $rp$ et $sp$ ; il est écrit pour \textbf{une} période, alors que le titre dure 3 ans ; $\pi$ et $l$ varient avec la conjoncture et ne s'observent pas directement. Sur une période, sans négliger ces termes : $p=\frac{0{,}009}{0{,}6\times1{,}05892}=1{,}42$\pc.
 \end{examen}
 
-\begin{examen}{(Portefeuille) Titre 1 : $\mu_1=6$\pc, $\sigma_1=10$\pc. Titre 2 : $\mu_2=12$\pc, $\sigma_2=20$\pc. $\rho=0{,}1$ ; $R_f=3$\pc. (a) Portefeuille de variance minimale. (b) Portefeuille tangent et son ratio de Sharpe. (c) Un client accepte $\sigma=10$\pc : que lui proposer, et que gagne-t-il par rapport au titre 1 seul ? (d) Vérifiez que les deux titres sont sur la SML si le portefeuille tangent est le portefeuille de marché.}
-\textbf{(a)} $\sigma_{12}=0{,}002$ ; $w_1=\frac{\sigma_2^2-\sigma_{12}}{\sigma_1^2+\sigma_2^2-2\sigma_{12}}=\frac{0{,}038}{0{,}046}=82{,}6$\pc ; $\mu=7{,}04$\pc ; $\sigma=9{,}28$\pc : \textbf{moins} que le titre le moins risqué.\\
-\textbf{(b)} Poids proportionnels à $(\mu_1-R_f)\sigma_2^2-(\mu_2-R_f)\sigma_{12}=0{,}00102$ et $(\mu_2-R_f)\sigma_1^2-(\mu_1-R_f)\sigma_{12}=0{,}00084$ : $w_1=54{,}8$\pc. $\mu_T=8{,}71$\pc ; $\sigma_T=11{,}03$\pc ; Sharpe $=0{,}518$, supérieur à ceux des deux titres (0,30 et 0,45).\\
-\textbf{(c)} $\frac{10}{11{,}03}=90{,}7$\pc{} en portefeuille tangent, 9,3\pc{} en actif sans risque : $\mu=3+0{,}518\times10=8{,}18$\pc, contre 6\pc{} pour le titre 1, à risque égal.\\
-\textbf{(d)} $\beta_1=0{,}525$ et $\beta_2=1{,}576$. SML : $3+0{,}525\times5{,}71=6$\pc{} et $3+1{,}576\times5{,}71=12$\pc. Vérifié : dire que $M$ est efficient équivaut à dire que tous les titres sont sur la SML.
+\begin{examen}{(Portefeuille) Titre 1 : $\mu_1=6$\pc, $\sigma_1=10$\pc. Titre 2 : $\mu_2=13{,}5$\pc, $\sigma_2=20$\pc. $\rho=0{,}1$ ; $R_f=3$\pc. (a) Portefeuille de variance minimale. (b) Comparez les ratios de Sharpe des mélanges contenant 40, 50 et 60\pc{} de titre 1. Lequel est le portefeuille tangent, à 10\pc{} près ? (c) Un client accepte $\sigma=10$\pc : que lui proposer, et que gagne-t-il par rapport au titre 1 seul ? (d) Vérifiez que les deux titres sont sur la SML si le portefeuille tangent est le portefeuille de marché.}
+\textbf{(a)} $\sigma_{12}=0{,}002$ ; $w_1=\frac{\sigma_2^2-\sigma_{12}}{\sigma_1^2+\sigma_2^2-2\sigma_{12}}=\frac{0{,}038}{0{,}046}=82{,}6$\pc ; $\mu=7{,}30$\pc ; $\sigma=9{,}28$\pc : \textbf{moins} que le titre le moins risqué.\\
+\textbf{(b)} 40\pc : $\frac{10{,}5-3}{13{,}02}=0{,}576$ ; 50\pc : $\frac{9{,}75-3}{11{,}62}=0{,}581$ ; 60\pc : $\frac{9-3}{10{,}47}=0{,}573$. Le mélange 50/50 a le Sharpe maximal : $\mu_T=9{,}75$\pc ; $\sigma_T=11{,}62$\pc. Il bat les deux titres (0,300 et 0,525).\\
+\textbf{(c)} $\frac{10}{11{,}62}=86{,}1$\pc{} en portefeuille tangent, 13,9\pc{} en actif sans risque : $\mu=3+0{,}581\times10=8{,}81$\pc, contre 6\pc{} pour le titre 1, à risque égal.\\
+\textbf{(d)} $\sigma_{1T}=0{,}5\times0{,}01+0{,}5\times0{,}002=0{,}006$ ; $\sigma_{2T}=0{,}5\times0{,}04+0{,}5\times0{,}002=0{,}021$ ; $\sigma_T^2=0{,}0135$. Donc $\beta_1=0{,}444$ et $\beta_2=1{,}556$. SML : $3+0{,}444\times6{,}75=6$\pc{} et $3+1{,}556\times6{,}75=13{,}5$\pc. Vérifié : dire que $M$ est efficient équivaut à dire que tous les titres sont sur la SML.
 \end{examen}
 
-\begin{examen}{(Action) Une action versera un dividende de 4~€ dans un an, en croissance de 3\pc{} par an. $\beta=1{,}2$ ; $R_f=3$\pc{} ; $\mu_M=8$\pc. Elle cote 60~€. (a) Quelle est sa valeur théorique ? (b) Où se trouve-t-elle par rapport à la SML ? Que faire ? (c) Le taux exigé monte de 0,5 point : effet ?}
-\textbf{(a)} $r_c=3+1{,}2\times5=9$\pc ; $P=\frac{4}{0{,}09-0{,}03}=66{,}67$~€.\\
-\textbf{(b)} Au cours de 60~€, la rentabilité attendue vaut $\frac{4}{60}+3$\pc${}=9{,}67$\pc{} $>9$\pc : le titre est \textbf{au-dessus} de la SML, donc sous-évalué. Acheter ; les achats font monter le cours jusqu'à 66,67~€, et la rentabilité attendue revient à 9\pc.\\
+\begin{examen}{(Action) Une action versera un dividende de 4~€ dans un an, en croissance de 3\pc{} par an. $\beta=1{,}2$ ; $R_f=3$\pc{} ; $\mu_M=8$\pc. La société n'a pas de dette. L'action cote 60~€. (a) Quelle est sa valeur théorique ? (b) Où se trouve-t-elle par rapport à la SML ? Que faire ? (c) Le taux exigé monte de 0,5 point : effet ?}
+\textbf{(a)} $r_c=3+1{,}2\times5=9$\pc{} (sans dette, $r_a=r_c$) ; $P=\frac{4}{0{,}09-0{,}03}=66{,}67$~€.\\
+\textbf{(b)} Au cours de 60~€, le taux $x$ qui vérifie $60=\frac{4}{x-0{,}03}$ est $x=\frac{4}{60}+3\pc=9{,}67\pc>9\pc$ : le titre est \textbf{au-dessus} de la SML, donc sous-évalué. Acheter ; les achats font monter le cours jusqu'à 66,67~€, et la rentabilité attendue revient à 9\pc.\\
 \textbf{(c)} $\frac{4}{0{,}065}=61{,}54$~€, soit $-7{,}7$\pc.\\
 \textbf{Nuance attendue :} le résultat dépend fortement de $g$ ; avec $g=2$\pc, la valeur tombe à $57{,}14$~€ et la conclusion s'inverse.
 \end{examen}
 
 \begin{examen}{(Réflexion) « Un gérant a battu son indice de 3 points l'an dernier : le marché n'est donc pas efficient. » Discutez en une quinzaine de lignes.}
-\textbf{1. Mesure.} L'écart brut ignore le risque : avec $\beta>1$ et un marché en hausse, dépasser l'indice est attendu, sans aucun talent. Il faut l'alpha de Jensen, ou un ratio de Sharpe si le portefeuille est toute la richesse du client.\\
+\textbf{1. Mesure.} L'écart brut ignore le risque : avec $\beta>1$ et un marché qui rapporte plus que $R_f$, dépasser l'indice est attendu, sans aucun talent. Avec $\beta=1{,}5$ et $\overline R_M-R_f=6$ points, l'écart attendu est $0{,}5\times6=3$ points : l'alpha est nul. Il faut l'alpha de Jensen, ou un ratio de Sharpe si le portefeuille est toute la richesse du client.\\
 \textbf{2. Hasard.} Sur un an et sur des centaines de gérants, beaucoup battent l'indice par chance. L'efficience exclut des profits anormaux \textbf{durables et récurrents}, pas une bonne année.\\
 \textbf{3. Forme d'efficience.} Un gain fondé sur les prix passés contredit la forme faible ; sur l'information publique, la forme semi-forte ; sur une information privée, seulement la forme forte.\\
 \textbf{4. Conclusion.} L'affirmation est abusive : une seule observation, non corrigée du risque, ne réfute rien. Il faudrait un alpha positif, net de frais, répété sur plusieurs périodes. À l'inverse, si les prix reflétaient toujours tout, personne ne paierait pour s'informer (paradoxe de Grossman et Stiglitz) : l'efficience parfaite est une limite.
 \end{examen}
 
-%------------------------------------------------------------------
-\bloc{Dans quel ordre réviser}
-\begin{tabularx}{\linewidth}{@{}>{\color{bleu}\sffamily\bfseries}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{7.2cm}@{}}
-\toprule Priorité & \textbf{Fiches} & \textbf{Vous êtes prêt quand…}\\ \midrule
-1 & 04, 05, 02, 03 & vous redémontrez $D=S(1+r)$, $C$ et le taux à terme sans regarder\\
-2 & 01, 06, 12, 11 & vous tracez CML et SML et placez un titre mal évalué\\
-3 & 13, 10, 09, 08, 07 & vous expliquez APT et MEDAF, leurs différences, en cinq phrases\\
-4 & 14, puis le bonus de 14 & vous choisissez entre Sharpe, Treynor et Jensen selon le client\\
-Fin & sujet blanc ci-dessus, fiches 16 et 18 & en temps réel, sans fiche, puis correction\\
-\bottomrule
-\end{tabularx}
-{\footnotesize\color{gris}L'ordre place les obligations en tête : c'est une hypothèse sur l'épreuve, pas une information officielle. Le programme, lui, ne hiérarchise pas les parties.\par}
+\begin{examen}{(Cours, 10 minutes, hors du temps de l'épreuve) (a) Pourquoi le prix d'une obligation à taux flottant varie-t-il peu ? (b) Pourquoi une obligation callable verse-t-elle un coupon plus élevé ? (c) Deux différences entre le MEDAF et l'APT. Sont-ils incompatibles ?}
+\textbf{(a)} Son coupon suit le taux du marché : c'est lui qui s'ajuste, pas le prix. Le risque de crédit, lui, reste.\\
+\textbf{(b)} Elle contient un call au profit de l'\textbf{émetteur}, qui remboursera si les taux baissent. Le porteur se fait payer cet avantage par un coupon plus élevé ou une pénalité.\\
+\textbf{(c)} Le MEDAF suppose un portefeuille de marché efficient et un seul facteur ; l'APT ne demande que l'absence d'arbitrage, une structure factorielle et beaucoup d'actifs, avec plusieurs facteurs dont elle ne dit ni le nombre ni l'identité. Ils sont compatibles : avec le marché pour seul facteur, la relation est la même.
+\end{examen}
+
 \end{document}

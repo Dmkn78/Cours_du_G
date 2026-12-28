@@ -41,7 +41,7 @@ $Q=wA+(1-w)F$, donc $\overline R_Q=R_F+w(\overline R_A-R_F)$. Comme $\beta_F=0$,
 Tous les mélanges de $A$ et de $F$ sont donc sur une droite de pente $T_A$. Celle du marché vaut $T_M=\overline R_M-R_F$.
 \end{demo}
 \begin{validite}
-À utiliser quand le fonds n'est qu'\textbf{une partie} d'un patrimoine bien diversifié : son risque spécifique disparaît dans l'ensemble. Suppose $\beta_A>0$.
+À utiliser quand le fonds n'est qu'\textbf{une partie} d'un patrimoine bien diversifié : son risque spécifique disparaît dans l'ensemble. Suppose $\beta_A>0$. \hors{Règle d'emploi hors diapos, déduite de la mesure du risque}
 \end{validite}
 
 %------------------------------------------------------------------
@@ -125,16 +125,18 @@ Diapos 198 et 199 : la droite de pente $SR$ est placée dans « le plan moyenne-
 \draw[fleche](a.east)--(b.west);\draw[fleche](a.east)--(c.west);\draw[fleche](c.east)--(d.west);\draw[fleche](c.east)--(e.west);
 \draw[fleche](d.east)--(f.west);\draw[fleche](d.east)--(g.west);
 \end{tikzpicture}}
+La diapo 206 distingue trois types : \textbf{discrétionnaire} (individuelle, sous mandat), \textbf{institutionnelle} (pour des investisseurs institutionnels) et \textbf{collective} (OPCVM ; fonds de pension à la diapo 211).
+
 \begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
 \toprule & \textbf{Gestion sous mandat} & \textbf{Gestion collective}\\ \midrule
 Contrat & mandat signé entre mandant (investisseur) et mandataire (gérant) & la \textbf{souscription} vaut adhésion à la notice ou au règlement\\
-Portefeuille & propre au client & commun à tous les porteurs (OPCVM, fonds de pension)\\
+Portefeuille & propre au client & commun à tous les porteurs\\
 Clients types & particuliers fortunés, entreprises (trésorerie, épargne salariale), banques (fonds propres), assurances (réserves) & épargnants, même modestes\\
 \bottomrule
 \end{tabularx}
 
 \textbf{Le mandat précise :} capacité du mandant, objectifs et \emph{benchmark}, rémunération, instruments autorisés (dérivés sur autorisation spécifique), \emph{reporting} au moins trimestriel, mesure de performance, droit applicable.\\
-\textbf{La SGP} respecte un minimum de fonds propres. Elle est agréée et contrôlée (AMF en France, SEC aux États-Unis) et adhère en général à une association professionnelle (AFG). Elle peut faire les deux types de gestion ; un OPCVM peut lui déléguer la sienne.
+\textbf{La SGP} respecte un minimum de fonds propres. Elle est agréée et contrôlée (AMF en France, SEC aux États-Unis) et adhère en général à l'AFG (Association française de la gestion financière). Elle peut faire les deux types de gestion ; un OPCVM peut lui déléguer la sienne.
 
 %------------------------------------------------------------------
 \bloc{OPCVM : valeur liquidative, avantages, SICAV contre FCP}
@@ -143,6 +145,7 @@ Clients types & particuliers fortunés, entreprises (trésorerie, épargne salar
 \[ V_t=\frac{AN_t}{N_t}=\frac{\text{actifs gérés}-\text{dettes}}{\text{nombre de parts}}\qquad\qquad V_t(c)\;<\;V_t\;<\;V_t(s) \]
 {\centering\footnotesize $V_t$ : valeur liquidative · $V_t(s)$ : prix de souscription (droits d'entrée) · $V_t(c)$ : prix de rachat (droits de sortie)\par}
 \end{formule}
+$V_t$ est publiée périodiquement (chaque jour pour les grands fonds). Droits d'entrée, droits de sortie et \textbf{frais de gestion} (en \pc{} des actifs) rémunèrent le gérant et couvrent les coûts.
 \begin{exemple}
 Portefeuille 120 M€, dettes 8 M€, 2 millions de parts : $V=\frac{120-8}{2}=56$~€. Droits d'entrée 2\pc, de sortie 1\pc{} : $V(s)=57{,}12$~€ et $V(c)=55{,}44$~€. Si $V$ passe à 60~€, le fonds a gagné $7{,}14$\pc, mais le porteur qui sort touche $59{,}40$~€ : il gagne $\frac{59{,}40}{57{,}12}-1=3{,}99$\pc.
 \end{exemple}
@@ -165,9 +168,22 @@ Types & monétaires, obligataires, actions, diversifiées & aussi FCPE (épargne
 \bottomrule
 \end{tabularx}
 \end{minipage}
+\par\medskip\textbf{Ordres de grandeur en France} (AMF, diapos 216 à 223). Retenir les tendances plus que les chiffres.\par\smallskip
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrl@{}}
+\toprule \textbf{Indicateur} & \textbf{Début} & \textbf{Fin} & \textbf{Années}\\ \midrule
+Nombre de SGP en activité & 538 & 708 & 2007--2021\\
+Encours gérés (Md€) & 2\,867 & 5\,110 & 2012--2021\\
+\quad dont part de la gestion \textbf{collective} & 51,3\pc & 64,5\pc & 2012--2021\\
+Effectifs des SGP & 15\,034 & 21\,028 & 2008--2021\\
+\quad dont part des gérants financiers & 28,4\pc & 24,4\pc & 2008--2021\\
+SGP agréées pour les instruments \textbf{non cotés} & 40\pc & 56\pc & déc. 2010--sept. 2022\\
+OPC actions (Md€), passés devant les OPC monétaires (387, puis 392) & 312 & 435 & 2016--2021\\
+\bottomrule
+\end{tabularx}\par\smallskip
+\textbf{Qui détient les SGP (2021) ?} Les établissements de crédit : 18\pc{} des sociétés, mais 66\pc{} des encours. Les personnes physiques et autres personnes morales : 70\pc{} des sociétés, mais 9\pc{} des encours. Les premières sont donc peu nombreuses mais grandes, les secondes nombreuses mais petites. Le reste revient surtout aux assureurs et mutuelles (23\pc{} des encours).
 \begin{source}
 Diapo 206 : SICAV y est développé en « société à capital variable » ; le nom exact est société \textbf{d'investissement} à capital variable. Diapo 210 : les SGP y sont assimilées aux \emph{mutual funds}. C'est faux : un \emph{mutual fund} est l'équivalent d'un \textbf{OPCVM} (diapo 211), une SGP est une \emph{asset management company}. Diapo 206, encore : les \emph{mutual funds} sont des fonds \textbf{ouverts}, pas « ouverts ou fermés ».\\
-Diapo 215 : les quotas (50\pc{} de non coté pour un FCPR, 60\pc{} de sociétés innovantes pour un FCPI) sont ceux des diapos ; la réglementation a pu changer. Les statistiques de l'AMF (diapos 216 à 223) sont datées : inutile de les apprendre.
+Diapo 215 : les quotas (50\pc{} de non coté pour un FCPR, 60\pc{} de sociétés innovantes pour un FCPI) sont ceux des diapos ; la réglementation a pu changer.
 \end{source}
 
 %==================================================================

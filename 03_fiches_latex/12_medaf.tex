@@ -54,15 +54,16 @@ $\mu_Q=R_f+w_M(\mu_M-R_f)$ et $\sigma_Q=w_M\sigma_M$, car $F$ n'a ni variance ni
 \textbf{Étape 2.} On remplace : $\mu_i=\lambda+\dfrac{\mu_M-\lambda}{\sigma_M^2}\,\sigma_{iM}$. On pose $\beta_i=\dfrac{\sigma_{iM}}{\sigma_M^2}$ : $\boxed{\mu_i=\lambda+\beta_i(\mu_M-\lambda)}$\\[3pt]
 \textbf{Étape 3.} L'actif sans risque a une covariance nulle avec $M$, donc $\mu_F=\lambda$. Ainsi $\lambda=R_f$.
 \end{demo}
-\begin{demo}[title={POURQUOI LA PROPOSITION EST VRAIE · \normalfont\sffamily hors cours}]
-On part de $M$ et on place une petite fraction $x$ (positive ou négative, H6) dans le titre $i$, le reste $1-x$ dans $M$. Alors $\mu(x)=\mu_M+x(\mu_i-\mu_M)$ et $\sigma^2(x)=x^2\sigma_i^2+(1-x)^2\sigma_M^2+2x(1-x)\sigma_{iM}$.\\
-$M$ a le ratio de Sharpe maximal : la dérivée de $\frac{\mu(x)-R_f}{\sigma(x)}$ est nulle en $x=0$. Or $\mu'(0)=\mu_i-\mu_M$ et $\sigma'(0)=\frac{\sigma_{iM}-\sigma_M^2}{\sigma_M}$. La condition s'écrit
+\begin{demo}[title={POURQUOI LA PROPOSITION EST VRAIE QUAND $F$ EXISTE · \normalfont\sffamily hors cours}]
+On place $x$ (positif ou négatif, H6) dans le titre $i$ et $1-x$ dans $M$ : $\mu(x)=\mu_M+x(\mu_i-\mu_M)$ et $\sigma^2(x)=x^2\sigma_i^2+(1-x)^2\sigma_M^2+2x(1-x)\sigma_{iM}$.\\
+$M$ a le ratio de Sharpe maximal : la dérivée de $\frac{\mu(x)-R_f}{\sigma(x)}$ est nulle en $x=0$. Or $\mu'(0)=\mu_i-\mu_M$ et $\sigma'(0)=\frac{\sigma_{iM}-\sigma_M^2}{\sigma_M}$. Donc :
 \[ (\mu_i-\mu_M)\,\sigma_M=(\mu_M-R_f)\,\frac{\sigma_{iM}-\sigma_M^2}{\sigma_M}\iff\mu_i-\mu_M=(\mu_M-R_f)(\beta_i-1)\iff\mu_i=R_f+\beta_i(\mu_M-R_f)\]
+\textbf{Réciproque.} Si $\mu_i-R_f=\theta\sigma_{iM}$ pour tout $i$ ($\theta>0$), tout portefeuille $p$ vérifie $\mu_p-R_f=\theta\sigma_{pM}=\theta\rho_{pM}\sigma_p\sigma_M$. Son ratio de Sharpe, $\theta\rho_{pM}\sigma_M$, ne dépasse pas $\theta\sigma_M$, celui de $M$ : $M$ est efficient. Sans $F$, on admet le résultat.
 \end{demo}
 \begin{minipage}[t]{.49\linewidth}\vspace{0pt}
 \textbf{Version standard} (Sharpe, Lintner, Treynor, Mossin). Il existe un actif sans risque :
 \[ \mu_i=R_f+\beta_i(\mu_M-R_f) \]
-$R_f$ est approché par le rendement nominal des obligations d'État, si l'inflation est faible et le risque de défaut de l'État nul.
+$R_f$ : rendement nominal des obligations d'État, si l'inflation est faible et leur risque de défaut nul.
 \end{minipage}\hfill
 \begin{minipage}[t]{.49\linewidth}\vspace{0pt}
 \textbf{Version zéro-bêta} (Black). Pas d'actif sans risque, mais ventes à découvert libres. $z$ est un actif \textbf{non corrélé} avec $M$ :
@@ -83,7 +84,7 @@ B & 50\pc & 0,25 & 0,0225 & 0,694 & \textbf{9,47\pc} & 19,89\pc\\
 $\beta_A=\frac{0{,}8\times0{,}35\times0{,}18}{0{,}18^2}=1{,}556$ et $\mu_A=6+1{,}556\times5=13{,}78$\pc. \textbf{B a un écart-type plus élevé que A et rapporte pourtant moins} : presque tout son risque est spécifique.
 \end{exemple}
 \begin{minipage}[t]{.49\linewidth}\vspace{0pt}\centering
-\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=5.1cm,xmin=0,xmax=58,ymin=4,ymax=21,xlabel={écart-type $\sigma$ (\pc)},ylabel={$\mu$ (\pc)},xtick={0,18,35,50},ytick={6,11,16,21},title={\sffamily\bfseries\footnotesize Plan $(\sigma,\mu)$ : la CML},title style={yshift=-1mm}]
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=4.8cm,xmin=0,xmax=58,ymin=4,ymax=21,xlabel={écart-type $\sigma$ (\pc)},ylabel={$\mu$ (\pc)},xtick={0,18,35,50},ytick={6,11,16,21},title={\sffamily\bfseries\footnotesize Plan $(\sigma,\mu)$ : la CML},title style={yshift=-1mm}]
 \addplot[bleu,very thick,domain=0:52,samples=2]{6+.277778*x};
 \addplot[only marks,mark=*,mark size=2pt,color=encre] coordinates{(18,11)} node[above left,font=\sffamily\scriptsize]{M};
 \addplot[only marks,mark=square*,mark size=2pt,color=rouge] coordinates{(35,13.778)} node[right,xshift=1pt,font=\sffamily\scriptsize]{A};
@@ -93,7 +94,7 @@ $\beta_A=\frac{0{,}8\times0{,}35\times0{,}18}{0{,}18^2}=1{,}556$ et $\mu_A=6+1{,
 \end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}A et B, non efficients, sont \textbf{sous} la CML}
 \end{minipage}\hfill
 \begin{minipage}[t]{.49\linewidth}\vspace{0pt}\centering
-\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=5.1cm,xmin=0,xmax=2,ymin=4,ymax=21,xlabel={bêta},ylabel={$\mu$ (\pc)},xtick={0,.694,1,1.556},xticklabels={0,{0,69},1,{1,56}},ytick={6,11,16,21},title={\sffamily\bfseries\footnotesize Plan $(\beta,\mu)$ : la SML},title style={yshift=-1mm}]
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=4.8cm,xmin=0,xmax=2,ymin=4,ymax=21,xlabel={bêta},ylabel={$\mu$ (\pc)},xtick={0,.694,1,1.556},xticklabels={0,{0,69},1,{1,56}},ytick={6,11,16,21},title={\sffamily\bfseries\footnotesize Plan $(\beta,\mu)$ : la SML},title style={yshift=-1mm}]
 \addplot[bleu,very thick,domain=0:1.9,samples=2]{6+5*x};
 \addplot[only marks,mark=*,mark size=2pt,color=encre] coordinates{(1,11)} node[above left,font=\sffamily\scriptsize]{M};
 \addplot[only marks,mark=square*,mark size=2pt,color=rouge] coordinates{(1.5556,13.778)} node[below right,font=\sffamily\scriptsize]{A};
@@ -171,7 +172,7 @@ Modèle de marché de Sharpe (1963), en rentabilités brutes : $r_{it}=\alpha_i+
 \begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{3cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}X@{}}
 \toprule Test & \textbf{Régression (en excès de $R_f$)} & \textbf{Le MEDAF est conforté si…}\\ \midrule
 Séries temporelles & un titre $i$, $t=1,\dots,T$ :\newline $R_{it}=\alpha_i+\beta_iR_{Mt}+\epsilon_{it}$ & $\alpha_i=0$ \textbf{n'est pas rejeté}, et $\beta_i=0$ \textbf{est rejeté}\\
-Coupe transversale & une date $t$, $i=1,\dots,N$ :\newline $R_i=\gamma_0+\gamma_1\beta_i+\epsilon_i$ & $\gamma_0=0$ \textbf{n'est pas rejeté}, et $\gamma_1=0$ \textbf{est rejeté} ($\gamma_1$ estime la prime de marché)\\
+Coupe transversale & une date $t$, $i=1,\dots,N$ :\newline $R_i=\gamma_0+\gamma_1\beta_i+\epsilon_i$ & $\gamma_0=0$ \textbf{n'est pas rejeté}, et $\gamma_1=0$ \textbf{est rejeté}, avec $\gamma_1>0$ (en moyenne sur les dates, $\gamma_1$ estime la prime de marché)\\
 \bottomrule
 \end{tabularx}\end{center}
 \textbf{Le marché suffit-il ?} On regarde aussi la part de variance expliquée ($R^2$) et si les résidus de titres différents varient ensemble : ce serait le signe d'un facteur oublié.
@@ -212,7 +213,7 @@ Décomposition : risque systématique $\beta^2\sigma_M^2=0{,}0156$, soit 6,25\pc
 \end{examen}
 
 \begin{examen}{Démontrez la relation du MEDAF à partir de l'efficience du portefeuille de marché. Où interviennent l'actif sans risque et la prime de marché ?}
-Les trois étapes du bloc 3 : (1) $\mu_i=\lambda+\theta\sigma_{iM}$ ; (2) application à $M$, d'où $\theta=\frac{\mu_M-\lambda}{\sigma_M^2}$ ; (3) substitution et définition de $\beta_i$. L'actif sans risque fixe $\lambda=R_f$ ; sans lui, $\lambda=\mu_z$ (Black). La prime de marché $\mu_M-R_f=\theta\sigma_M^2$ est la rémunération d'un bêta de 1.\\
+Les trois étapes du bloc 3 : (1) la proposition, admise dans le cours : $\mu_i=\lambda+\theta\sigma_{iM}$, $\theta>0$ ; (2) application à $M$, d'où $\theta=\frac{\mu_M-\lambda}{\sigma_M^2}$ ; (3) substitution et définition de $\beta_i$. L'actif sans risque fixe $\lambda=R_f$ ; sans lui, $\lambda=\mu_z$ (Black). La prime de marché $\mu_M-R_f=\theta\sigma_M^2$ est la rémunération d'un bêta de 1.\\
 \textbf{Attention au sens logique :} le MEDAF ne dit pas que le marché est efficient, il \textbf{traduit} cette hypothèse. Tester l'un, c'est tester l'autre.
 \end{examen}
 

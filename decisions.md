@@ -14,6 +14,9 @@
 | D10 | Une erreur de la source est transcrite telle quelle et signalée ; les fiches donnent la version juste et préviennent de l'écart | Le lecteur ne doit ni apprendre une coquille, ni être surpris par le polycopié. |
 | D11 | Deux conventions de convexité coexistent selon les cours ; les fiches les nomment séparément et donnent le passage de l'une à l'autre | C'est un piège de calcul : facteur $(1+i)^2$. |
 | D12 | Ce qui dépasse le cours (par exemple les moindres carrés sur la courbe) est marqué « hors cours » | Demandé par la mission, mais absent ou peu développé dans les sources. |
+| D13 | Les TD de Marchés Financiers 1 sont signalés comme manquants (README, fiche 00) | Le programme les exige, mais l'archive ne contient que ceux de maths financières. |
+| D14 | Chaque fiche passe par un audit indépendant, une correction, puis une contre-vérification | Le premier tour a trouvé 3 constats critiques et 49 importants, y compris dans les fiches écrites par l'orchestrateur. |
+| D15 | Les rapports de vérification de S01 et S02 ne sont pas archivés | Le mode automatique a refusé leur écriture au vérificateur. Leur verdict est connu (validées, zéro divergence critique) ; seul le demandeur peut autoriser leur écriture. |
 
 ## Découpage des fiches
 

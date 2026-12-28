@@ -23,7 +23,7 @@ VAN globale & \frac{\sum_{m=1}^{n}F_m(1+y)^{n-m}}{(1+i)^{n}}-I & flux replacés 
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}lllL@{}}
 \toprule
- & \textbf{L'emprunteur reçoit} & \textbf{Il rend à l'échéance $t$} & \textbf{Taux d'intérêt équivalent (TIE)}\\ \midrule
+ & \textbf{L'emprunteur reçoit} & \textbf{Il rend à l'échéance $t$} & \textbf{Taux d'intérêt équivalent (TIE), ou taux d'indifférence}\\ \midrule
 Postcompté (terme échu) & $C$ & $C(1+it)$ & taux précompté équivalent : $i'=\dfrac{i}{1+it}$\\[8pt]
 Précompté (terme à échoir) & $C(1-it)$ & $C$ & taux postcompté équivalent : $i'=\dfrac{i}{1-it}$\\
 \bottomrule
@@ -32,7 +32,7 @@ Précompté (terme à échoir) & $C(1-it)$ & $C$ & taux postcompté équivalent 
 Taux précompté $i$ donné. On cherche $i'$ postcompté qui fait passer de la somme reçue à la somme rendue : $C(1-it)(1+i't)=C$, donc $1+i't=\frac{1}{1-it}$ et $i'=\frac{i}{1-it}>i$. On isole $i$ pour l'autre formule. \textbf{Décision :} l'emprunteur préfère un prêt postcompté dès que son taux est \emph{inférieur} au TIE du prêt précompté.
 \end{demo}
 \begin{exemple}
-Escompte de 10~M€ de traites à 70 jours. Banque A : 7\pc{} précompté. Banque B : 7,05\pc{} postcompté. Année de 360 jours.\\
+Escompte (la banque avance l'argent de créances non échues, les traites) de 10~M€ à 70 jours. Banque A : 7\pc{} précompté. Banque B : 7,05\pc{} postcompté. Année de 360 jours.\\
 On convertit A : $i'=\frac{0{,}07}{1-0{,}07\times\frac{70}{360}}=7{,}10$\pc{} postcompté $>7{,}05$\pc. \textbf{B est moins chère}, malgré son taux affiché.\\
 Pour s'aligner tout en restant en précompté, A doit proposer $\frac{0{,}0705}{1+0{,}0705\times\frac{70}{360}}=6{,}95$\pc.
 \end{exemple}
@@ -119,7 +119,7 @@ Exemple suivi dans tout le bloc : \textbf{5~M€, 5 ans, taux fixe de 8\pc.}
 (ii) Différé de $d$ ans & 0 pendant $d$ ans, puis $\frac{C}{n-d}$ & 1\,600\,000 & laisse démarrer le projet / saut ensuite\\
 (iii) In fine & tout le capital la dernière année & 2\,000\,000 & charge légère au début / le plus d'intérêts\\
 (iv) Annuités constantes & $A=C\frac{i}{1-(1+i)^{-n}}=1\,252\,282$ & 1\,261\,410 & charge stable / parfois lourde au début\\
-(v) Annuités $\times(1+g)$ & $A_1=C\,\frac{i-g}{1-\left(\frac{1+g}{1+i}\right)^n}$ ; $g=10$\pc{} : $1\,040\,734$ & 1\,353\,784 & montée progressive, coût contenu\\
+(v) Annuités $\times(1+g)$ & $A_1=C\,\frac{i-g}{1-q^n}$, $q=\frac{1+g}{1+i}$ ; $g=10$\pc{} : $1\,040\,734$ & 1\,353\,784 & montée progressive, coût contenu\\
 (vi) Annuités $+B$ & $A,\ A+B,\dots$ ; $B=100\,000$ : $A=1\,067\,635$ & 1\,338\,176 & comme (v) ; formule de $A$ ci-dessous\\
 \bottomrule
 \end{tabularx}\end{center}
@@ -136,7 +136,7 @@ An & Capital dû & Capital remb. & Intérêts & Annuité\\ \midrule
 5 & 1\,159\,521 & 1\,159\,521 & 92\,761 & 1\,252\,282\\ \midrule
 Total & & 5\,000\,000 & 1\,261\,410 & 6\,261\,410\\
 \bottomrule
-\end{tabularx}
+\end{tabularx}\par{\footnotesize\color{gris}Lignes arrondies à l'euro ; total sans arrondi : 1\,261\,411.}
 \end{minipage}\hfill
 \begin{minipage}[c]{.37\linewidth}\small
 \textbf{Trois contrôles}
@@ -205,11 +205,12 @@ Limite : 3 ans. On peut augmenter le flux de l'année 2, en baissant d'autant ce
 \idee{On paie $I$ aujourd'hui ; la VAN dit combien on reçoit \textbf{en plus}, en euros d'aujourd'hui.}
 \begin{formule}
 \[ \mathit{VAN}=\sum_{m=1}^{n}F_m(1+i)^{-m}-I\qquad\qquad\text{Flux constant : }\mathit{VA}=F\,\frac{1-(1+i)^{-n}}{i}\qquad\text{Flux croissant de }g:\ \mathit{VA}=F\,\frac{1-\left(\frac{1+g}{1+i}\right)^n}{i-g} \]
+{\footnotesize\hfill Dernière formule : $g\ne i$ ; si $g=i$, $\mathit{VA}=\frac{nF}{1+i}$.}
 \end{formule}
 \begin{itemize}
-\item \cle{Décision.} Un projet : on accepte si $\mathit{VAN}\ge0$. Deux projets : on retient la VAN la plus élevée.
+\item \cle{Décision.} Un projet : on accepte si $\mathit{VAN}\ge0$. Deux projets \textbf{exclusifs} : on retient la VAN la plus élevée.
 \item \cle{Titre coté.} On remplace $I$ par la valeur de marché $V$. $\mathit{VAN}>0$ : titre sous-évalué, on achète ; $\mathit{VAN}<0$ : surévalué, on vend. Sur un marché efficient, la VAN d'un titre est nulle, aux écarts très temporaires près.
-\item \cle{Taux $i$.} C'est le coût moyen pondéré du capital : $\mathit{CMPC}=K_C\,\frac{CP}{CP+D}+K_D(1-\text{taux d'impôt})\,\frac{D}{CP+D}$, avec $K_C$ le rendement exigé par les actionnaires et $K_D$ le taux moyen de la dette (intérêts déductibles).
+\item \cle{Taux $i$.} C'est le coût moyen pondéré du capital : $\mathit{CMPC}=K_C\,\frac{CP}{CP+D}+K_D(1-\text{taux d'impôt})\,\frac{D}{CP+D}$, avec $K_C$ le rendement exigé par les actionnaires et $K_D$ le taux moyen de la dette (intérêts déductibles). En général $K_C>K_D$ : en cas de faillite, les prêteurs sont servis avant les actionnaires, qui exigent donc davantage.
 \end{itemize}
 \coupure
 \begin{exemple}
@@ -260,7 +261,7 @@ La VAN choisit B, le TRI choisit A. \textbf{On suit la VAN}, car son hypothèse 
 \coupure
 \begin{itemize}
 \item \cle{Origine du conflit.} Multiplions $I=\sum F_m(1+\mathit{TRI})^{-m}$ par $(1+\mathit{TRI})^n$ : $I(1+\mathit{TRI})^n=\sum F_m(1+\mathit{TRI})^{n-m}$. Le TRI n'est le rendement effectif sur $n$ années que si les flux sont replacés \textbf{au TRI}, taux propre au projet et sans lien avec le marché. La VAN suppose un replacement au taux d'actualisation, un taux de marché.
-\item \cle{Taux d'indifférence $i^*$.} C'est le taux qui égalise les deux VAN, donc le TRI du projet « différence ». Flux B$-$A : $0$ ; $-800$ ; $-600$ ; $-300$ ; $+1100$ ; $+1700$, d'où $i^*=18{,}58$\pc. Si $i<i^*$, on préfère B ; si $i>i^*$, on préfère A.
+\item \cle{Taux d'indifférence $i^*$ entre deux projets.} C'est le taux qui égalise les deux VAN, donc le TRI du projet « différence ». Flux B$-$A : $0$ ; $-800$ ; $-600$ ; $-300$ ; $+1100$ ; $+1700$, d'où $i^*=18{,}58$\pc. Si $i<i^*$, on préfère B ; si $i>i^*$, on préfère A.
 \item \cle{Calcul numérique.} \emph{Bisection} (projet B, $x=1+r$) : on cherche le zéro de $f(x)=3000x^5-300x^4-500x^3-800x^2-2200x-2800$ ; $f(1{,}175)=-1153<0$ et $f(1{,}2375)=308>0$, donc la racine est entre les deux ; on coupe l'intervalle en deux et on recommence, jusqu'à $x=1{,}2256$, soit 22,56\pc. \emph{Newton-Raphson} : $x_{k+1}=x_k-\frac{f(x_k)}{f'(x_k)}$, plus rapide ; pour A, $1{,}10\to1{,}319\to1{,}254\to1{,}243$, soit 24,32\pc.
 \end{itemize}
 \coupure
@@ -274,6 +275,7 @@ La VAN choisit B, le TRI choisit A. \textbf{On suit la VAN}, car son hypothèse 
 \begin{formule}
 \[ \mathit{VANG}=\frac{\sum_{m=1}^{n}F_m(1+y)^{n-m}}{(1+i)^n}-I\qquad\qquad \mathit{TRIG}=\left(\frac{\sum_{m=1}^{n}F_m(1+y)^{n-m}}{I}\right)^{1/n}-1 \]
 \end{formule}
+\textbf{Taux de réinvestissement propre à chaque flux} ($y_m$ pour $F_m$) : $\mathit{VANG}=\dfrac{\sum_{m=1}^{n}F_m(1+y_m)^{n-m}}{(1+i)^n}-I$. C'est la question I de l'examen 2026 (fiche 16), où $i$ est le taux d'échéance $n$.
 \begin{demo}
 On capitalise chaque flux de $m$ à $n$ au taux $y$ ; la valeur acquise totale $\mathit{VF}$ est disponible en $n$, on l'actualise \textbf{sur $n$ années}. Le TRIG annule la VANG : $I(1+\mathit{TRIG})^n=\mathit{VF}$, d'où la formule, sans résolution numérique.\\
 \textbf{Comparaison avec la VAN} (flux intermédiaires positifs) : $\frac{(1+y)^{n-m}}{(1+i)^n}=(1+i)^{-m}\left(\frac{1+y}{1+i}\right)^{n-m}$. Donc $\mathit{VANG}=\mathit{VAN}$ si $y=i$, $\mathit{VANG}>\mathit{VAN}$ si $y>i$, $\mathit{VANG}<\mathit{VAN}$ si $y<i$.
@@ -282,18 +284,18 @@ On capitalise chaque flux de $m$ à $n$ au taux $y$ ; la valeur acquise totale $
 Projets A et B, $i=10$\pc, $y=12$\pc{} : $\mathit{VF}_A=6988{,}13$ et $\mathit{VF}_B=7442{,}04$. $\mathit{VANG}$ : 1339,1 pour A, \textbf{1620,9} pour B. $\mathit{TRIG}$ : 18,43\pc{} pour A, \textbf{19,93\pc} pour B. Les deux critères globaux désignent B : le conflit a disparu.
 \end{exemple}
 \begin{source}
-Séances 1 et 2, p. 24 et 25 : les formules de VANG et TRIG sont imprimées avec $(1+i)^{\mathbf{-m}}$. Il faut $(1+i)^{\mathbf{-n}}$. Avec $-m$, la propriété « $\mathit{VANG}=\mathit{VAN}$ si $y=i$ », énoncée p. 25, serait fausse. Le corrigé de l'examen 2026 (question I, fiche 16) utilise bien l'exposant de fin de projet. P. 24 : « autant de TRI différents qu'il y a de changements de signes » est un maximum, pas une égalité.
+Séances 1 et 2, p. 24 et 25 : les trois formules de VANG et TRIG sont imprimées avec $(1+i)^{\mathbf{-m}}$. Il faut $(1+i)^{\mathbf{-n}}$. Avec $-m$, la propriété « $\mathit{VANG}=\mathit{VAN}$ si $y=i$ », énoncée p. 25, serait fausse. Le corrigé de l'examen 2026 (question I, fiche 16) utilise bien l'exposant de fin de projet.
 \end{source}
 
 \coupure
 \begin{center}\small
-\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{\raggedright\arraybackslash}p{42mm}LL@{}}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{\raggedright\arraybackslash}p{29mm}>{\raggedright\arraybackslash}p{36mm}LL@{}}
 \toprule
-\textbf{Critère} & \textbf{On accepte si} & \textbf{Force} & \textbf{Limite}\\ \midrule
-Délai & délai $\le$ limite interne & simple, mesure la liquidité & ignore la suite du projet ; seuil arbitraire\\
-VAN & $\mathit{VAN}\ge0$ & valeur créée en euros ; classement à privilégier & dépend de $i$ ; réinvestissement implicite à $i$\\
-TRI & $\mathit{TRI}\ge i$ & un taux, facile à communiquer & réinvestissement implicite au TRI ; peut être multiple ou absent\\
-VANG, TRIG & $\mathit{VANG}\ge0$, $\mathit{TRIG}\ge i$ & réinvestissement explicite & il faut justifier $y$\\
+\textbf{Critère} & \textbf{On accepte si} & \textbf{Entre deux projets} & \textbf{Force} & \textbf{Limite}\\ \midrule
+Délai & délai $\le$ limite interne & le délai le plus court & simple, mesure la liquidité & ignore la suite du projet ; seuil arbitraire\\
+VAN & $\mathit{VAN}\ge0$ & la VAN la plus élevée & valeur créée en euros ; classement à privilégier & dépend de $i$ ; réinvestissement implicite à $i$\\
+TRI & $\mathit{TRI}\ge i$ & le TRI le plus élevé, sauf conflit : suivre la VAN & un taux, facile à communiquer & réinvestissement implicite au TRI ; peut être multiple ou absent\\
+VANG, TRIG & $\mathit{VANG}\ge0$, $\mathit{TRIG}\ge i$ & la valeur la plus élevée & réinvestissement explicite & il faut justifier $y$\\
 \bottomrule
 \end{tabularx}\end{center}
 
@@ -337,6 +339,6 @@ Sur 3 ans, 1000~€ deviennent $1000\times1{,}05^6=1340{,}10$ contre $1000\,e^{0
 \end{examen}
 
 \begin{controle}[title={AVANT DE RENDRE SA COPIE}]
-Taux et durée dans la \textbf{même unité} \;·\; versements en début ou en fin de période ? \;·\; capital remboursé total $=C$ \;·\; $\mathit{VAN}$ à $i=0$ : somme des flux, mise déduite \;·\; VAN positive $\iff i<\mathit{TRI}$ si un seul changement de signe \;·\; VANG : exposant $n$, une seule fois \;·\; conclure par une \textbf{décision}.
+Taux et durée dans la \textbf{même unité} \;·\; versements en début ou en fin de période ? \;·\; capital remboursé total $=C$ \;·\; $\mathit{VAN}$ à $i=0$ : somme des flux, mise déduite \;·\; VAN positive $\iff i<\mathit{TRI}$ si la mise vient d'abord et les recettes ensuite (un seul changement de signe) \;·\; VANG : exposant $n$, une seule fois \;·\; conclure par une \textbf{décision}.
 \end{controle}
 \end{document}

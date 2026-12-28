@@ -5,10 +5,10 @@
 
 \begin{formule}[title={L'ESSENTIEL EN QUATRE LIGNES}]\aere
 \begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries}l>{$\displaystyle}l<{$}X@{}}
-Convexité & C=\frac1V\frac{\dd^2V}{\dd r^2}=\frac{1}{V(1+r)^2}\sum_\theta\frac{\theta(\theta+1)F_\theta}{(1+r)^\theta} & courbure relative du prix, toujours $>0$ à flux fixes\\
+Convexité & C=\frac1V\frac{\dd^2V}{\dd r^2}=\frac{1}{V(1+r)^2}\sum_\theta\frac{\theta(\theta+1)F_\theta}{(1+r)^\theta} & courbure relative du prix, $>0$ dès que les flux sont fixes et positifs\\
 Ordre 1 & \frac{\Delta V}{V}\approx-S\,\Delta r & tangente : toujours \textbf{sous} la vraie courbe\\
-Ordre 2 & \frac{\Delta V}{V}\approx-S\,\Delta r+\frac12C(\Delta r)^2 & parabole : bien plus précise\\
-Lecture & |\Delta V|_{\text{baisse des taux}}>|\Delta V|_{\text{hausse des taux}} & dissymétrie \textbf{favorable} au porteur
+Ordre 2 & \frac{\Delta V}{V}\approx-S\,\Delta r+\frac12C(\Delta r)^2 & parabole : bien plus précise, tant que $\Delta r$ reste modéré\\
+Lecture & |\Delta V|_{\text{baisse des taux}}>|\Delta V|_{\text{hausse des taux}} & à $|\Delta r|$ égal, dissymétrie \textbf{favorable} au porteur
 \end{tabularx}
 \end{formule}
 
@@ -32,7 +32,8 @@ Lecture & |\Delta V|_{\text{baisse des taux}}>|\Delta V|_{\text{hausse des taux}
 \item Taux en baisse : il \textbf{sous-estime} le gain.
 \end{itemize}
 \smallskip
-L'erreur ne change donc pas de sens avec $\Delta r$ : c'est un terme en $(\Delta r)^2$.
+L'erreur ne change donc pas de sens avec $\Delta r$ : c'est un terme en $(\Delta r)^2$.\par\smallskip
+\textbf{Dissymétrie.} Par convexité stricte, $V(r-h)+V(r+h)>2V(r)$, donc $V(r-h)-V(r)>V(r)-V(r+h)$. Ici : $+8{,}50$ pour $-1$ point, $-7{,}72$ pour $+1$ point.
 \end{minipage}
 
 %------------------------------------------------------------------
@@ -57,9 +58,12 @@ Le résultat est identique. L'erreur est de croiser les deux : mettre $G$ dans l
 Hausse de 1 point : $-7{,}516$\pc${}+\frac12\times72{,}17\times0{,}01^2=-7{,}516$\pc${}+0{,}361$\pc${}=-7{,}155$\pc. Valeur exacte : $-7{,}168$\pc.
 \end{exemple}
 \begin{exemple}[title={EXEMPLE CHIFFRÉ · MATHS FI}]
-8 ans, nominal 1000, coupon 10\pc, $i=10$\pc : $D=5{,}868$ ; $G=47$. Hausse de 0,8 point :\\
-$P\approx1000\left[1-\frac{5{,}868\times0{,}008}{1{,}1}+\frac{47\times0{,}008^2}{2\times1{,}1^2}\right]=958{,}56$. Exact : $958{,}54$. Avec la duration seule : $957{,}32$.
+8 ans, nominal 1000, coupon 10\pc, $i=10$\pc : $D=5{,}8684$ ; $G=47$. Hausse de 0,8 point :\\
+$P\approx1000\left[1-\frac{5{,}8684\times0{,}008}{1{,}1}+\frac{47\times0{,}008^2}{2\times1{,}1^2}\right]=958{,}56$. Exact : $958{,}54$. Avec la duration seule : $957{,}32$.
 \end{exemple}
+\begin{source}
+Séance 3, p. 11 : le polycopié écrit $47\times0{,}00008$ ; il faut $(\Delta i)^2=0{,}008^2=0{,}000064$. Son résultat (958,564) est juste ; avec 0,00008 on trouverait 958,88.
+\end{source}
 
 %------------------------------------------------------------------
 \bloc{Approximation du prix : démonstration et limites}
@@ -85,20 +89,20 @@ $+3$ pts & 86,58 & 83,43 & 86,93 & $-3{,}15$ & $+0{,}35$\\
 \begin{minipage}[t]{.37\linewidth}\vspace{0pt}
 \textbf{Ce que montre le tableau}
 \begin{itemize}
-\item L'erreur d'ordre 1 est toujours négative et croît comme $(\Delta r)^2$ : doubler $\Delta r$ la \textbf{quadruple}.
-\item L'erreur d'ordre 2 \textbf{change de signe} avec $\Delta r$ et croît comme $(\Delta r)^3$, car $V'''<0$ : prix sous-estimé à la baisse des taux, surestimé à la hausse.
+\item L'erreur d'ordre 1 est toujours négative et croît comme $(\Delta r)^2$ : doubler $\Delta r$ la \textbf{quadruple} environ.
+\item L'erreur d'ordre 2 \textbf{change de signe} avec $\Delta r$ et croît comme $(\Delta r)^3$ (multipliée par 8 environ si $\Delta r$ double), car $V'''<0$ : prix sous-estimé à la baisse des taux, surestimé à la hausse.
 \end{itemize}
 \end{minipage}
 \begin{validite}
-Déplacement \textbf{parallèle} et \textbf{immédiat} de la courbe ; flux \textbf{fixes} (pas de clause de remboursement anticipé, pas de coupon variable) ; pas de défaut. Règle pratique : la sensibilité seule suffit à $\varepsilon$ près tant que $|\Delta r|<\sqrt{2\varepsilon/C}$. Ici, à 0,1\pc{} près : $|\Delta r|<0{,}53$ point.
+Déplacement \textbf{parallèle} et \textbf{immédiat} de la courbe ; flux \textbf{fixes} (pas de clause de remboursement anticipé, pas de coupon variable) ; pas de défaut. Règle pratique \hors{hors cours} : la sensibilité seule suffit à $\varepsilon$ près \emph{environ} tant que $|\Delta r|<\sqrt{2\varepsilon/C}$. Ici, à 0,1\pc{} près : $|\Delta r|<0{,}53$ point.
 \end{validite}
 \begin{piege}
-Le terme de convexité s'\textbf{ajoute} toujours, à la hausse comme à la baisse : $(\Delta r)^2>0$. Le retrancher quand les taux montent est une erreur éliminatoire. Et ne pas oublier le $\frac12$.
+Le terme de convexité s'\textbf{ajoute} toujours, à la hausse comme à la baisse : $(\Delta r)^2>0$. Le retrancher quand les taux montent est une erreur de signe. Et ne pas oublier le $\frac12$.
 \end{piege}
 
 %------------------------------------------------------------------
-\bloc{Ce qui rend un titre convexe : la dispersion des flux}
-\idee{À duration égale, plus les flux sont étalés autour de $D$, plus le titre est convexe.}
+\bloc{Ce qui rend un titre convexe : la dispersion des flux \hors{Hors cours}}
+\idee{À duration et taux égaux, plus les flux sont étalés autour de $D$, plus le titre est convexe.}
 \begin{formule}
 \[ C=\frac{D^2+D+\sigma_\theta^2}{(1+r)^2},\qquad \sigma_\theta^2=\sum_\theta w_\theta(\theta-D)^2\ \text{(variance des dates de flux)} \]
 \end{formule}
@@ -118,14 +122,16 @@ Rente perpétuelle & \frac{2}{r^2}\\
 \begin{minipage}[t]{.5\linewidth}\vspace{0pt}
 \begin{tabularx}{\linewidth}{@{}Xrr@{}}
 \toprule \textbf{La convexité…} & \multicolumn{2}{r@{}}{\textbf{exemple ($r=5$\pc)}}\\ \midrule
-$\nearrow$ avec la maturité & 5 ans : 23 & 20 ans : 200\\
+$\nearrow$ avec la maturité (pair ou au-dessus) & 5 ans : 23 & 20 ans : 200\\
 $\searrow$ avec le coupon & 0\pc : 100 & 9\pc : 66\\
 $\searrow$ avec le taux & à 5\pc : 72 & à 8\pc : 65\\
 \bottomrule
 \end{tabularx}\par{\sffamily\footnotesize\color{gris}Titre de base : 10 ans, coupon 6\pc.}
+
+\textbf{Titre décoté} ($0<c<r$) : $C$ monte \textbf{puis redescend} vers $\frac{2}{r^2}$. Coupon 2\pc, taux 10\pc{} : 279 à 35 ans, 209 à 80 ans.
 \end{minipage}
 
-\schema{Même valeur, même duration (7 ans), même sensibilité : l'haltère est plus convexe ($C=73{,}5$ contre $50{,}8$).}{%
+\schema{Même valeur, même duration (7 ans), même sensibilité à $r=5$\pc : l'haltère est plus convexe ($C=73{,}5$ contre $50{,}8$).}{%
 \begin{tikzpicture}[x=.55cm,y=.95cm]
 \foreach \o/\n in {0/Concentré : zéro-coupon 7 ans,16/Haltère : 50\pc{} à 2 ans + 50\pc{} à 12 ans}{
  \draw[fleche] (\o,0)--(\o+13.4,0); \foreach \t in {0,2,7,12}{\node[below,font=\sffamily\scriptsize] at (\o+\t,-.32){\t};\draw[gris](\o+\t,.05)--(\o+\t,-.05);}
@@ -138,8 +144,8 @@ $\searrow$ avec le taux & à 5\pc : 72 & à 8\pc : 65\\
 \bloc{À quoi sert la convexité}
 \begin{itemize}
 \item \cle{Corriger} l'estimation du prix quand les taux bougent fortement.
-\item \cle{Départager} deux titres de même prix, même taux actuariel et même duration : on préfère le plus convexe, qui perd moins si les taux montent et gagne plus s'ils baissent.
-\item \cle{Affiner la couverture} : égaliser valeur, duration \emph{et} convexité de l'actif et du passif. Pour un portefeuille, $C_\Pi=\sum_jx_jC_j$ avec des poids en valeur de marché.
+\item \cle{Départager} deux titres de même prix, même taux actuariel et même duration : on préfère le plus convexe. À l'ordre 2, il perd moins si les taux montent et gagne plus s'ils baissent (déplacement parallèle).
+\item \cle{Affiner la couverture} \hors{hors cours} : égaliser valeur, duration \emph{et} convexité de l'actif et du passif. Pour un portefeuille, $C_\Pi=\sum_jx_jC_j$ avec des poids en valeur de marché.
 \end{itemize}
 \begin{piege}
 « Plus de convexité, c'est toujours mieux » n'est vrai qu'\textbf{à prix et rendement égaux}. Si le marché la fait payer, le titre plus convexe offre un rendement plus faible, et l'avantage ne se réalise que si les taux bougent assez. Un titre remboursable au gré de l'émetteur peut même devenir \textbf{concave} quand les taux baissent (fiche 07).
@@ -149,7 +155,7 @@ $\searrow$ avec le taux & à 5\pc : 72 & à 8\pc : 65\\
 \partie{QUESTIONS PROBABLES À L'EXAMEN · la première est tombée en maths fi le 5 janvier 2026}
 
 \begin{examen}{Qu'est-ce que la convexité d'une obligation ? Pourquoi mesure-t-on la convexité d'un titre obligataire ?}
-\textbf{Définition.} C'est la dérivée seconde du prix par rapport au taux, rapportée au prix : $C=\frac1V\frac{\dd^2V}{\dd r^2}$, soit $\frac{1}{V(1+r)^2}\sum\frac{\theta(\theta+1)F_\theta}{(1+r)^\theta}$, toujours positive à flux fixes. Elle mesure la courbure de la relation prix-taux.\\
+\textbf{Définition.} C'est la dérivée seconde du prix par rapport au taux, rapportée au prix : $C=\frac1V\frac{\dd^2V}{\dd r^2}$, soit $\frac{1}{V(1+r)^2}\sum\frac{\theta(\theta+1)F_\theta}{(1+r)^\theta}$, positive dès que les flux sont fixes et positifs. Elle mesure la courbure de la relation prix-taux. \textbf{En maths fi}, donner la définition du cours : $G=\frac{\sum k(k+1)C_k(1+i)^{-k}}{\sum C_k(1+i)^{-k}}=(1+i)^2\,\frac{P''(i)}{P(i)}$.\\
 \textbf{Pourquoi.} (1) La sensibilité est une approximation linéaire, valable pour de faibles variations de taux ; la convexité ajoute le terme $\frac12C(\Delta r)^2$. (2) Elle explique la dissymétrie : à $|\Delta r|$ égal, le gain dépasse la perte. (3) Elle départage deux titres de même duration.\\
 \textbf{Pour les points de précision :} un schéma avec la courbe et sa tangente, plus un exemple chiffré.
 \end{examen}
@@ -160,7 +166,7 @@ Ordre 1 : $1044{,}52\,(1-4{,}382\times0{,}015)=975{,}86$. Ordre 2 : on ajoute $1
 Exact (à 5,5\pc) : $978{,}65$. L'erreur passe de $-2{,}78$ à $+0{,}09$. L'ordre 1 surestime la perte ; l'ordre 2 la sous-estime très légèrement, car $V'''<0$.
 \end{examen}
 
-\begin{examen}{Un zéro-coupon à 7 ans et un portefeuille investi à parts égales en zéro-coupons à 2 ans et à 12 ans ont la même valeur. Le taux est de 5\pc. Lequel choisissez-vous si vous anticipez une forte variation des taux, sans en connaître le sens ?}
+\begin{examen}{Un zéro-coupon à 7 ans et un portefeuille investi à parts égales en zéro-coupons à 2 ans et à 12 ans ont la même valeur. Le taux est de 5\pc. Lequel choisissez-vous si vous anticipez une forte variation des taux, sans en connaître le sens ? \hors{Hors cours}}
 Durations égales : $\frac12(2+12)=7$. Convexités : $\frac{7\times8}{1{,}05^2}=50{,}8$ contre $\frac{\frac12(2\times3+12\times13)}{1{,}05^2}=73{,}5$. On choisit \textbf{l'haltère}.\\
 \begin{tabular}{@{}lrrrr@{}}
 Taux final & 3\pc & 4\pc & 6\pc & 7\pc\\
@@ -171,11 +177,11 @@ Haltère & $+14{,}94$\pc & $+7{,}05$\pc & $-6{,}32$\pc & $-11{,}98$\pc
 \end{examen}
 
 \begin{examen}{Une rente perpétuelle est évaluée à 5\pc. Le taux passe à 6\pc. Comparez la variation exacte et les approximations d'ordres 1 et 2. Que concluez-vous ?}
-$S=\frac1r=20$ et $C=\frac{2}{r^2}=800$. Exact : $\frac{0{,}05}{0{,}06}-1=-16{,}67$\pc. Ordre 1 : $-20$\pc. Ordre 2 : $-20+\frac12\times800\times0{,}01^2=-20+4=-16$\pc.\\
+$S=\frac1r=20$ et $C=\frac{2}{r^2}=800$. Exact : $\frac{0{,}05}{0{,}06}-1=-16{,}67$\pc. Ordre 1 : $-20$\pc. Ordre 2 : $-20\pc+\frac12\times800\times0{,}01^2=-20\pc+4\pc=-16$\pc.\\
 Plus le titre est long, plus la convexité pèse : ici la duration seule se trompe de 3,3 points pour un seul point de taux.
 \end{examen}
 
-\begin{examen}{Démontrez que, à duration et taux donnés, le zéro-coupon est le titre à flux positifs qui a la plus faible convexité.}
+\begin{examen}{Démontrez que, à duration et taux donnés, le zéro-coupon est le titre à flux positifs qui a la plus faible convexité. \hors{Hors cours}}
 $C(1+r)^2=D^2+D+\sigma_\theta^2$. À $D$ et $r$ fixés, seul $\sigma_\theta^2\ge0$ varie. Il est nul si et seulement si tous les flux tombent à une seule date : c'est le zéro-coupon, avec $C=\frac{D(D+1)}{(1+r)^2}$.
 \end{examen}
 
@@ -183,18 +189,18 @@ $C(1+r)^2=D^2+D+\sigma_\theta^2$. À $D$ et $r$ fixés, seul $\sigma_\theta^2\ge
 $G$ ne contient pas $\frac{1}{(1+i)^2}$ : il fallait $C=\frac{47}{1{,}1^2}=38{,}84$. Il obtient $958{,}82$ au lieu de $958{,}56$ (exact : $958{,}54$). La correction est surestimée de 21\pc, soit $1{,}1^2-1$.
 \end{examen}
 
-\begin{examen}{Un portefeuille contient 60\pc{} (en valeur) d'un titre de sensibilité 4 et de convexité 25, et 40\pc{} d'un titre de sensibilité 9 et de convexité 110. Estimez l'effet d'une baisse de 1,2 point des taux. À partir de quelle variation la convexité pèse-t-elle plus d'un dixième du terme de sensibilité ?}
+\begin{examen}{Un portefeuille contient 60\pc{} (en valeur) d'un titre de sensibilité 4 et de convexité 25, et 40\pc{} d'un titre de sensibilité 9 et de convexité 110. Estimez l'effet d'une baisse de 1,2 point des taux. À partir de quelle variation la convexité pèse-t-elle plus d'un dixième du terme de sensibilité ? \hors{Hors cours}}
 $S_\Pi=0{,}6\times4+0{,}4\times9=6$ ; $C_\Pi=0{,}6\times25+0{,}4\times110=59$.\\
 $\frac{\Delta V}{V}\approx-6\times(-0{,}012)+\frac12\times59\times0{,}012^2=7{,}20$\pc${}+0{,}42$\pc${}=7{,}62$\pc.\\
 Seuil : $\frac12C(\Delta r)^2>\frac1{10}S|\Delta r|\iff|\Delta r|>\frac{S}{5C}=\frac{6}{295}=2{,}03$ points.\\
 \textbf{Condition :} poids en valeur de marché, et même déplacement de taux pour les deux titres.
 \end{examen}
 
-\begin{examen}{L'approximation d'ordre 2 donne-t-elle un prix supérieur ou inférieur au prix exact ? Démontrez-le.}
+\begin{examen}{L'approximation d'ordre 2 donne-t-elle un prix supérieur ou inférieur au prix exact ? Démontrez-le. \hors{Hors cours}}
 Taylor avec reste : $V(r+\Delta r)-\text{ordre 2}=\frac16V'''(\xi)(\Delta r)^3$, avec $\xi$ entre $r$ et $r+\Delta r$. Or $V'''=-\sum_\theta\theta(\theta+1)(\theta+2)F_\theta(1+r)^{-\theta-3}<0$. Donc, \textbf{taux en hausse} : prix exact inférieur à l'approximation ; \textbf{taux en baisse} : prix exact supérieur. Le tableau du bloc 3 le confirme. À l'ordre 1, en revanche, l'écart $\frac12V''(\xi)(\Delta r)^2$ est positif dans les deux cas.
 \end{examen}
 
 \begin{controle}[title={AVANT DE RENDRE SA COPIE}]
-Définition de $C$ ou de $G$ écrite \;·\; $\frac12$ présent \;·\; terme de convexité \textbf{positif} \;·\; ordre 1 $<$ exact \;·\; ordre de grandeur : $C\approx\frac{D(D+1)}{(1+r)^2}$ au minimum \;·\; $\Delta r$ en décimal \textbf{avant} d'élever au carré.
+Définition de $C$ ou de $G$ écrite \;·\; $\frac12$ présent \;·\; terme de convexité \textbf{positif} \;·\; ordre 1 $<$ exact \;·\; borne basse : $C\ge\frac{D(D+1)}{(1+r)^2}$ \;·\; $\Delta r$ en décimal \textbf{avant} d'élever au carré.
 \end{controle}
 \end{document}

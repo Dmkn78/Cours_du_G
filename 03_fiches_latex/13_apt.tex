@@ -93,7 +93,7 @@ Somme : $1{,}2\gamma_1=6$, donc $\gamma_1=5$, puis $\gamma_2=3{,}75$ et $\gamma_
 \node[font=\sffamily\bfseries\scriptsize,bleu,anchor=north] at (axis cs:.3,.2,9.9){C};
 \node[font=\sffamily\bfseries\scriptsize,encre,anchor=north] at (axis cs:.6,.6,12.8){H};
 \node[font=\sffamily\bfseries\scriptsize,rouge,anchor=south] at (axis cs:.6,.6,15.2){D};
-\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Le plan $E(R)=7{,}75+5\lambda_1+3{,}75\lambda_2$ : D est au-dessus, H dessus}
+\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Le plan $E(R)=7{,}75+5\lambda_1+3{,}75\lambda_2$ : D est au-dessus du plan, H est sur le plan}
 \end{minipage}
 \begin{formule}
 \[ E(R_i)=7{,}75+5\,\lambda_{i1}+3{,}75\,\lambda_{i2}\qquad\text{D devrait rapporter }7{,}75+5\times0{,}6+3{,}75\times0{,}6=13\pc,\text{ il rapporte }15\pc \]
@@ -121,11 +121,11 @@ Le gain de 2~€ ne dépend pas des facteurs. Il est \textbf{certain} parce que 
 \[ \underbrace{\sum_iw_i=0}_{\text{mise nulle}},\qquad\underbrace{\sum_iw_i\lambda_{i1}=0,\quad\sum_iw_i\lambda_{i2}=0}_{\text{aucun risque de facteur}},\qquad\underbrace{\sum_iw_i\epsilon_i=0}_{\text{risque spécifique diversifié}} \]
 \textbf{Étape 3, gain de Q.} On multiplie l'étape 1 par $w_i$ et on somme : il reste $\sum_iw_iR_i=\sum_iw_iE(R_i)$, une quantité \textbf{certaine}.\\[2pt]
 \textbf{Étape 4, AOA.} Q ne coûte rien et ne risque rien. Par H2, son gain est nul : $\sum_iw_iE(R_i)=0$. (S'il était négatif, on prendrait la position opposée.)\\[2pt]
-\textbf{Étape 5, conclusion.} Tout jeu de poids qui annule $\sum w_i$, $\sum w_i\lambda_{i1}$ et $\sum w_i\lambda_{i2}$ annule donc aussi $\sum w_iE(R_i)$. C'est possible seulement si $E(R_i)$ est une combinaison linéaire de $1$, $\lambda_{i1}$ et $\lambda_{i2}$ :
+\textbf{Étape 5, conclusion.} Tout jeu de poids \textbf{bien diversifié} ($\sum w_i\epsilon_i=0$) qui annule $\sum w_i$, $\sum w_i\lambda_{i1}$ et $\sum w_i\lambda_{i2}$ annule donc aussi $\sum w_iE(R_i)$. C'est possible seulement si $E(R_i)$ est une combinaison linéaire de $1$, $\lambda_{i1}$ et $\lambda_{i2}$ :
 \[ E(R_i)=\gamma_0+\gamma_1\lambda_{i1}+\gamma_2\lambda_{i2} \]
 \end{demo}
 \begin{demo}[title={POURQUOI L'ÉTAPE 5 EST VRAIE · \normalfont\sffamily le cours l'admet}]
-On régresse les $E(R_i)$ sur une constante, $\lambda_{i1}$ et $\lambda_{i2}$ : $E(R_i)=\gamma_0+\gamma_1\lambda_{i1}+\gamma_2\lambda_{i2}+e_i$. Par construction des moindres carrés, $\sum e_i=\sum e_i\lambda_{i1}=\sum e_i\lambda_{i2}=0$. Prenons $w_i=e_i$ : l'étape 4 donne $0=\sum_ie_iE(R_i)=\sum_ie_i^2$. Donc tous les $e_i$ sont nuls. \hors{Hors cours}
+On régresse les $E(R_i)$ sur une constante, $\lambda_{i1}$ et $\lambda_{i2}$ : $E(R_i)=\gamma_0+\gamma_1\lambda_{i1}+\gamma_2\lambda_{i2}+e_i$. Par construction des moindres carrés, $\sum e_i=\sum e_i\lambda_{i1}=\sum e_i\lambda_{i2}=0$. Prenons $w_i=e_i$, \textbf{en supposant ce portefeuille bien diversifié} (H1) : l'étape 4 donne $0=\sum_ie_iE(R_i)=\sum_ie_i^2$. Donc tous les $e_i$ sont nuls. Si $N$ est fini, il reste du risque spécifique : de petits $e_i$ peuvent subsister sans arbitrage. \hors{Hors cours}
 \end{demo}
 \begin{validite}
 La relation est \textbf{exacte} si le risque spécifique est entièrement diversifié. Pour un titre isolé, avec $N$ fini, elle n'est qu'\textbf{approchée} \hors{Hors cours : le cours l'énonce pour chaque actif $i$}.
@@ -138,8 +138,8 @@ La relation est \textbf{exacte} si le risque spécifique est entièrement divers
 \[ \gamma_0=R_f,\qquad \gamma_j=E(F_j)-R_f\qquad\Longrightarrow\qquad E(R_i)=R_f+\lambda_{i1}\big(E(F_1)-R_f\big)+\dots+\lambda_{ir}\big(E(F_r)-R_f\big) \]
 \end{formule}
 \begin{demo}
-\textbf{$\gamma_0$.} Un portefeuille avec $\lambda_1=\lambda_2=0$ est sans risque : il rapporte $\gamma_0$. Par AOA, $\gamma_0=R_f$.\\
-\textbf{$\gamma_1$.} Un portefeuille avec $\lambda_1=1$ et $\lambda_2=0$ (parfaitement corrélé à $F_1$, non corrélé à $F_2$) rapporte $R_f+\gamma_1$. On note $E(F_1)$ sa rentabilité espérée : $\gamma_1=E(F_1)-R_f$. Même raisonnement pour $\gamma_2$.
+\textbf{$\gamma_0$.} Un portefeuille \textbf{bien diversifié} avec $\lambda_1=\lambda_2=0$ est sans risque : il rapporte $\gamma_0$. Par AOA, $\gamma_0=R_f$.\\
+\textbf{$\gamma_1$.} Un portefeuille bien diversifié avec $\lambda_1=1$ et $\lambda_2=0$ (parfaitement corrélé à $F_1$, sans exposition à $F_2$) rapporte $R_f+\gamma_1$. On note $E(F_1)$ sa rentabilité espérée : $\gamma_1=E(F_1)-R_f$. Même raisonnement pour $\gamma_2$. La diapo 186 dit « non corrélé » au second facteur : cela suppose des facteurs non corrélés entre eux.
 \end{demo}
 \begin{exemple}[title={EXEMPLE CHIFFRÉ · FABRIQUER CES PORTEFEUILLES AVEC A, B ET C}]\par\vspace{2pt}
 \begin{tabularx}{\linewidth}{@{}Xrrrccr@{}}
@@ -189,7 +189,7 @@ Test & bute sur l'inobservabilité du marché (critique de Roll) & possible sans
 \begin{source}
 Diapo 180 : la variance du terme idiosyncrasique est écrite $\sigma_{\epsilon_i}$ ; il faut $\sigma^2_{\epsilon_i}$ ($\sigma_{\epsilon_i}$ est l'écart-type).\\
 Diapo 183 : la SML y est décrite avec « le bêta du portefeuille de marché ». C'est le bêta \textbf{de l'actif} ; celui du marché vaut toujours 1.\\
-Diapos 191-192 : les indices passent de $\lambda_{i1}$ à $\lambda_{1i}$, et de $\beta_{mi}$ à $\beta_{im}$. Ce sont les mêmes grandeurs.
+Diapos 190 à 192 : les indices passent de $\lambda_{i1}$ à $\lambda_{1i}$, et de $\beta_{mi}$ à $\beta_{im}$. Ce sont les mêmes grandeurs.
 \end{source}
 
 %==================================================================

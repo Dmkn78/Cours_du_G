@@ -1,5 +1,6 @@
 \documentclass[10pt]{article}
 \usepackage{fiche}
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\newpage\fi}
 \begin{document}
 \fiche{04}{Duration et sensibilité}{Mesurer le risque de taux, le démontrer, s'en protéger}{Marchés Financiers 1 · Maths financières}
 
@@ -7,7 +8,7 @@
 \begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries}l>{$\displaystyle}l<{$}X@{}}
 Prix & V(r)=\sum_{\theta}\frac{F_\theta}{(1+r)^\theta} & fonction décroissante et convexe du taux actuariel $r$\\[2pt]
 Duration & D=\sum_{\theta}\theta\,\frac{F_\theta(1+r)^{-\theta}}{V} & durée moyenne des flux, pondérée par leur valeur actuelle (en \textbf{années})\\[2pt]
-Sensibilité & S=-\frac1V\frac{\dd V}{\dd r}=\frac{D}{1+r} & baisse du prix, en \%, pour une hausse du taux de \textbf{1 point}\\[2pt]
+Sensibilité & S=-\frac1V\frac{\dd V}{\dd r}=\frac{D}{1+r} & baisse \textbf{approximative} du prix, en \%, pour une hausse du taux de \textbf{1 point}\\[2pt]
 Usage & \frac{\Delta V}{V}\approx -S\,\Delta r & vrai pour de \textbf{petites} variations seulement
 \end{tabularx}
 \end{formule}
@@ -17,6 +18,8 @@ Usage & \frac{\Delta V}{V}\approx -S\,\Delta r & vrai pour de \textbf{petites} v
 %------------------------------------------------------------------
 \bloc{Sensibilité : la pente relative du prix}
 \idee{De combien de pour cent le prix bouge-t-il quand le taux bouge d'un point ?}
+\textbf{Pourquoi la maturité ne suffit pas.} Le taux passe de 5\pc{} à 6\pc. Rente perpétuelle : $-16{,}67$\pc{} ; titre à 1 an : $-0{,}94$\pc. Mais à maturité \emph{égale} (7 ans), un zéro-coupon perd 6,42\pc{} et un titre in fine à coupon 8\pc{} seulement 5,28\pc : ses flux sont en moyenne plus proches ($D=5{,}74$ ans contre 7).\\
+\textbf{Trois mesures à ne pas confondre :} la \cle{variation} $\frac{\dd V}{\dd r}$ (en euros), la \cle{sensibilité} $S$ (en \%), la \cle{duration} $D$ (en années).
 \begin{formule}
 \[ S=-\frac{1}{V}\frac{\dd V}{\dd r}=\frac{1}{1+r}\sum_{\theta=t_1}^{t_T}\frac{\theta F_\theta}{V(1+r)^{\theta}} \qquad\Longrightarrow\qquad \Delta V\approx -S\,V\,\Delta r \]
 \end{formule}
@@ -30,7 +33,7 @@ $V=\sum_{t=1}^{9}\frac{6}{1{,}05^t}+\frac{106}{1{,}05^{10}}=107{,}72$ ; $S=7{,}5
 Si $r$ passe à 6\pc : approximation $-7{,}52$\pc, valeur exacte $\frac{100-107{,}72}{107{,}72}=-7{,}17$\pc. L'écart de 0,35 point est l'effet de convexité (fiche 05).
 \end{exemple}
 \begin{piege}
-$\Delta r$ s'écrit en \textbf{décimal} : une hausse de 1 point, c'est $\Delta r=0{,}01$. Et « le taux augmente de 1\pc » veut dire \emph{en absolu} (de 5\pc{} à 6\pc), pas en relatif (de 5\pc{} à 5,05\pc).
+$\Delta r$ s'écrit en \textbf{décimal} : une hausse de 1 point, c'est $\Delta r=0{,}01$. Et « le taux augmente de 1\pc » veut dire \emph{en absolu} (de 5\pc{} à 6\pc), pas en relatif (de 5\pc{} à 5,05\pc). \textbf{Exception :} « augmente de $x$\pc{} \emph{par rapport au taux de l'année précédente} » (maths fi, examen 2026, question I) est relatif : $i_2=i_1(1+x)$.
 \end{piege}
 
 %------------------------------------------------------------------
@@ -51,10 +54,10 @@ $\Delta r$ s'écrit en \textbf{décimal} : une hausse de 1 point, c'est $\Delta 
 \node[below,font=\sffamily\bfseries\footnotesize,text=rouge] at (5.868,-17){$D=5{,}87$};
 \end{tikzpicture}}
 \begin{validite}
-Flux \textbf{certains} (ni défaut, ni clause optionnelle), taux \textbf{unique} $r$ pour toutes les échéances (courbe plate), déplacement \textbf{parallèle} et petit de la courbe.
+Flux \textbf{certains} (ni défaut, ni clause optionnelle), taux \textbf{unique} $r$ pour toutes les échéances (courbe plate), déplacement \textbf{parallèle} et petit de la courbe. Sinon, prendre la différentielle totale : $\Delta V\approx-\sum_\theta\theta F_\theta(1+i_\theta)^{-\theta-1}\,\Delta i_\theta$.
 \end{validite}
 \begin{piege}
-$D$ est en années, $S$ s'interprète en \% par point de taux. Oublier de diviser par $(1+r)$ dans $\Delta V/V$ est l'erreur la plus fréquente : avec $D=7{,}89$ on annoncerait $-7{,}89$\pc{} au lieu de $-7{,}52$\pc.
+$D$ est en années, $S$ s'interprète en \% par point de taux. Oublier de diviser par $(1+r)$ dans $\Delta V/V$ est une erreur classique : avec $D=7{,}89$ on annoncerait $-7{,}89$\pc{} au lieu de $-7{,}52$\pc.
 \end{piege}
 
 %------------------------------------------------------------------
@@ -63,23 +66,23 @@ $D$ est en années, $S$ s'interprète en \% par point de taux. Oublier de divise
 \begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{$\displaystyle}l<{$}>{$\displaystyle}l<{$}X@{}}
 \toprule
 Titre & D & S & \normalfont\textbf{Repère}\\ \midrule
-Zéro-coupon, échéance $T$ & T & \frac{T}{1+r} & un seul flux, donc le barycentre est sur ce flux\\[5pt]
+Zéro-coupon, échéance $T$ & T & \frac{T}{1+r} & un seul flux, donc $w_T=1$ et $D=T\times1$\\[5pt]
 Rente perpétuelle & \frac{1+r}{r} & \frac1r & à 5\pc{} : 21 ans, et non l'infini\\[5pt]
 In fine cotée au pair ($c=r$) & \frac{1+r}{r}\left[1-(1+r)^{-n}\right] & \frac{1-(1+r)^{-n}}{r} & à 10\pc{} sur 8 ans : 5,87\\[5pt]
-Annuités constantes & \frac{1+r}{r}-\frac{n}{(1+r)^n-1} & \frac{D}{1+r} & indépendante du montant de l'annuité\\
+Annuités constantes & \frac{1+r}{r}-\frac{n}{(1+r)^n-1} & \frac{D}{1+r} & indépendante du montant de l'annuité ; forme de l'énoncé (exercice 14) et sa coquille : fiche 16\\
 \bottomrule
 \end{tabularx}\end{center}
 \begin{demo}[title={DÉMONSTRATION · RENTE PERPÉTUELLE}]
-$V=\sum_{\theta\ge1}\frac{x}{(1+r)^\theta}=\frac{x}{r}$, donc $\frac{\dd V}{\dd r}=-\frac{x}{r^2}$ et $S=-\frac{r}{x}\cdot\left(-\frac{x}{r^2}\right)=\frac1r$. D'où $D=(1+r)S=\frac{1+r}{r}$.
+$V=\sum_{\theta\ge1}\dfrac{x}{(1+r)^\theta}=\dfrac{x}{r}$, donc $\dfrac{\dd V}{\dd r}=-\dfrac{x}{r^2}$ et $S=-\dfrac{r}{x}\cdot\left(-\dfrac{x}{r^2}\right)=\dfrac1r$. D'où $D=(1+r)S=\dfrac{1+r}{r}$.
 \end{demo}
 \begin{demo}[title={DÉMONSTRATION · ANNUITÉS CONSTANTES}]
-$V=A\,\frac{1-(1+r)^{-n}}{r}$, donc $\ln V=\ln A+\ln\!\left[1-(1+r)^{-n}\right]-\ln r$. On dérive :
-$\frac{V'}{V}=\frac{n(1+r)^{-n-1}}{1-(1+r)^{-n}}-\frac1r$.
-Alors $D=-(1+r)\frac{V'}{V}=\frac{1+r}{r}-\frac{n(1+r)^{-n}}{1-(1+r)^{-n}}=\frac{1+r}{r}-\frac{n}{(1+r)^n-1}$.\\
+$V=A\,\dfrac{1-(1+r)^{-n}}{r}$, donc $\ln V=\ln A+\ln\!\left[1-(1+r)^{-n}\right]-\ln r$. On dérive :\\[4pt]
+$\dfrac{V'}{V}=\dfrac{n(1+r)^{-n-1}}{1-(1+r)^{-n}}-\dfrac1r$.
+Alors $D=-(1+r)\dfrac{V'}{V}=\dfrac{1+r}{r}-\dfrac{n(1+r)^{-n}}{1-(1+r)^{-n}}=\dfrac{1+r}{r}-\dfrac{n}{(1+r)^n-1}$.\\[3pt]
 \textbf{Astuce à retenir :} passer par $\ln V$ évite la somme $\sum kq^k$.
 \end{demo}
 \begin{demo}[title={DÉMONSTRATION · OBLIGATION AU PAIR}]
-Pour $V(r)=cN\,\frac{1-(1+r)^{-n}}{r}+N(1+r)^{-n}$, on dérive puis on pose $c=r$ : les deux termes en $n(1+r)^{-n-1}$ se compensent, il reste $V'=-N\,\frac{1-(1+r)^{-n}}{r}$. Comme $V=N$, $S=\frac{1-(1+r)^{-n}}{r}$.
+Pour $V(r)=cN\,\dfrac{1-(1+r)^{-n}}{r}+N(1+r)^{-n}$ : $V'=cN\left[\dfrac{n(1+r)^{-n-1}}{r}-\dfrac{1-(1+r)^{-n}}{r^2}\right]-nN(1+r)^{-n-1}$.\\[4pt] Avec $c=r$, le premier et le dernier terme s'annulent : $V'=-N\,\dfrac{1-(1+r)^{-n}}{r}$. Comme $V=N$ au pair, $S=\dfrac{1-(1+r)^{-n}}{r}$.
 \end{demo}
 
 %------------------------------------------------------------------
@@ -90,10 +93,11 @@ Pour $V(r)=cN\,\frac{1-(1+r)^{-n}}{r}+N(1+r)^{-n}$, on dérive puis on pose $c=r
 le taux de marché $r$ & $\searrow$\\
 le taux de coupon $c$ (titre in fine) & $\searrow$\\
 la maturité, titre au pair ou au-dessus & $\nearrow$\\
-la maturité, titre très décoté & $\nearrow$ puis $\searrow$\\
+la maturité, titre décoté ($0<c<r$) & $\nearrow$ puis $\searrow$\\
+la maturité, zéro-coupon ($D=T$) & $\nearrow$\\
 \bottomrule
 \end{tabularx}\par\smallskip
-\textbf{Limite commune :} quand $T\to\infty$, tout titre à coupon tend vers la rente perpétuelle, $D\to\frac{1+r}{r}$.
+\textbf{Limite commune :} quand $T\to\infty$, tout titre à coupon ($c>0$) tend vers la rente perpétuelle, $D\to\frac{1+r}{r}$.
 \end{minipage}\hfill
 \begin{minipage}[t]{.46\linewidth}\vspace{0pt}\centering
 \begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=4.7cm,xmin=0,xmax=85,ymin=0,ymax=16,xlabel={maturité (années)},ylabel={duration (ans)},legend pos=south east,xtick={0,20,40,60,80},ytick={0,5,10,15}]
@@ -102,8 +106,13 @@ la maturité, titre très décoté & $\nearrow$ puis $\searrow$\\
 \addplot[gris,dashed,domain=0:80]{11};\addlegendentry{limite $\frac{1+r}{r}=11$}
 \end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Taux de marché 10\pc}
 \end{minipage}
-\begin{demo}[title={DÉMONSTRATION · $D$ ET $S$ DÉCROISSENT AVEC LE TAUX}]
-Avec les poids $w_\theta$ : $\dfrac{\dd D}{\dd r}=-\dfrac{1}{1+r}\Big[\sum_\theta\theta^2w_\theta-\big(\sum_\theta\theta w_\theta\big)^2\Big]=-\dfrac{\sigma_\theta^2}{1+r}\le0$, où $\sigma_\theta^2$ est la \textbf{variance des dates} de flux. Elle est nulle pour un zéro-coupon seulement, dont la duration ne dépend pas du taux. Et $S=\frac{D}{1+r}$ : numérateur décroissant, dénominateur croissant, donc $S$ décroît strictement.
+\begin{demo}[breakable=false,title={DÉMONSTRATION · $D$ ET $S$ DÉCROISSENT AVEC LE TAUX}]
+On dérive un poids par $\ln w_\theta=\ln F_\theta-\theta\ln(1+r)-\ln V$ : $\dfrac{w_\theta'}{w_\theta}=-\dfrac{\theta}{1+r}+S=\dfrac{D-\theta}{1+r}$. Les poids des flux plus proches que $D$ montent, les autres baissent. Donc
+\[\dfrac{\dd D}{\dd r}=\sum_\theta\theta\,w_\theta'=-\dfrac{1}{1+r}\Big[\sum_\theta\theta^2w_\theta-\big(\sum_\theta\theta w_\theta\big)^2\Big]=-\dfrac{\sigma_\theta^2}{1+r}\le0,\]
+où $\sigma_\theta^2$ est la \textbf{variance des dates} de flux. Elle est nulle pour un zéro-coupon seulement, dont la duration ne dépend pas du taux. Et $S=\frac{D}{1+r}$ : numérateur décroissant, dénominateur croissant, donc $S$ décroît strictement.
+\end{demo}
+\begin{demo}[title={DÉMONSTRATION · $D$ DÉCROÎT AVEC LE COUPON (IN FINE, $n\ge2$)}]
+Le titre est une annuité $cN$ (duration $D_a<n$) plus un zéro-coupon $N$ (duration $n$). Donc $D=\lambda D_a+(1-\lambda)\,n$, avec $\lambda=\dfrac{c\,a_n}{c\,a_n+(1+r)^{-n}}$ et $a_n=\dfrac{1-(1+r)^{-n}}{r}$. $\lambda$ croît avec $c$ : $D$ se déplace de $n$ vers $D_a$, donc diminue ; $S=\frac{D}{1+r}$ aussi, puisque $r$ est fixé. \textbf{Exemple}, 7 ans à 5\pc, coupons 0, 4, 8, 12\pc : $D=7$ ; 6,22 ; 5,74 ; 5,42.
 \end{demo}
 \begin{piege}
 « Plus la maturité est longue, plus la duration est grande » est \textbf{faux en général}. Pour un coupon de 2\pc{} à un taux de 10\pc, $D$ passe de 14,0 ans (maturité 30) à 12,2 ans (maturité 50).
@@ -117,7 +126,7 @@ Avec les poids $w_\theta$ : $\dfrac{\dd D}{\dd r}=-\dfrac{1}{1+r}\Big[\sum_\thet
 \end{formule}
 \begin{demo}
 $\ln A_m=m\ln(1+r)+\ln V(r)$, donc $\dfrac{1}{A_m}\dfrac{\partial A_m}{\partial r}=\dfrac{m}{1+r}-S=\dfrac{m-D}{1+r}$, nul si et seulement si $m=D$.\\
-\textbf{Second ordre} (hors cours, utile pour la mention) : en $m=D$, $\dfrac{\partial^2\ln A_m}{\partial r^2}=\dfrac{\sigma_\theta^2}{(1+r)^2}\ge0$. C'est un \textbf{minimum} : pour un déplacement immédiat et parallèle, la valeur à l'horizon $D$ ne peut que monter.
+\textbf{Second ordre} (hors cours, utile pour la mention) : en $m=D$, $\dfrac{\partial^2\ln A_m}{\partial r^2}=\dfrac{\sigma_\theta^2}{(1+r)^2}\ge0$. C'est un \textbf{minimum}, et il est global : $\frac{\partial\ln A_m}{\partial r}$ a le signe de $m-D(r)$, et $D(r)$ décroît (bloc 4). Pour un déplacement immédiat et parallèle, la valeur à l'horizon $D$ ne peut donc pas baisser.
 \end{demo}
 \begin{minipage}[c]{.52\linewidth}
 \begin{tabularx}{\linewidth}{@{}lXX@{}}
@@ -129,35 +138,40 @@ $m>D$ & \textcolor{vert}{favorable} (coupons) & \textcolor{rouge}{défavorable}\
 \end{tabularx}\par\smallskip
 \textbf{Rendement effectif} $r^*$ sur l'horizon $m$ :
 \[ P(1+r^*)^m=B_m+V_m \]
-$B_m$ : coupons réinvestis ; $V_m$ : prix de revente.
+$B_m$ : coupons réinvestis ; $V_m$ : prix de revente.\\
+{\footnotesize Tableau vrai pour un petit déplacement ; en $m=D$, un choc fort laisse même un léger gain (second ordre).}
 \end{minipage}\hfill
 \begin{minipage}[c]{.46\linewidth}\centering
 \begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=4.8cm,xmin=2.8,xmax=8.4,ymin=7.8,ymax=12.4,xlabel={horizon de revente (années)},ylabel={$r^*$ (\pc)},legend style={at={(.98,.98)},anchor=north east},xtick={3,4,5,6,7,8}]
 \addplot[rouge,very thick,domain=3:8,samples=40]{100*((900.647/1000)^(1/x)*1.12-1)};\addlegendentry{hausse à 12\pc}
 \addplot[bleu,very thick,domain=3:8,samples=40]{100*((1114.933/1000)^(1/x)*1.08-1)};\addlegendentry{baisse à 8\pc}
 \draw[gris,dashed] (axis cs:5.868,7.8)--(axis cs:5.868,10.02) node[pos=.12,right,font=\sffamily\scriptsize,text=encre]{$D=5{,}87$};
-\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Titre 8 ans, 10\pc{} : les deux courbes se croisent en $D$, à 10,02\pc}
+\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Titre 8 ans, 10\pc, choc dès la date 0 :\\les courbes se croisent en $D$, à 10,02\pc}
 \end{minipage}
 \begin{exemple}
 Même titre (1000, coupon 100, 8 ans). Taux : 10\pc{} pour les années 1 et 2, puis 12\pc.\\
 \textbf{Revente en 4} : $B_4=100(1{,}1\times1{,}12^2+1{,}12^2+1{,}12+1)=475{,}42$ ; $V_4=939{,}25$ ; $r^*=(1{,}41468)^{1/4}-1=9{,}06$\pc{} $<10$\pc.\\
-\textbf{Revente en 7} : $B_7=1005{,}38$ ; $V_7=982{,}14$ ; $r^*=10{,}31$\pc{} $>10$\pc. L'effet s'est inversé entre les deux, de part et d'autre de $D=5{,}87$.
+\textbf{Revente en 7} : $B_7=1005{,}38$ ; $V_7=982{,}14$ ; $r^*=10{,}31$\pc{} $>10$\pc. L'effet s'est inversé entre les deux, de part et d'autre de $D=5{,}87$. (Ici le choc survient en 2 et non en 0 : la date neutre exacte est 5,91 ans, proche de $D$.)
 \end{exemple}
 \begin{validite}
 L'immunisation vaut pour \textbf{un} petit déplacement parallèle. Elle doit être \textbf{réajustée} : $D$ change avec le taux et avec le temps qui passe. Elle ne protège ni d'une pentification de la courbe, ni du défaut.
 \end{validite}
 \begin{source}
-Séance 3 de maths fi, calcul de $r^*$ : le polycopié reporte 475,24 au lieu de 475,424. Le résultat arrondi (9,06\pc) ne change pas.\\
+Séance 3 de maths fi, p. 7, calcul de $r^*$ : le polycopié reporte 475,24 au lieu de 475,424. Le résultat arrondi (9,06\pc) ne change pas.\\
+Séance 3, p. 5 : une baisse des taux y « réduit » chaque facteur d'actualisation ; elle l'\emph{augmente}, d'où la hausse du prix.\\
 Diapo 45 de MF1 : le dernier flux est écrit $\frac{108}{1{,}06^7}$ ; il faut $\frac{108}{1{,}05^7}$, seul cohérent avec $D=5{,}74$ ans.\\
 Séance 3, p. 7 : l'immunisation y est décrite comme une détention « au moins égale » à la duration. La démonstration, elle, donne exactement $m=D$ ; au-delà, on s'expose à une \emph{baisse} des taux.
 \end{source}
 
 %------------------------------------------------------------------
-\bloc{Portefeuille : la duration est linéaire}
+\bloc{Portefeuille : la duration est linéaire \hors{Hors cours}}
 \begin{formule}
 \[ D_{\Pi}=\sum_j x_jD_j,\qquad S_{\Pi}=\sum_j x_jS_j,\qquad x_j=\frac{\text{valeur de marché du titre }j}{\text{valeur totale}} \]
 \end{formule}
-\textbf{Adosser un passif} : égaliser les valeurs actuelles \emph{et} les durations de l'actif et du passif. \hors{Exact si tous les titres ont le même taux actuariel}
+\begin{demo}
+$V_\Pi=\sum_jV_j$. On dérive et on divise par $-V_\Pi$ : $S_\Pi=\sum_jx_jS_j$, exact dès que tous les taux bougent du même montant. La formule sur $D$ suppose en plus un \textbf{même taux actuariel} pour tous les titres.
+\end{demo}
+\textbf{Adosser un passif} : égaliser les valeurs actuelles \emph{et} les durations de l'actif et du passif.
 \begin{piege}
 Pondérer par les \textbf{valeurs de marché}, jamais par les nominaux ni par le nombre de titres.
 \end{piege}
@@ -190,16 +204,16 @@ $S=\frac1r=20$ à 5\pc, contre $\frac{30}{1{,}05}=28{,}6$ pour le zéro-coupon �
 \begin{examen}{Vous devez payer 1\,000\,000~€ dans 5 ans. Le taux est de 5\pc. Vous disposez d'un zéro-coupon à 2 ans et d'une rente perpétuelle. Construisez un portefeuille immunisé. Que se passe-t-il si le taux passe aussitôt à 6\pc ?}
 \textbf{Valeur} : $\frac{10^6}{1{,}05^5}=783\,526$~€. \textbf{Durations} : passif 5 ; zéro-coupon 2 ; rente 21.\\
 $2x+21(1-x)=5\Rightarrow x=\frac{16}{19}$ : 659\,812~€ en zéro-coupon, 123\,715~€ en rente.\\
-À 6\pc : actif $750\,517$~€, passif $747\,258$~€. \textbf{Excédent de 3\,258~€} : l'actif, aux flux plus dispersés, est plus convexe que le passif. À 4\pc, l'excédent est de 5\,277~€.\\
+À 6\pc : actif $750\,517$~€, passif $747\,258$~€. \textbf{Excédent d'environ 3\,258~€} : l'actif, aux flux plus dispersés, est plus convexe que le passif. À 4\pc, l'excédent est de 5\,277~€.\\
 \textbf{Nuance attendue :} ce gain suppose un déplacement parallèle. Si seuls les taux longs montent, la rente baisse et le passif à 5 ans bouge peu : la couverture échoue.
 \end{examen}
 
 \begin{examen}{Vrai ou faux, en justifiant : deux obligations de même duration réagissent de la même façon à toute variation de taux.}
-\textbf{Faux.} Même duration et même taux donnent la même sensibilité, donc la même réaction \textbf{au premier ordre}. Pour une variation forte, le terme $\frac12C(\Delta r)^2$ les sépare : la plus convexe perd moins à la hausse des taux et gagne plus à la baisse. Et si la courbe se déforme de façon non parallèle, la répartition des flux compte aussi.
+\textbf{Faux.} À même duration mais taux actuariels différents, $S=\frac{D}{1+r}$ diffère déjà. À même taux, même réaction \textbf{au premier ordre} seulement ; ensuite, le terme $\frac12C(\Delta r)^2$ les sépare ($C$ : convexité, fiche 05) : \emph{à l'ordre 2}, la plus convexe perd moins à la hausse des taux et gagne plus à la baisse. Et si la courbe se déforme de façon non parallèle, la répartition des flux compte aussi.
 \end{examen}
 
 \begin{examen}{Montrez que la duration d'un titre à revenu fixe diminue quand le taux d'intérêt augmente, puis donnez l'intuition.}
-Calcul : $\frac{\dd D}{\dd r}=-\frac{\sigma_\theta^2}{1+r}\le0$ (bloc 4). Intuition : une hausse de $r$ écrase davantage la valeur des flux éloignés que celle des flux proches ; le centre de gravité se rapproche d'aujourd'hui. Cas limite : égalité pour le zéro-coupon, dont $D=T$ quel que soit $r$ ; sa \emph{sensibilité} $\frac{T}{1+r}$, elle, baisse quand même.
+\textbf{Calcul.} On dérive les poids : $w_\theta'=\frac{w_\theta(D-\theta)}{1+r}$. Donc $\frac{\dd D}{\dd r}=\sum\theta w_\theta'=\frac{D^2-\sum\theta^2w_\theta}{1+r}=-\frac{\sigma_\theta^2}{1+r}\le0$ (détail : bloc 4). Intuition : une hausse de $r$ écrase davantage la valeur des flux éloignés que celle des flux proches ; le centre de gravité se rapproche d'aujourd'hui. Cas limite : égalité pour le zéro-coupon, dont $D=T$ quel que soit $r$ ; sa \emph{sensibilité} $\frac{T}{1+r}$, elle, baisse quand même.
 \end{examen}
 
 \begin{controle}[title={AVANT DE RENDRE SA COPIE}]

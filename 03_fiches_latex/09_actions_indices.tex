@@ -1,0 +1,290 @@
+\documentclass[10pt]{article}
+\usepackage{fiche}
+\renewcommand{\needspace}[1]{\Needspace{#1}}% saut de page seulement si la place manque vraiment
+\begin{document}
+\fiche{09}{Actions et indices}{Évaluer une action, lire un indice, mesurer rentabilité et risque}{Marchés Financiers 1}
+
+\begin{formule}[title={L'ESSENTIEL EN CINQ LIGNES}]\aere
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries}l>{$\displaystyle}l<{$}X@{}}
+Prix & P_0=\sum_{t=1}^{T}\frac{D_t}{(1+r_a)^t}+\frac{P_T}{(1+r_a)^T} & dividendes et prix de revente \textbf{anticipés}, actualisés\\
+Gordon-Shapiro & P_0=\frac{D_1}{r_a-g} & dividendes en croissance constante, à l'infini, et $g<r_a$\\
+Rentabilité & R_1=\frac{D_1}{P_0}+\frac{P_1-P_0}{P_0} & rendement en dividende $+$ plus ou moins-value\\
+Risque & Var(R)=\sum_ip_i\,[R_i-E(R)]^2 & dispersion autour de l'espérance, à la hausse comme à la baisse\\
+Estimation & \sigma_R^2=\frac{1}{T-1}\sum_{t=1}^{T}(R_t-\overline R)^2 & à partir de $T$ rentabilités passées ; diviseur $T-1$
+\end{tabularx}
+\end{formule}
+
+%------------------------------------------------------------------
+\bloc{L'action : un droit de propriété, pas une créance}
+\idee{L'actionnaire est payé en dernier : il perd au plus sa mise, mais tout ce qui reste après les créanciers lui revient.}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{.19\linewidth}X@{}}
+\toprule
+Nature & Fraction des \cle{capitaux propres} (CP) d'une société anonyme (parts sociales pour une SARL). Aucun remboursement prévu : on n'en sort que par \textbf{cession}.\\
+Droits politiques & Vote en assemblée générale, en principe 1 action $=$ 1 voix (majorité simple 50\pc, qualifiée 2/3, unanimité) ; information (statuts, comptes, rapports, liste des principaux actionnaires).\\
+Droits pécuniaires & Sur les \textbf{bénéfices} : dividende, après paiement des intérêts. Sur l'\textbf{actif} en cas de liquidation, après remboursement des dettes.\\
+Risque & Bénéfices incertains, perte limitée au montant apporté ou laissé dans la société.\\
+\bottomrule
+\end{tabularx}
+\begin{formule}
+\[ \text{BPA}=\frac{\text{résultat net}}{\text{nombre d'actions}}\qquad \text{dividende par action}=\frac{\text{dividende total}}{\text{nombre d'actions}}\qquad \text{taux de distribution}=\frac{\text{dividende}}{\text{résultat net}} \]
+\end{formule}
+Le bénéfice non distribué va en \textbf{réserves} : il renforce les capitaux propres et finance l'investissement. Pour toucher le dividende, il faut détenir l'action au moment de son \textbf{détachement}.\\
+{\footnotesize\hors{Hors cours} Les fiches de cotation des diapos 16 et 19 affichent aussi, sans les définir : rendement $=$ dividende $/$ cours, et PER $=$ cours $/$ BPA. On en déduit rendement $\times$ PER $=$ taux de distribution.}
+
+%------------------------------------------------------------------
+\bloc{Trois valeurs à ne pas confondre}
+\idee{Le bilan regarde ce qui a été apporté ; la Bourse regarde ce qui va être encaissé.}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}lXX@{}}
+\toprule
+ & \textbf{Calcul} & \textbf{Lecture}\\ \midrule
+Valeur nominale (VN) & capital social $/$ nombre d'actions & fixe ; sert seulement à calculer le capital social\\
+Valeur comptable & (capital social $+$ réserves) $/$ nombre d'actions & fonds propres inscrits au bilan\\
+Valeur de marché $P_t$ & cours de Bourse à l'instant $t$ & valeur des flux futurs anticipés\\
+\bottomrule
+\end{tabularx}
+\begin{formule}
+\[ \text{Capitalisation boursière : } CB_t=P_t\times\text{nombre total d'actions},\qquad \text{flottant}=CB_{\text{totale}}-CB_{\text{non négociable (noyau dur)}} \]
+\end{formule}
+La CB est la \textbf{valeur de marché des capitaux propres}. Le noyau dur (fondateurs, État, blocs de contrôle) ne s'échange pas : pour juger la \textbf{liquidité}, on regarde donc le flottant et le volume échangé chaque jour, pas la CB totale. Une action est liquide si on peut l'acheter ou la vendre facilement sans faire bouger son cours de façon significative. Les \emph{blue chips} sont les valeurs à forte CB. Le \textbf{carnet d'ordres} affiche les quantités demandées et offertes à chaque prix : on achète au meilleur prix de vente, on vend au meilleur prix d'achat.\\
+\textbf{Double lecture du bilan :} $AE=CP+D$ (actif économique $=$ capitaux propres $+$ dettes), en valeur comptable ou en valeur de marché.
+\begin{source}
+\textbf{Diapo 10} («~valeur nominale ou valeur comptable~») et \textbf{diapo 13} («~comptable (en valeur nominale)~») : deux notions y sont confondues. La valeur comptable inclut les réserves, la valeur nominale non.\\
+\textbf{Diapo 12} : «~flottant : 51,17\pc, soit 191 Md€~» pour une CB de 398 Md€. Il faut $0{,}5117\times398=203{,}7$ Md€.
+\end{source}
+
+%------------------------------------------------------------------
+\bloc{Les indices boursiers : un portefeuille et une règle de pondération}
+\idee{Un indice est la valeur d'un portefeuille de $N$ titres. Changer la pondération, c'est changer de portefeuille, donc de performance.}
+\textbf{À quoi ils servent :} indicateur de la performance d'un marché ; référentiel (\emph{benchmark}) pour juger un fonds ; seuils réglementaires d'interruption des cotations ; support de produits dérivés.\\
+\textbf{Comment choisir $N$ :} petit, l'indice est simple, liquide et facile à dupliquer ; grand, il est exhaustif et représentatif. Le périmètre peut être un pays, une zone, un secteur ou une taille de société.
+\begin{exemple}[title={EXEMPLE CHIFFRÉ · LES MÊMES TITRES, TROIS PERFORMANCES}]
+\leavevmode\par\smallskip
+\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+ & \textbf{Cours} & \textbf{Nombre (millions)} & \textbf{CB (M€)} & \textbf{Variation du jour}\\ \midrule
+A & 200 & 10 & 2\,000 & $+10$\pc\\
+B & 50 & 100 & 5\,000 & 0\pc\\
+C & 20 & 300 & 6\,000 & $-5$\pc
+\end{tabularx}\par\smallskip
+\textbf{Pondéré par les CB}, totales ou flottantes (CAC 40, S\&P 500) : $\frac{12\,900}{13\,000}-1=-0{,}77$\pc.\quad
+\textbf{Pondéré par les prix} (une action de chaque) : $\frac{220+50+19}{270}-1=+7{,}04$\pc.\quad
+\textbf{Équipondéré} (même montant sur chaque titre) : $\frac{10+0-5}{3}=+1{,}67$\pc.
+\end{exemple}
+\begin{source}
+\textbf{Diapo 24} : le Dow Jones et le Nikkei 225 y sont dits «~équi-pondérés~», car leur portefeuille contient une action de chaque société. Un tel portefeuille est en réalité pondéré \textbf{par les prix} : ci-dessus, A y pèse 74\pc{} avec la plus \emph{petite} CB. Sur la copie : «~une action de chaque société, donc un poids proportionnel au cours, et non à la CB~».\\
+\textbf{Même diapo} : l'indice «~moyenne des prix pondérée par la CB~» se calcule en rapportant la CB de l'échantillon à celle d'une date de base.
+\end{source}
+\textbf{Indice de prix ou de rentabilité ?} L'indice de prix ne retient que la plus ou moins-value. L'indice de rentabilité réinvestit les dividendes dans le portefeuille indiciel, qui est ainsi \textbf{autofinançant} (aucun flux retiré ni ajouté). Comparer un fonds qui réinvestit ses dividendes à un indice de prix le flatte artificiellement.\\
+{\footnotesize\textbf{Repères :} France : CAC 40, SBF 120. Europe : DAX, FTSE, SMI, MIB, IBEX, AEX, Stoxx (toute l'Europe), Euro Stoxx (zone euro seulement). États-Unis : S\&P 500, Dow Jones (30 valeurs), NASDAQ (technologie). Japon : Nikkei 225. Monde : MSCI World.}
+
+%------------------------------------------------------------------
+\bloc{Le prix d'une action : des flux anticipés, actualisés}
+\idee{Personne ne connaît la «~vraie~» valeur ; le cours est ce que valent aujourd'hui les flux que le marché attend.}
+\begin{formule}
+\[ P_0=\sum_{t=1}^{T}\frac{D_t}{(1+r_a)^t}+\frac{P_T}{(1+r_a)^T}\qquad\text{$T$ : durée de détention ; $D_t$, $P_T$ : dividende et prix \textbf{anticipés aujourd'hui}} \]
+\end{formule}
+\begin{demo}
+L'investisseur exige $r_a$ sur chaque période : $r_a=\dfrac{D_1+P_1-P_0}{P_0}$, donc $P_0=\dfrac{D_1+P_1}{1+r_a}$.\\[4pt] L'acheteur suivant raisonne de même : $P_1=\dfrac{D_2+P_2}{1+r_a}$. On remplace : $P_0=\dfrac{D_1}{1+r_a}+\dfrac{D_2+P_2}{(1+r_a)^2}$. En répétant $T$ fois, on obtient la formule.\\
+\textbf{Conséquence :} si $\frac{P_T}{(1+r_a)^T}\to0$ quand $T\to\infty$, alors $P_0=\sum_{t\ge1}\frac{D_t}{(1+r_a)^t}$. La valeur ne dépend pas de la durée de détention : le prix de revente n'est que la valeur des dividendes suivants.
+\end{demo}
+\textbf{Le prix de revente selon le cours :} on suppose les dividendes en croissance $g$ jusqu'en $T+1$, puis constants. Alors
+\[ P_T=\frac{D_{T+1}}{r_a}=\frac{(1+g)^TD_1}{r_a}\quad\text{et}\quad \frac{P_T}{(1+r_a)^T}=\left(\frac{1+g}{1+r_a}\right)^{\!T}\frac{D_1}{r_a}\xrightarrow[T\to\infty]{}0\iff g<r_a. \]
+
+%------------------------------------------------------------------
+\bloc{Rente perpétuelle et formule de Gordon-Shapiro}
+\idee{Une croissance perpétuelle $g$ se comporte comme une baisse du taux d'actualisation de $r_a$ à $r_a-g$.}
+\begin{formule}
+\[ \underbrace{D_t=D}_{\text{dividende constant}}\ \Rightarrow\ P_0=\frac{D}{r_a}\qquad\qquad \underbrace{D_t=D_1(1+g)^{t-1}}_{\text{croissance constante}}\ \Rightarrow\ P_0=\frac{D_1}{r_a-g}\quad(g<r_a) \]
+\end{formule}
+\begin{demo}
+On pose $q=\dfrac{1+g}{1+r_a}$. Alors $P_0=\displaystyle\sum_{t\ge1}\frac{(1+g)^{t-1}D_1}{(1+r_a)^t}=\frac{D_1}{1+r_a}\sum_{t\ge1}q^{\,t-1}$ : c'est une série géométrique de raison $q>0$.\\
+Sur $T$ termes : $\displaystyle\frac{D_1}{1+r_a}\cdot\frac{1-q^T}{1-q}=\frac{D_1}{r_a-g}\left[1-q^T\right]$, car $(1+r_a)(1-q)=r_a-g$.\\
+\textbf{Si $g<r_a$}, $q<1$, donc $q^T\to0$ et $P_0=\frac{D_1}{r_a-g}$. \textbf{Si $g=r_a$}, chaque terme vaut $\frac{D_1}{1+r_a}$ ; \textbf{si $g>r_a$}, les termes grandissent. Dans ces deux cas la somme diverge : la formule n'a plus de sens. Avec $g=0$, on retrouve la rente $\frac{D}{r_a}$.
+\end{demo}
+\begin{minipage}[t]{.49\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=4.9cm,xmin=0,xmax=15.8,ymin=0,ymax=210,xlabel={taux d'actualisation $r_a$ (\pc)},ylabel={prix $P_0$},xtick={0,4,8,12},ytick={0,50,100,150,200},legend style={at={(1,1)},anchor=north east}]
+\addplot[bleu,very thick,domain=6:15,samples=60]{4/(x/100-.04)};\addlegendentry{Gordon, $g=4$\pc}
+\addplot[rouge,very thick,dashed,domain=2:15,samples=60]{4/(x/100)};\addlegendentry{rente, $g=0$}
+\draw[gris,dash dot] (axis cs:4,0)--(axis cs:4,200);
+\node[font=\sffamily\scriptsize,anchor=south west,inner sep=1pt] at (axis cs:4.15,4){$r_a=g$};
+\fill[encre] (axis cs:9,80) circle (2pt) node[above right,font=\sffamily\scriptsize]{80};
+\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}$D_1=4$ : le prix explose quand $r_a$ se rapproche de $g$}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=4.9cm,xmin=0,xmax=105,ymin=0,ymax=105,xlabel={nombre d'années de dividendes comptées},ylabel={part du prix (\pc)},xtick={0,20,40,60,80,100},ytick={0,25,50,75,100}]
+\addplot[bleu,very thick,domain=0:100,samples=70]{100*(1-(1.04/1.09)^x)};
+\fill[encre] (axis cs:10,37.47) circle (2pt) node[right,font=\sffamily\scriptsize,xshift=2pt]{10 ans : 37\pc};
+\fill[encre] (axis cs:30,75.55) circle (2pt) node[below right,font=\sffamily\scriptsize]{30 ans : 76\pc};
+\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}$r_a=9$\pc, $g=4$\pc{} : part $1-q^T$ des $T$ premiers dividendes}
+\end{minipage}
+\begin{exemple}
+$D_1=4$, $r_a=9$\pc, $g=4$\pc : $P_0=\frac{4}{0{,}05}=80$. Avec $g=5$\pc{} : 100 ; avec $g=3$\pc{} : 66,67. \textbf{Un point de croissance déplace le prix de $+25$\pc{} ou $-17$\pc.}\\
+\textbf{Contrôle par l'horizon court :} revente dans un an à $P_1=80\times1{,}04=83{,}20$, d'où $P_0=\frac{4+83{,}20}{1{,}09}=80$. Même valeur.\\
+\textbf{Lecture :} $r_a=\frac{D_1}{P_0}+g=5\pc+4\pc$. La rentabilité exigée est la somme du rendement en dividende et de la croissance du cours.
+\end{exemple}
+\begin{validite}
+Croissance \textbf{constante} et \textbf{perpétuelle}, taux $r_a$ constant, $g<r_a$, dividendes strictement positifs. Le modèle ne convient ni à une société qui ne verse pas de dividende, ni à une phase de forte croissance : on la traite alors à part, puis on applique Gordon-Shapiro à partir de la date où la croissance se stabilise (question 2).
+\end{validite}
+\begin{piege}
+Le numérateur est $D_1$, le \textbf{prochain} dividende, pas celui qui vient d'être versé. Si l'énoncé donne le dernier dividende $D_0$, il faut écrire $D_1=D_0(1+g)$.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Le taux d'actualisation $r_a$}
+\begin{formule}
+\[ \text{Coût moyen pondéré du capital : } r_a=(1-e)\,r_c+e\,(1-\tau)\,r_d \]
+\end{formule}
+$e$ : part de la dette dans le financement total ; $r_c$ : taux exigé par les actionnaires (il rémunère leur risque et se calcule avec le MEDAF, fiche 12) ; $r_d$ : coût de la dette ; $\tau$ : taux d'imposition. Le facteur $(1-\tau)$ vient de ce que les intérêts réduisent l'impôt.
+\begin{exemple}
+$e=40$\pc, $r_c=12$\pc, $r_d=5$\pc, $\tau=25$\pc : $r_a=0{,}6\times12\pc+0{,}4\times0{,}75\times5\pc=8{,}7$\pc.
+\end{exemple}
+\begin{source}
+\textbf{Diapo 36} : le cours actualise les \emph{dividendes} au CMPC. En toute rigueur, un flux s'actualise au taux exigé par ceux qui le reçoivent : dividendes au coût des capitaux propres $r_c$, flux de l'entreprise entière (actionnaires et créanciers) au CMPC. \textbf{À l'examen :} utilisez le taux $r_a$ de l'énoncé, puis signalez cette réserve. Dès que la dette coûte moins cher après impôt que les capitaux propres, le CMPC est inférieur à $r_c$ et le prix obtenu est trop élevé (question 3).
+\end{source}
+
+%------------------------------------------------------------------
+\needspace{18\baselineskip}\bloc{Risque : pourquoi le cours bouge}
+\idee{Quelle que soit sa nature, un risque compte en finance dans la mesure où il fait varier le prix. Il passe par deux canaux : les \textbf{flux} anticipés ou le \textbf{taux}.}
+\schema{Le mécanisme de la sanction. Le choc peut être propre à la firme, sectoriel, conjoncturel ou économique.}{%
+\begin{tikzpicture}[node distance=6mm]
+\node[choix](a){choc d'information\\non anticipé};
+\node[etape,above right=0mm and 7mm of a](b1){flux révisés\\$D_t$, $P_T$};
+\node[etape,below right=0mm and 7mm of a](b2){taux révisé\\$r_a$};
+\node[etape,right=33mm of a](c){offre et demande\\de titres};
+\node[etape,right=of c](d){prix $P_0$,\\donc $CP_m$};
+\node[verif,right=of d](e){valeur de l'actif\\$AE_m=VD_m+CP_m$};
+\node[alerte,right=of e](f){accès au\\financement};
+\draw[fleche](a)--(b1);\draw[fleche](a)--(b2);\draw[fleche](b1)--(c);\draw[fleche](b2)--(c);\draw[fleche](c)--(d);\draw[fleche](d)--(e);\draw[fleche](e)--(f);
+\end{tikzpicture}}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{.2\linewidth}X@{}}
+\toprule
+Risques économiques & liés à l'activité, ils menacent \textbf{directement les flux} du titre : industriels, commerciaux, sociaux, politiques, réglementaires.\\
+Risques financiers & liés à des événements financiers ou conjoncturels \textbf{externes} à l'entreprise : liquidité (décote faute de contrepartie), taux d'intérêt, conjoncture.\\
+Aussi cités & solvabilité (créance perdue même après liquidation), change (flux en devise), inflation (remboursement en monnaie dépréciée), catastrophes naturelles.\\
+\bottomrule
+\end{tabularx}
+\begin{exemple}[title={EXEMPLE CHIFFRÉ · LES DEUX CANAUX}]
+Flux de 100, 120, 150 et 190 sur quatre ans, valeur de 2000 dans \textbf{5} ans.\\
+\textbf{Au départ}, $r_a=9$\pc{} : $\frac{100}{1{,}09}+\frac{120}{1{,}09^2}+\frac{150}{1{,}09^3}+\frac{190}{1{,}09^4}+\frac{2000}{1{,}09^5}=1743$.\quad
+\textbf{Canal du taux}, $r_a=13$\pc{} : $1488$, soit $-14{,}6$\pc. Comme le cours, on garde 2000 inchangé ; si cette valeur était elle aussi recalculée à 13\pc, la baisse serait plus forte.\\
+\textbf{Canal des flux}, à 13\pc, bonne nouvelle de $+20$\pc{} sur \emph{tous} les flux, y compris la valeur finale : $1786$, soit exactement $+20$\pc{}, car le prix est proportionnel aux flux.
+\end{exemple}
+\begin{source}
+\textbf{Diapo 42} : l'énoncé parle de réviser «~les flux futurs prévisionnels~» de $+20$\pc{} sans dire que la valeur finale passe aussi de 2000 à 2400. C'est nécessaire pour trouver 1786. Si seuls les quatre flux augmentent, on trouve 1569 ($+5{,}4$\pc). Écrivez votre hypothèse.
+\end{source}
+\begin{exemple}[title={EXEMPLE CHIFFRÉ · LA SANCTION}]
+Dividende attendu de 10 à l'infini, $r_a=10$\pc{} : $P_0=100$. Le résultat baisse de 40\pc, le marché attend désormais 6 : $P_0=60$. Celui qui a payé 100 ne toucherait que 6\pc{} : il vend, jusqu'au prix où l'acheteur obtient de nouveau $\frac{6}{60}=10$\pc.
+\end{exemple}
+Les investisseurs jugent donc l'entreprise deux fois : \textbf{à l'émission} (si le rendement offert ne paie pas le risque, ils ne financent pas), puis \textbf{en continu}, par le cours des titres déjà émis.
+
+%------------------------------------------------------------------
+\bloc{Rentabilité et risque dans l'univers incertain}
+\idee{La rentabilité future est une variable aléatoire : son \textbf{espérance} dit ce qu'on attend, sa \textbf{variance} dit de combien on peut s'en écarter.}
+\begin{formule}
+\[ R_1=\frac{P_1+D_1-P_0}{P_0},\qquad E(R)=\sum_ip_iR_i,\qquad Var(R)=\sum_ip_i\,[R_i-E(R)]^2,\qquad EcTy(R)=\sqrt{Var(R)} \]
+\end{formule}
+On raisonne en taux plutôt qu'en valeur : $R$ rapporte le gain à la mise, donc compare des titres de cours très différents.\smallskip
+
+\begin{minipage}[c]{.4\linewidth}\centering
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+\node[etape](o) at (0,0){$P_0=100$};
+\node[etape](u) at (3.9,1.05){$P_{1h}=120$\\$R_{1h}=+0{,}20$};
+\node[etape](d) at (3.9,-1.05){$P_{1b}=90$\\$R_{1b}=-0{,}10$};
+\draw[fleche](o)--(u) node[midway,above left,inner sep=1pt]{$p=0{,}6$};
+\draw[fleche](o)--(d) node[midway,below left,inner sep=1pt]{$1-p=0{,}4$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.58\linewidth}
+\begin{exemple}
+$E(R)=0{,}6\times0{,}20+0{,}4\times(-0{,}10)=0{,}08$.\\
+$Var(R)=0{,}6\,(0{,}12)^2+0{,}4\,(-0{,}18)^2=0{,}0216$.\\
+$EcTy(R)=\sqrt{0{,}0216}=0{,}1470$, soit 14,7\pc.\\
+\textbf{Pourquoi des carrés ?} Sans eux, les écarts pondérés se compensent : $0{,}6\times0{,}12+0{,}4\times(-0{,}18)=0$.
+\end{exemple}
+\end{minipage}
+\begin{demo}[title={DÉMONSTRATION · DEUX RACCOURCIS DE CALCUL}]
+\textbf{Écart moyen nul :} $\sum_ip_i[R_i-E(R)]=E(R)-E(R)\sum_ip_i=0$, pour toute loi.\\
+\textbf{Développer le carré :} $Var(R)=\sum_ip_iR_i^2-2E(R)\sum_ip_iR_i+E(R)^2=E(R^2)-E(R)^2$.\\
+\textbf{Deux états :} les écarts valent $(1-p)(R_h-R_b)$ et $-p(R_h-R_b)$, d'où $Var(R)=p(1-p)(R_h-R_b)^2$. Ici $0{,}24\times0{,}3^2=0{,}0216$.
+\end{demo}
+\begin{validite}
+Deux nombres suffisent à décrire la loi si les rentabilités sont \textbf{normales}, hypothèse la plus courante. Sinon il faut des moments d'ordre supérieur : asymétrie (\emph{skewness}) et épaisseur des queues (\emph{kurtosis}).
+\end{validite}
+\begin{piege}
+La variance traite de la même manière la hausse et la baisse : en finance, «~risque~» signifie \textbf{dispersion}, pas «~perte~».
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Estimer à partir de l'historique}
+\idee{On n'observe pas les probabilités : on les remplace par les fréquences du passé.}
+\begin{formule}
+\[ \overline R=\frac1T\sum_{t=1}^{T}R_t\qquad\qquad \sigma_R^2=\frac{1}{T-1}\sum_{t=1}^{T}(R_t-\overline R)^2\qquad\qquad \sigma_R=\sqrt{\sigma_R^2} \]
+\end{formule}
+\begin{exemple}[title={EXEMPLE CHIFFRÉ · 5 COURS DE CLÔTURE, SANS DIVIDENDE}]
+\leavevmode\par\smallskip
+\begin{tabularx}{\linewidth}{@{}l*{5}{>{\raggedleft\arraybackslash}X}@{}}
+$P_t$ & 119,03 & 118,69 & 116,32 & 115,97 & 119,49\\
+$R_t$ & -- & $-0{,}29$\pc & $-2{,}00$\pc & $-0{,}30$\pc & $+3{,}04$\pc\\
+$(R_t-\overline R)^2$ & -- & 0,000016 & 0,000445 & 0,000017 & 0,000854
+\end{tabularx}\par\smallskip
+5 cours donnent $T=4$ rentabilités. $\overline R=0{,}11$\pc{} par jour ; $\sigma_R^2=\frac{0{,}001332}{3}=0{,}000444$ ; $\sigma_R=2{,}11$\pc{} par jour.\\
+{\footnotesize Les carrés viennent des rentabilités non arrondies. En partant des pourcentages arrondis, on trouve 0,000446 et 0,000857 ; $\sigma_R$ reste à 2,11\pc.}
+\end{exemple}
+\begin{demo}[title={POURQUOI $T-1$ ?}]
+\hors{Hors cours} Pour des $R_t$ indépendantes, de moyenne $\mu$ et de variance $\sigma^2$ : $\sum_t(R_t-\overline R)^2=\sum_t(R_t-\mu)^2-T(\overline R-\mu)^2$. En espérance : $T\sigma^2-T\frac{\sigma^2}{T}=(T-1)\sigma^2$. Diviser par $T$ sous-estimerait donc le risque en moyenne, car $\overline R$ est calculée sur les mêmes données.
+\end{demo}
+\begin{piege}
+Ne pas confondre les deux formules : avec des \textbf{probabilités}, on pondère par $p_i$ et on ne divise par rien ; avec un \textbf{historique}, on divise par $T-1$.
+\end{piege}
+
+%==================================================================
+\partie{QUESTIONS PROBABLES À L'EXAMEN · hypothèse : épreuve exigeante}
+
+\begin{examen}{À partir de la formule générale d'évaluation, démontrez la formule de Gordon-Shapiro. Précisez le rôle de chaque hypothèse et ce qui se passe si $g\ge r_a$.}
+\begin{enumerate}
+\item Partir de $P_0=\sum_{t=1}^{T}\frac{D_t}{(1+r_a)^t}+\frac{P_T}{(1+r_a)^T}$ ; poser $D_t=D_1(1+g)^{t-1}$ et $q=\frac{1+g}{1+r_a}$.
+\item On estime le prix de revente en supposant les dividendes constants après $T+1$ : $P_T=\frac{D_{T+1}}{r_a}$. Le dernier terme vaut alors $q^T\frac{D_1}{r_a}$ : il disparaît à l'infini si et seulement si $q<1$, donc $g<r_a$.
+\item La somme vaut $\frac{D_1}{r_a-g}(1-q^T)$, qui tend vers $\frac{D_1}{r_a-g}$ sous la même condition.
+\item Si $g\ge r_a$, la somme diverge. Appliquer la formule donnerait un prix négatif ($g>r_a$) ou une division par zéro ($g=r_a$).
+\end{enumerate}
+\textbf{Rôle des hypothèses :} croissance constante, les termes forment une suite géométrique ; horizon infini, le prix de revente disparaît ; $g<r_a$, la somme converge ; $r_a$ constant, on actualise tout au même taux.\\
+\textbf{Ce qui fait la différence :} dire que $g\ge r_a$ n'annonce pas «~une action très chère~» mais une hypothèse intenable, car aucune société ne croît indéfiniment plus vite que le taux exigé par ses financeurs.
+\end{examen}
+
+\begin{examen}{Une société versera $D_1=2$~€ dans un an. Ce dividende croîtra de 12\pc{} par an jusqu'à la cinquième année, puis de 3\pc{} par an à l'infini. Avec $r_a=9$\pc, calculez le prix. Un étudiant répond : «~impossible, puisque $g>r_a$~». A-t-il raison ?}
+Non : la condition $g<r_a$ ne porte que sur la croissance \textbf{perpétuelle}. Une somme finie existe toujours.\\
+Dividendes : 2 ; 2,24 ; 2,5088 ; 2,8099 ; 3,1470. Leur valeur actuelle est $9{,}69$.\\
+Prix en 5, à partir de $D_6=3{,}1470\times1{,}03=3{,}2414$ : $P_5=\frac{3{,}2414}{0{,}09-0{,}03}=54{,}02$, actualisé : $\frac{54{,}02}{1{,}09^5}=35{,}11$.\\
+$P_0=9{,}693+35{,}112=\mathbf{44{,}81}$~€. \textbf{Analyse attendue :} 78\pc{} du prix vient de la valeur finale ; avec $g=2$\pc{} au lieu de 3\pc{} à long terme, il tombe à 39,50 ($-12$\pc). Piège classique : actualiser $P_5$ sur 6 ans parce qu'il utilise $D_6$.
+\end{examen}
+
+\begin{examen}{Une société verse un dividende constant de 6~€ à l'infini. Données : $e=40$\pc, $r_c=12$\pc, $r_d=5$\pc, $\tau=25$\pc. Un analyste actualise au CMPC. Quel prix obtient-il ? Discutez.}
+CMPC $=8{,}7$\pc{}, donc $P_0=\frac{6}{0{,}087}=68{,}97$~€. C'est l'application directe du cours.\\
+\textbf{Discussion :} le CMPC est une moyenne qui inclut le coût, plus faible, de la dette. Or le dividende ne revient qu'aux actionnaires, qui exigent 12\pc : $P_0=\frac{6}{0{,}12}=50$~€. Le CMPC surévalue ici l'action de 38\pc. Il convient aux flux destinés à \emph{tous} les apporteurs de fonds : on obtient alors la valeur de l'actif économique, dont on retranche les dettes pour trouver celle des capitaux propres.
+\end{examen}
+
+\begin{examen}{Une société a un million d'actions et 50~M€ de dettes (en valeur de marché). Son dividende attendu, perpétuel, passe de 10 à 6~€ ; $r_a=10$\pc. Que deviennent $CP_m$, $AE_m$ et le poids de la dette ? L'acheteur au nouveau prix fait-il une mauvaise affaire ?}
+$P_0$ passe de 100 à 60~€. $CP_m$ : $100\to60$~M€ ($-40$\pc). $AE_m=VD_m+CP_m$ : $150\to110$~M€ ($-26{,}7$\pc). Poids de la dette : $\frac{50}{150}=33{,}3\pc\to\frac{50}{110}=45{,}5$\pc.\\
+La dette n'ayant pas baissé, toute la perte est absorbée par les actionnaires : ils sont payés en dernier. Et la société paraît plus endettée sans avoir emprunté, ce qui complique son financement.\\
+\textbf{Le nouvel acheteur} obtient $\frac{6}{60}=10$\pc : ni bonne ni mauvaise affaire. Seul l'ancien actionnaire est sanctionné, qui perd 40\pc{} à la revente ou se contente de $\frac{6}{100}=6$\pc{} sur sa mise.
+\end{examen}
+
+\begin{examen}{Trois sociétés composent un indice : A (cours 200, 10 millions d'actions), B (50, 100 millions), C (20, 300 millions). A gagne 10\pc, C perd 5\pc. Un journaliste écrit : «~le marché bondit de 7\pc~». Critiquez. Que devient cet indice si A divise son action par quatre la veille ?}
+Le $+7{,}04$\pc{} est la variation d'un indice pondéré par les \textbf{prix}, dominé par A (74\pc{} du portefeuille), qui n'est pourtant que la plus petite CB (15\pc). La richesse totale des actionnaires, elle, \textbf{baisse} : 13\,000 à 12\,900~M€, soit $-0{,}77$\pc.\\
+Après division, le cours de A est 50, son poids tombe à $\frac{50}{120}=42$\pc{} et l'indice varie de $\frac{55+50+19}{120}-1=+3{,}33$\pc{} : même journée, même richesse, autre performance. Le jour de la division, on ajuste le diviseur de l'indice pour que son niveau ne saute pas de 270 à 120 \hors{hors cours} ; c'est son \emph{évolution} ensuite qui change. L'indice pondéré par les CB, lui, reste à $-0{,}77$\pc.
+\end{examen}
+
+\begin{examen}{Un titre cote 50~€ et versera 2~€ de dividende. Dans un an, il vaudra 62, 53 ou 40~€ avec les probabilités 0,3, 0,5 et 0,2. Calculez espérance et écart-type de la rentabilité. Quelle erreur commet-on en oubliant le dividende ?}
+$R$ : $\frac{62+2-50}{50}=28$\pc ; $10$\pc ; $-16$\pc. $E(R)=0{,}084+0{,}05-0{,}032=10{,}2$\pc.\\
+$E(R^2)=0{,}3\times0{,}0784+0{,}5\times0{,}01+0{,}2\times0{,}0256=0{,}03364$ ; $Var(R)=0{,}03364-0{,}102^2=0{,}023236$ ; $EcTy(R)=15{,}24$\pc.\\
+Sans le dividende, $E(R)$ serait sous-estimée de $\frac{2}{50}=4$ points. L'écart-type, lui, ne changerait pas : ajouter un montant \textbf{certain} décale toutes les rentabilités sans les disperser.
+\end{examen}
+
+\begin{examen}{Vrai ou faux, en justifiant : «~un titre qui perd 20\pc{} puis gagne 25\pc{} a une rentabilité moyenne de 2,5\pc{} par période, donc il a enrichi son porteur~».}
+\textbf{Faux.} La moyenne arithmétique vaut bien $\frac{-20+25}{2}=2{,}5$\pc, mais $0{,}80\times1{,}25=1$ : le porteur a exactement sa mise. Les rentabilités se \textbf{composent}, elles ne s'additionnent pas. $\overline R$ est l'estimateur de l'espérance de la \emph{prochaine} rentabilité, pas la performance réalisée.\\
+\hors{Hors cours} Les rentabilités logarithmiques $\ln\frac{P_t}{P_{t-1}}$, elles, s'additionnent : $\ln0{,}80+\ln1{,}25=0$.
+\end{examen}
+
+\begin{controle}[title={AVANT DE RENDRE SA COPIE}]
+$g<r_a$ écrit \;·\; $D_1$ et non $D_0$ \;·\; valeur finale actualisée sur la bonne durée \;·\; dividende inclus dans $R$ \;·\; probabilités de somme 1 \;·\; $T$ rentabilités pour $T+1$ cours, diviseur $T-1$ \;·\; $\sigma$ avec son unité de temps (par jour, par an).
+\end{controle}
+\end{document}

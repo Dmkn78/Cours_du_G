@@ -19,7 +19,7 @@ Limite & \sigma_P^2=\tfrac1N\,\overline\sigma_j^2+\tfrac{N-1}{N}\,\overline\sigm
 \bloc{Le cadre de Markowitz}
 \idee{À risque égal, on veut la rentabilité espérée la plus forte ; à rentabilité espérée égale, le risque le plus faible.}
 \begin{itemize}
-\item \cle{Portefeuille efficient :} espérance maximale à variance donnée, ou, ce qui revient au même, variance minimale à espérance donnée.
+\item \cle{Portefeuille efficient :} espérance maximale à variance donnée. On peut aussi minimiser la variance à espérance donnée, à condition de ne garder que les espérances $\ge\mu_{\min}$, celle du portefeuille de variance minimale.
 \item \cle{Frontière efficiente :} l'ensemble des portefeuilles efficients. Les autres sont \textbf{dominés}.
 \end{itemize}
 \begin{validite}
@@ -124,7 +124,7 @@ $\sigma_p$ & 3,50\pc & 9,86\pc & 11,82\pc & 13,50\pc\\
 $\sigma_p$ croît avec $\rho_{12}$ dès que $0<w<1$ : le terme $2w(1-w)\rho_{12}\sigma_1\sigma_2$ est le seul à dépendre de $\rho_{12}$.
 \end{minipage}
 \begin{demo}[title={DÉMONSTRATION · $\rho_{12}=1$ : UNE DROITE}]
-$\sigma_p^2=[w\sigma_1+(1-w)\sigma_2]^2$, donc $\sigma_p=w\sigma_1+(1-w)\sigma_2$. On en tire $w=\frac{\sigma_2-\sigma_p}{\sigma_2-\sigma_1}$, que l'on reporte dans $\mu_p=\mu_2-w(\mu_2-\mu_1)$ :
+On suppose, ici et dans les deux démonstrations suivantes, $\mu_1<\mu_2$ et $\sigma_1<\sigma_2$, comme pour BIC et TOTAL. $\sigma_p^2=[w\sigma_1+(1-w)\sigma_2]^2$, donc $\sigma_p=w\sigma_1+(1-w)\sigma_2$. On en tire $w=\frac{\sigma_2-\sigma_p}{\sigma_2-\sigma_1}$, que l'on reporte dans $\mu_p=\mu_2-w(\mu_2-\mu_1)$ :
 \[ \mu_p=\mu_1+\frac{\mu_2-\mu_1}{\sigma_2-\sigma_1}\,(\sigma_p-\sigma_1)\qquad\text{: droite passant par les deux titres.}\]
 \end{demo}
 \begin{demo}[title={DÉMONSTRATION · $\rho_{12}=-1$ : DEUX SEGMENTS ET UN PORTEFEUILLE SANS RISQUE}]
@@ -137,7 +137,7 @@ La parabole s'écrit $\sigma_p^2=\sigma_{\min}^2+A(w-w^*)^2$, avec $A=\sigma_1^2
 \end{demo}
 \begin{source}
 Diapos 108 et 109 : la source écrit $[w^2\sigma_1\pm(1-w)^2\sigma_2]^2$. Les carrés sur $w$ et $(1-w)$ sont en trop : il faut $[w\sigma_1\pm(1-w)\sigma_2]^2$.\\
-Diapo 100 : c'est $\sigma_p^2$, et non $\sigma_p$, qui est quadratique en $w$.
+Diapo 100 : c'est $\sigma_p^2$, et non $\sigma_p$, qui est quadratique en $w$. Diapo 106 : lire $0{,}0986$ et $0{,}1182$ (et non $0{,}098$ et $0{,}1183$).
 \end{source}
 
 %------------------------------------------------------------------
@@ -164,7 +164,7 @@ Diapos 94, 112 et 115 : les bornes écrites sont trompeuses. Sans VAD, il faut $
 \begin{demo}
 $\sum_iw_i\sum_jw_j\Cov(R_i,R_j)=\sum_iw_i\Cov\big(R_i,\sum_jw_jR_j\big)=\sum_iw_i\Cov(R_i,R_p)$, par linéarité de la covariance.
 \end{demo}
-\textbf{Construire la frontière :} on résout l'un des deux programmes équivalents, puis on fait varier $k^*$ ou $h^*$.
+\textbf{Construire la frontière :} on résout l'un des deux programmes, équivalents pour $h^*\ge\mu_{\min}$ (en dessous, le second donne la branche dominée), puis on fait varier $k^*$ ou $h^*$.
 \[ \max_{w_1,\dots,w_N}\ \sum_iw_i\mu_i\ \text{ s.c. }\sigma_p^2=k^*,\ \sum_iw_i=1\qquad\qquad\min_{w_1,\dots,w_N}\ \sigma_p^2\ \text{ s.c. }\mu_p=h^*,\ \sum_iw_i=1 \]
 Si les VAD sont interdites, on ajoute $w_i\ge0$. Ajouter des titres élargit le choix : la frontière se déplace vers le nord-ouest, ou reste en place. L'investisseur choisit ensuite son point : plus il tolère le risque, plus il va \textbf{en haut à droite}.
 
@@ -176,7 +176,7 @@ Si les VAD sont interdites, on ajoute $w_i\ge0$. Ajouter des titres élargit le 
 \end{formule}
 \begin{demo}
 \textbf{Une droite.} $\mu_Q=w_p\mu_{P^*}+(1-w_p)R_f=R_f+w_p(\mu_{P^*}-R_f)$. Comme $F$ a une variance et une covariance nulles, $\sigma_Q^2=w_p^2\sigma_{P^*}^2$, soit $w_p=\sigma_Q/\sigma_{P^*}$. On remplace.\\
-\textbf{La plus raide.} Tout portefeuille risqué $P$ donne une telle droite, de pente $\frac{\mu_P-R_f}{\sigma_P}$. À risque égal, la plus raide offre l'espérance la plus forte. On retient donc le $P$ de \textbf{ratio de Sharpe maximal} : c'est $P^*$, et la droite est tangente à la frontière.
+\textbf{La plus raide.} Tout portefeuille risqué $P$ donne une telle droite, de pente $\frac{\mu_P-R_f}{\sigma_P}$. À risque égal, la plus raide offre l'espérance la plus forte. On retient donc le $P$ de \textbf{ratio de Sharpe maximal} : c'est $P^*$, et la droite est tangente à la frontière (si $R_f<\mu_{\min}$ et si aucune interdiction de VAD ne bloque).
 \end{demo}
 \begin{minipage}[c]{.55\linewidth}\centering
 \begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=6.4cm,xmin=0,xmax=20,ymin=0,ymax=16,xlabel={écart-type $\sigma$ (\pc)},ylabel={$E(R)$ (\pc)},xtick={0,4,...,20},ytick={0,3,6,9,12,15}]
@@ -209,6 +209,9 @@ BIC ($w=1$) & 6,0\pc & 10,00\pc & 0,450\\
 \[ w=\frac{e_1\sigma_2^2-e_2\sigma_{12}}{e_1\sigma_2^2+e_2\sigma_1^2-(e_1+e_2)\sigma_{12}}=43{,}7\pc \]
 Sharpe $0{,}724$ aussi : la grille suffit.
 \end{minipage}\par\smallskip
+\begin{validite}
+La formule du portefeuille tangent suppose $R_f<\mu_{\min}$ (ici 7,2\pc). Au-delà, elle ne donne plus le ratio de Sharpe maximal. Sans VAD, il faut aussi $0\le w\le1$, soit ici $R_f\le4{,}5$\pc{} ; entre 4,5\pc{} et 7,2\pc, $P^*$ est TOTAL seul et la droite n'est plus tangente. \hors{Hors cours}
+\end{validite}
 \begin{formule}[title={THÉORÈME DE SÉPARATION EN DEUX FONDS (TOBIN)}]
 En présence d'un actif sans risque, tout portefeuille efficient combine \textbf{deux fonds seulement} : $F$ et $P^*$. La composition de $P^*$ est la même pour tous. L'aversion au risque ne fixe que $w_p$.
 \end{formule}
@@ -258,7 +261,7 @@ $\infty$ & 0,0400 & 20,0\pc & 0\\
 Il reste toujours la fraction $\frac1N$ du risque diversifiable. Les premiers titres font l'essentiel du travail.
 \end{minipage}
 \begin{validite}
-Le calcul suppose des poids \textbf{égaux}. Le risque spécifique disparaît seulement si la covariance moyenne ne contient que du risque commun et si aucun titre ne domine le portefeuille. En crise, les corrélations montent souvent : la limite $\overline\sigma_{jk}$ monte avec elles \hors{Hors cours}.
+Le calcul suppose des poids \textbf{égaux}. Avec des poids inégaux, le résultat tient encore si aucun titre ne garde un poids important. En crise, les corrélations montent souvent : la limite $\overline\sigma_{jk}$ monte avec elles \hors{Hors cours}.
 \end{validite}
 
 %==================================================================
@@ -277,14 +280,14 @@ Ici, le seuil est $\frac{10}{17}=0{,}588$. Avec $\rho_{12}=0{,}3$ : \textbf{faux
 
 \begin{examen}{Un client veut une rentabilité espérée de 8\pc. Comparez sa meilleure solution sans actif sans risque, puis avec ($R_f=1{,}5$\pc, $P^*=P_5$).}
 \textbf{Sans $F$ :} $6w+13(1-w)=8$ donne $w=71{,}4$\pc{} de BIC, et $\sigma_p=9{,}77$\pc.\\
-\textbf{Avec $F$ :} $w_p=\frac{8-1{,}5}{10{,}2-1{,}5}=74{,}7$\pc{} dans $P^*$, soit 29,9\pc{} de BIC, 44,8\pc{} de TOTAL et 25,3\pc{} sans risque. $\sigma_Q=0{,}747\times12{,}02=8{,}98$\pc.\\
+\textbf{Avec $F$ :} $w_p=\frac{8-1{,}5}{10{,}2-1{,}5}=74{,}7$\pc{} dans $P^*$, soit 29,9\pc{} de BIC, 44,8\pc{} de TOTAL et 25,3\pc{} sans risque.\\[3pt] $\sigma_Q=0{,}747\times12{,}02=8{,}98$\pc.\\
 Même espérance, risque plus faible de 0,79 point : la DAC \textbf{domine} la frontière de Markowitz partout, sauf en $P^*$ où elles se touchent.
 \end{examen}
 
 \begin{examen}{Un conseiller propose surtout des BIC aux clients prudents et surtout des TOTAL aux clients audacieux. Un actif sans risque est disponible. Critiquez.}
 Il contredit la \textbf{séparation}. La poche risquée doit être identique pour tous : 40\pc{} de BIC, 60\pc{} de TOTAL. La prudence se règle par $w_p$, pas par la composition de $P^*$.\\
 Preuve chiffrée : un client prudent à 100\pc{} en BIC a 6\pc{} pour $\sigma=10$\pc. Avec $w_p=\frac{10}{12{,}02}=83{,}2$\pc, il obtient $1{,}5+0{,}724\times10=8{,}74$\pc{} pour le même risque.\\
-\textbf{Limites du théorème :} mêmes anticipations pour tous, prêt et emprunt au même taux, critère E-V. Sans actif sans risque, le conseiller aurait raison de faire varier la composition.
+\textbf{Limites du théorème :} mêmes anticipations pour tous, prêt et emprunt au même taux, critère E-V. Sans actif sans risque, le conseiller aurait raison de faire varier la composition, sans dépasser 82,9\pc{} de BIC : au-delà, le portefeuille est dominé.
 \end{examen}
 
 \begin{examen}{Combien de titres équipondérés faut-il pour éliminer 95\pc{} du risque diversifiable ? Trente titres de même variance peuvent-ils avoir deux à deux une corrélation de $-0{,}1$ ?}
@@ -305,7 +308,7 @@ BIC porte \textbf{19,5\pc} du risque, TOTAL 80,5\pc. Le poids en argent n'est pa
 
 \begin{examen}{Exercice complet. Titre 1 : $\mu_1=8$\pc, $\sigma_1=12$\pc. Titre 2 : $\mu_2=14$\pc, $\sigma_2=24$\pc. $\rho_{12}=0{,}25$, $R_f=2$\pc. (a) Portefeuille de variance minimale. (b) Montrez que $P^*$, formé de $\frac23$ de titre 1 et $\frac13$ de titre 2, a un meilleur ratio de Sharpe que chaque titre. (c) Un client vise 14\pc : titre 2 seul, ou $P^*$ avec levier ? (d) Un autre tolère $\sigma=8$\pc : que lui proposer ?}
 \textbf{(a)} $\sigma_{12}=0{,}25\times0{,}12\times0{,}24=0{,}0072$. $w^*=\frac{0{,}0576-0{,}0072}{0{,}0144+0{,}0576-0{,}0144}=\frac{0{,}0504}{0{,}0576}=87{,}5$\pc. $\mu=8{,}75$\pc, $\sigma_{\min}=11{,}62$\pc, moins que le titre 1 seul, car $\rho_{12}=0{,}25<\frac{12}{24}$.\\
-\textbf{(b)} $\mu_{P^*}=10$\pc{} ; $\sigma_{P^*}^2=\frac49\times0{,}0144+\frac19\times0{,}0576+\frac49\times0{,}0072=0{,}016$, soit $\sigma_{P^*}=12{,}65$\pc. Sharpe : $\frac{8}{12{,}65}=0{,}632$, contre $\frac{6}{12}=\frac{12}{24}=0{,}5$ pour chacun des titres.\\
+\textbf{(b)} $\mu_{P^*}=10$\pc{} ; $\sigma_{P^*}^2=\frac49\times0{,}0144+\frac19\times0{,}0576+\frac49\times0{,}0072=0{,}016$, soit $\sigma_{P^*}=12{,}65$\pc. Sharpe : $\frac{8}{12{,}65}=0{,}632$, contre $\frac{6}{12}=\frac{12}{24}=0{,}5$ pour chacun des titres.\\[3pt]
 \textbf{(c)} $w_p=\frac{14-2}{10-2}=1{,}5$ : le client emprunte 50\pc{} de sa richesse. $\sigma_Q=1{,}5\times12{,}65=18{,}97$\pc, contre 24\pc{} pour le titre 2 seul. \textbf{Même espérance, 5 points de risque en moins.}\\
 \textbf{(d)} Aucun mélange des deux titres ne descend sous 11,62\pc. Avec $F$ : $w_p=\frac{8}{12{,}65}=63{,}2$\pc{} dans $P^*$ et 36,8\pc{} sans risque. $\mu_Q=2+0{,}632\times8=7{,}06$\pc.\\
 \textbf{Vérifier que $P^*$ est bien le portefeuille tangent :} le rapport $\frac{\mu_i-R_f}{\Cov(R_i,R_{P^*})}$ doit être le même pour les deux titres. Ici $\frac{0{,}06}{0{,}012}=\frac{0{,}12}{0{,}024}=5$. \hors{Critère hors cours, utile comme contrôle}

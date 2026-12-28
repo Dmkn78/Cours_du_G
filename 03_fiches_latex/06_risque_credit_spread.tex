@@ -1,0 +1,254 @@
+\documentclass[10pt]{article}
+\usepackage{fiche}
+% Réserve de place stricte : saut de page seulement s'il reste moins de #1 (évite les grands blancs avant un \bloc)
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\newpage\fi}
+\begin{document}
+\fiche{06}{Risque de crédit et spread de signature}{Ce que rémunère l'écart de taux, comment le décomposer, comment il fait bouger le prix}{Marchés Financiers 1}
+
+\begin{formule}[title={L'ESSENTIEL EN CINQ LIGNES}]\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries}l>{$\displaystyle}l<{$}X@{}}
+Taux promis & r^*_{max}=r+s & taux actuariel obtenu si l'émetteur honore \textbf{tous} ses engagements\\
+Taux espéré & \E(\tilde r^*)=r+\pi+l & ce que l'investisseur attend en moyenne, défauts compris\\
+Spread & s=\left[r^*_{max}-\E(\tilde r^*)\right]+\pi+l & perte moyenne due au défaut $+$ prime de risque $+$ prime de liquidité\\
+Triangle & s\approx(\pi+l)+p\,(1-\alpha) & $p$ : probabilité de défaut ; $\alpha$ : taux de recouvrement\\
+Effet prix & \Delta V\approx-S\,V\,\Delta s & une hausse du spread agit comme une hausse des taux
+\end{tabularx}
+\end{formule}
+{\footnotesize\color{gris}\textbf{Notations de cette fiche.} $r$ : taux \textbf{sans risque} (dans les fiches 01 et 04, $r$ est le taux actuariel du titre, soit ici $r^*_{max}$). $s$ : spread ; $S$ : sensibilité, sans rapport. $\tilde r^*$ : rentabilité effective, \textbf{aléatoire} (écrite sans tilde dès la diapo 59). $q=p(1-\alpha)$ : perte espérée pour 1~€ exposé, abréviation propre à la fiche.}
+
+%------------------------------------------------------------------
+\bloc{Deux risques derrière un seul mot}
+\idee{L'émetteur peut ne pas payer ; et le titre perd de la valeur dès que ce scénario devient plus probable.}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule & \textbf{Risque de défaut} & \textbf{Risque de dégradation de la signature}\\ \midrule
+Ce qui arrive & coupons ou capital non versés & hausse de la probabilité d'une défaillance \emph{future}\\
+Effet & perte sur les flux & hausse du taux exigé, donc baisse du prix de marché\\
+Qui le subit & tout porteur du titre & celui qui \textbf{revend avant l'échéance}\\
+\bottomrule
+\end{tabularx}
+\begin{formule}
+\centering Taux actuariel exigé $=$ taux sans risque de \textbf{même durée} $+$ spread de signature
+\end{formule}
+Un prix a donc \textbf{deux sources d'aléa} : le taux sans risque (risque de taux) et le spread (risque de crédit).
+
+%------------------------------------------------------------------
+\bloc{La notation}
+\idee{Une note résume la qualité de signature ; plus elle est basse, plus le spread est élevé.}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l*{4}{>{\centering\arraybackslash}X}|*{3}{>{\centering\arraybackslash}X}@{}}
+\toprule & \multicolumn{4}{c|}{\textbf{Investment grade} (catégorie investissement)} & \multicolumn{3}{c@{}}{\textbf{High yield} (haut rendement)}\\ \midrule
+S\&P & AAA & AA & A & BBB & BB & B & CCC\\
+Moody's & Aaa & Aa & A & Baa & Ba & B & Caa\\
+\bottomrule
+\end{tabularx}\par\smallskip
+\begin{itemize}
+\item \textbf{Trois crans par catégorie} : AA+, AA, AA$-$ chez S\&P ; Aa1, Aa2, Aa3 chez Moody's. L'échelle descend jusqu'à C ou D.
+\item \textbf{Deux notes par société} : court terme (papier commercial, certificats de dépôt) et moyen-long terme (obligations, bons à moyen terme négociables).
+\item \textbf{Qui note ?} S\&P, Moody's, Fitch, à partir d'une analyse financière et stratégique, d'une évaluation des dirigeants et des garanties, et de modèles statistiques. La société notée paie l'agence, qui reste indépendante d'elle. La note est révisée chaque année : une baisse fait monter le taux exigé (\emph{downgrade risk}).
+\end{itemize}
+\begin{piege}
+La frontière passe entre \textbf{BBB} et \textbf{BB} (Baa et Ba). Et AA2 n'existe pas : ne mélangez pas les deux échelles.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Taux promis, taux espéré : la décomposition du spread}
+\idee{Le taux affiché est un maximum. Le spread compense d'abord ce que l'on perd en moyenne, puis rémunère le risque.}
+\begin{minipage}[c]{.52\linewidth}\centering
+\begin{tikzpicture}[y=.585cm,x=1cm]
+\filldraw[fill=fondgris,draw=gris](0,0)rectangle(2.5,3);
+\filldraw[fill=bleu!30,draw=bleu](0,3)rectangle(2.5,3.8);
+\filldraw[fill=vert!22,draw=vert](0,3.8)rectangle(2.5,4.4);
+\filldraw[fill=rouge!14,draw=rouge](0,4.4)rectangle(2.5,7.187);
+\node[align=center,font=\sffamily\footnotesize] at (1.25,1.5){taux sans risque\\ $r=3{,}00\pc$};
+\node[font=\sffamily\scriptsize] at (1.25,3.4){risque : $\pi=0{,}80\pc$};
+\node[font=\sffamily\scriptsize] at (1.25,4.1){liquidité : $l=0{,}60\pc$};
+\node[align=center,font=\sffamily\footnotesize] at (1.25,5.8){perte moyenne\\ due au défaut\\ $2{,}79\pc$};
+\draw[decorate,decoration={brace,amplitude=5pt,mirror},rouge,thick](2.62,3.03)--(2.62,7.187) node[midway,right=6pt,align=left,font=\sffamily\footnotesize]{spread\\ $s=4{,}19\pc$};
+\draw[decorate,decoration={brace,amplitude=5pt},bleu,thick](-.12,0)--(-.12,4.4) node[midway,left=6pt,align=right,font=\sffamily\footnotesize]{taux espéré\\ $\E(\tilde r^*)$\\ $=4{,}40\pc$};
+\draw[encre,dashed](-1.9,7.187)--(0,7.187) node[pos=0,above right,font=\sffamily\footnotesize]{taux promis $r^*_{max}=7{,}19\pc$};
+\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}À l'échelle : $r=3\pc$, $p=4\pc$, $\alpha=35\pc$, $\pi=0{,}8\pc$, $l=0{,}6\pc$ (titre à 1 an)}
+\end{minipage}\hfill
+\begin{minipage}[c]{.46\linewidth}
+\begin{formule}
+\[ s=\underbrace{r^*_{max}-\E(\tilde r^*)}_{\text{perte moyenne}}+\underbrace{\pi}_{\text{risque}}+\underbrace{l}_{\text{liquidité}} \]
+\end{formule}
+\textbf{Construction en trois étapes}
+\begin{enumerate}
+\item \textbf{Investisseur neutre au risque}, titre liquide : il lui suffit de gagner $r$ en moyenne. $\E(\tilde r^*)=r$, donc $s=r^*_{max}-\E(\tilde r^*)$.
+\item \textbf{Investisseur averse au risque} : il exige plus que $r$ en moyenne. S'ajoute la prime de risque \emph{au sens strict}, $\pi>0$.
+\item \textbf{Titre peu liquide} : s'ajoute $l$.
+\end{enumerate}\smallskip
+Avec liquidité imparfaite, $\E(\tilde r^*)-r=\pi+l$, et non $\pi$ seul.
+\end{minipage}
+\begin{exemple}[title={EXEMPLE CHIFFRÉ · DIAPO 58}]
+Titre très liquide ($l=0$), un flux de 106 dans un an, prix 100 : $r^*_{max}=6\pc$. Probabilité de défaut 1\pc, flux alors nul. Taux sans risque 4,74\pc.\\
+$\E(\tilde r^*)=0{,}99\times6\pc-0{,}01\times100\pc=4{,}94\pc$. Spread : $6-4{,}74=1{,}26\pc$, dont $6-4{,}94=\mathbf{1{,}06}\pc$ pour la perte moyenne et $4{,}94-4{,}74=\mathbf{0{,}20}\pc$ de prime de risque.
+\end{exemple}
+\begin{piege}
+«~Le spread est la prime de risque~» : \textbf{faux au sens strict}. Ici, plus de 80\pc{} du spread ne rémunère rien ; il compense seulement la perte moyenne.\\
+\textbf{Double compte :} le prix s'obtient par $\frac{106}{1{,}06}=100$ (flux promis, taux promis) ou $\frac{0{,}99\times106}{1{,}0494}=100$ (flux espéré, taux espéré). Croiser les deux, $\frac{104{,}94}{1{,}06}=99$, compte le défaut deux fois.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Le triangle de crédit}
+\idee{Le spread doit couvrir les primes, plus la perte espérée : probabilité de défaut fois part perdue en cas de défaut.}
+\begin{minipage}[c]{.56\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[etape](o) at (0,0){1 €\\ investi};
+\node[verif,anchor=west](u) at (3.1,.85){pas de défaut : $1+r^*_{max}$};
+\node[alerte,anchor=west](d) at (3.1,-.85){défaut : $\alpha\,(1+r^*_{max})$};
+\draw[fleche](o.east)--(u.west) node[midway,above,sloped,font=\sffamily\footnotesize,text=encre]{$1-p$};
+\draw[fleche](o.east)--(d.west) node[midway,below,sloped,font=\sffamily\footnotesize,text=encre]{$p$};
+\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Titre d'une période, valant 1~€ aujourd'hui}
+\end{minipage}\hfill
+\begin{minipage}[c]{.42\linewidth}\centering
+\begin{tikzpicture}
+\draw[bleu,very thick](0,0)--(4.4,0)--(2.2,1.75)--cycle;
+\draw[bleu,thick](1.1,.875)--(3.3,.875);\draw[bleu,thick](2.2,0)--(2.2,.875);
+\node[font=\sffamily\scriptsize] at (2.2,1.13){$s-(\pi+l)$};
+\node[font=\sffamily\footnotesize] at (1.45,.4){$p$};\node[font=\sffamily\footnotesize] at (3.0,.4){$1-\alpha$};
+\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Aide-mémoire : on cache l'inconnue, on lit le calcul}
+\end{minipage}
+\begin{formule}
+\[ \underbrace{s\approx(\pi+l)+p\,(1-\alpha)}_{\text{triangle de crédit}}\qquad\qquad\underbrace{s=\frac{\pi+l+q\,(1+r)}{1-q}}_{\text{formule exacte}},\qquad q=p\,(1-\alpha) \]
+\end{formule}
+\begin{demo}[breakable=false]
+\textbf{1. Flux espéré.} $\E(1+\tilde r^*)=(1-p)(1+r^*_{max})+p\,\alpha\,(1+r^*_{max})=(1+r^*_{max})\left[1-p(1-\alpha)\right]=(1+r+s)(1-q)$.\\
+\textbf{2. Équilibre.} L'investisseur exige en moyenne $r+\pi+l$ : $\ (1+r+s)(1-q)=1+r+\pi+l$.\\
+\textbf{3. Développement exact.} $1+r+s-q-qr-qs=1+r+\pi+l$, soit
+\[ s=(\pi+l)+q+\underbrace{q\,r+q\,s}_{\text{termes négligés}\;=\;q\,r^*_{max}} \]
+\textbf{4. Approximation.} On néglige $qr$ et $qs$, produits de deux petits nombres : c'est le triangle. \textbf{Formule exacte :} on regroupe $s(1-q)=\pi+l+q(1+r)$.\\
+\textbf{5. Erreur.} $s_{exact}-s_{triangle}=q\,r^*_{max}\ge0$ dès que $r^*_{max}\ge0$ : le triangle \textbf{sous-estime} le spread.
+\end{demo}
+\begin{exemple}[title={EXEMPLE CHIFFRÉ · DIAPO 62}]
+$p=1\pc$, $\alpha=0$, $\pi=0{,}20\pc$, $l=0$. Triangle : $0{,}20+1=1{,}20\pc$. Exact : $\frac{0{,}002+0{,}01\times1{,}0474}{0{,}99}=1{,}26\pc$. Erreur : $q\,r^*_{max}=0{,}01\times6\pc=\mathbf{0{,}06}\pc$, comme prévu.
+\end{exemple}
+\begin{minipage}[c]{.53\linewidth}
+\begin{tabularx}{\linewidth}{@{}r*{4}{>{\raggedleft\arraybackslash}X}@{}}
+\toprule $p$ & $p(1-\alpha)$ & \textbf{Exact} & \textbf{Triangle} & \textcolor{rouge}{Écart}\\ \midrule
+0,2\pc & 0,12\pc & 1,125\pc & 1,12\pc & 0,005\\
+1\pc & 0,60\pc & 1,63\pc & 1,60\pc & 0,03\\
+5\pc & 3,00\pc & 4,22\pc & 4,00\pc & 0,22\\
+10\pc & 6,00\pc & 7,64\pc & 7,00\pc & 0,64\\
+20\pc & 12,00\pc & 15,18\pc & 13,00\pc & 2,18\\
+\bottomrule
+\end{tabularx}\par{\sffamily\footnotesize\color{gris}$r=3\pc$, $\pi+l=1\pc$, $\alpha=40\pc$. Écart en points de taux.}
+\end{minipage}\hfill
+\begin{minipage}[c]{.45\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=4.5cm,xmin=0,xmax=31,ymin=0,ymax=26,xlabel={probabilité de défaut $p$ (\%)},ylabel={spread (\%)},xtick={0,10,20,30},ytick={0,5,...,25},legend style={at={(.02,1)},anchor=north west}]
+\addplot[bleu,very thick,domain=0:30,samples=50]{100*(.01+.006*x*1.03)/(1-.006*x)};\addlegendentry{formule exacte}
+\addplot[rouge,thick,dashed,domain=0:30,samples=2]{1+.6*x};\addlegendentry{triangle}
+\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Mêmes données que le tableau}
+\end{minipage}
+\begin{validite}
+Titre d'\textbf{une} période ; défaut ou pas, sans cas intermédiaire ; $p$ et $\alpha$ connus. Le triangle convient aux bonnes signatures ($q$ et $r^*_{max}$ petits). Pour un émetteur très risqué ou des taux élevés, prendre la formule exacte.
+\end{validite}
+
+%------------------------------------------------------------------
+\bloc{Recouvrement, perte en cas de défaut, probabilité implicite}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}llX@{}}
+\toprule Grandeur & \textbf{Symbole} & \textbf{Sens}\\ \midrule
+Taux de recouvrement & $\alpha$ & fraction du flux promis que le créancier récupère malgré le défaut\\
+Perte en cas de défaut & $1-\alpha$ & \emph{loss given default}\\
+Perte espérée & $p(1-\alpha)$ & \emph{expected loss}, pour 1~€ exposé\\
+\bottomrule
+\end{tabularx}\par\smallskip
+\textbf{Lecture inversée} \hors{Prolonge le cours}. On observe $s$ sur le marché et l'on en tire la probabilité de défaut \textbf{implicite} :
+\begin{formule}
+\[ p\approx\frac{s-(\pi+l)}{1-\alpha}\qquad\qquad\text{exactement : }\ p=\frac{s-(\pi+l)}{(1-\alpha)\,(1+r+s)} \]
+\end{formule}
+\begin{piege}
+Poser $p=\frac{s}{1-\alpha}$ attribue tout le spread au défaut : dès que $\pi+l$ est nettement positif, on \textbf{surestime} la probabilité réelle. Et $\alpha$ est une fraction du flux \textbf{promis} $(1+r^*_{max})$, pas seulement du capital prêté.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Quand le spread bouge, le prix bouge}
+\begin{formule}
+\[ \Delta V\approx-S\,V\,\Delta s\qquad\qquad\text{et, si les deux bougent : }\ \Delta V\approx-S\,V\,(\Delta r+\Delta s) \]
+\end{formule}
+\begin{demo}
+Le prix est la valeur des flux \emph{promis} actualisés au taux promis : $V=\sum_\theta F_\theta(1+r+s)^{-\theta}$. Il ne dépend de $r$ et de $s$ que par leur somme, donc $\partial V/\partial s=\partial V/\partial r=-SV$ (fiche 04). La formule est un développement d'ordre 1 : pour un fort mouvement de spread, ajouter $\frac12CV(\Delta s)^2$ (fiche 05).
+\end{demo}
+\begin{exemple}[title={EXEMPLE CHIFFRÉ · DIAPO 17 : TAUX EN HAUSSE, NOTE DE A À BB}]
+10 ans, $k=5{,}6\pc$, acheté 1015,15 à $5{,}4=4{,}8+0{,}6\pc$. Un an après, il reste 9 flux ; $r$ passe à 5,3\pc, $s$ à 1,1\pc.\par\smallskip
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule & \textbf{Prix} & \textbf{Perte exacte} & \textbf{Ordre 1} ($S=6{,}95$)\\ \midrule
+Rien ne change : 5,4\pc & 1013,97 & &\\
+Hausse des taux seule ($+0{,}5$) : 5,9\pc & 979,51 & 34,46 & 35,22\\
+Puis hausse du spread ($+0{,}5$) : 6,4\pc & 946,52 & 32,98 & 35,22\\ \midrule
+\textbf{Total} & & \textbf{67,44} & 70,45\\
+\bottomrule
+\end{tabularx}\par\smallskip
+Le cours, qui arrondit 1013,97 à 1014, trouve $1014-946{,}52=\mathbf{67{,}48}$~€ par titre, 67\,480~€ pour 1000 titres. Taux et signature pèsent \textbf{moitié-moitié} au premier ordre. L'écart avec l'ordre 1 (3,0) est l'effet de convexité. Rendement sur l'année : $\frac{946{,}52+56}{1015{,}15}-1=-1{,}24\pc$, au lieu de $+5{,}4\pc$.
+\end{exemple}
+
+%------------------------------------------------------------------
+\needspace{16\baselineskip}
+\bloc{Ce qui fait varier le spread}
+\begin{minipage}[c]{.5\linewidth}
+\begin{itemize}
+\item \cle{La note} : plus elle est basse, plus $s$ est élevé.
+\item \cle{La durée de vie du titre} : $s$ augmente en général avec elle.
+\item \cle{La conjoncture} : $s$ monte en période de crise et baisse quand elle est favorable.
+\end{itemize}\smallskip
+\textbf{Pourquoi une crise frappe deux fois.} Les défauts deviennent plus probables, donc $p(1-\alpha)$ monte. Mais $\pi$ et $l$ montent aussi, \textbf{même à risque de défaut inchangé} : à catégorie donnée, les spreads s'élargissent. Le mouvement est surtout sensible pour BB et au-dessous.
+\end{minipage}\hfill
+\begin{minipage}[c]{.47\linewidth}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule \textbf{Rendement moyen (\%)} & \textbf{Fév. 2020} & \textbf{Pic 2020} & \textbf{Été 2023}\\ \midrule
+AAA & $\approx0$ & $\approx0$ & $\approx3$\\
+BBB & $\approx0{,}5$ & $\approx2$ & $\approx4{,}5$\\
+BB & $\approx2$ & $\approx7$ & $\approx6{,}5$\\
+B & $\approx7$ & $\approx25$ & $\approx9$\\
+\bottomrule
+\end{tabularx}\par{\sffamily\footnotesize\color{gris}Lecture approchée du graphique de la diapo 26}\par\smallskip
+\textbf{Deux chocs à distinguer.} En 2020, le AAA ne bouge presque pas et le B s'envole : c'est le \textbf{spread}. En 2022, tout monte, AAA compris : surtout le \textbf{taux sans risque}.
+\end{minipage}
+\begin{source}
+Diapo 61, équation (12) : $(1+r^*_{max})-\E(1+r^*)$ y est \emph{égalé} à $p(1-\alpha)$. La valeur exacte est $(1+r^*_{max})\,p(1-\alpha)$ ; dans l'exemple, 1,06\pc{} et non 1\pc.\\
+Diapo 56 : $\pi=\E(\tilde r^*)-r$ n'est vrai que si $l=0$ ; l'équation (10), diapo 60, donne $\E(r^*)-r=\pi+l$. \;Diapo 17 : la dépréciation est écrite 67,84 ; lire \textbf{67,48}.
+\end{source}
+
+%==================================================================
+\partie{QUESTIONS PROBABLES À L'EXAMEN · hypothèse : épreuve exigeante, centrée sur les obligations}
+
+\begin{examen}{Établissez le triangle de crédit en précisant chaque approximation. Application : $r=2{,}5\pc$, $p=3\pc$, $\alpha=40\pc$, $\pi=0{,}6\pc$, $l=0{,}3\pc$. Comparez au spread exact.}
+Démonstration en cinq étapes du bloc 4 ; on néglige $p(1-\alpha)r$ et $p(1-\alpha)s$.\\
+$q=0{,}03\times0{,}6=1{,}8\pc$. Triangle : $0{,}9+1{,}8=2{,}70\pc$. Exact : $\rule{0pt}{12pt}\frac{0{,}009+0{,}018\times1{,}025}{0{,}982}=2{,}795\pc$. Écart : $0{,}095\pc$.\\
+\textbf{Contrôle :} $q\,r^*_{max}=0{,}018\times5{,}295\pc=0{,}095\pc$. \textbf{Ce qui fait la différence :} donner le sens de l'erreur (sous-estimation) et dire qu'elle grandit avec $p$ et avec le niveau des taux.
+\end{examen}
+
+\begin{examen}{Deux titres à un an. A : taux promis 4,5\pc, probabilité de défaut 0,5\pc, recouvrement 40\pc. B : taux promis 9\pc, probabilité de défaut 7\pc, recouvrement 30\pc. Lequel choisir ?}
+$\E(\tilde r_A)=1{,}045\,(1-0{,}005\times0{,}6)-1=4{,}19\pc$ ; $\E(\tilde r_B)=1{,}09\,(1-0{,}07\times0{,}7)-1=3{,}66\pc$.\\
+\textbf{A}, malgré un taux promis deux fois plus faible : B rapporte moins \emph{en moyenne} et il est plus risqué. Même un investisseur neutre au risque choisit A. B n'égale A en moyenne que si sa probabilité de défaut descend à 6,3\pc ; un investisseur averse au risque exigerait encore moins. \textbf{À retenir :} on ne compare jamais deux taux promis de signatures différentes.
+\end{examen}
+
+\begin{examen}{«~Le spread vaut 3\pc, le recouvrement 40\pc : le marché estime donc la probabilité de défaut à 5\pc.~» Critiquez, avec $r=2{,}5\pc$ et $\pi+l=1{,}2\pc$.}
+Le calcul $\frac{3}{0{,}6}=5\pc$ suppose $\pi=l=0$. En retirant les primes, le triangle donne $\frac{3-1{,}2}{0{,}6}=3\pc$ ; exactement, $p=\frac{0{,}018}{0{,}6\times1{,}055}=2{,}84\pc$. L'erreur atteint presque un facteur deux. En pratique, $\pi$ et $l$ ne s'observent pas directement : la probabilité tirée d'un spread est un majorant, sous l'hypothèse $\pi+l\ge0$, à $\alpha$ donné.
+\end{examen}
+
+\begin{examen}{Vous détenez une obligation à 6 ans, coupon 5\pc, cotée au pair avec $r=3{,}8\pc$ et $s=1{,}2\pc$. L'émetteur est dégradé : $s$ passe à 3,0\pc. Le même jour, $r$ recule à 3,3\pc. Chiffrez, décomposez et commentez.}
+Nouveau taux exigé : $6{,}3\pc$. $V=93{,}67$, soit $-6{,}33$.\\
+$S=5{,}076$, $C=32{,}46$. Effet taux : $-5{,}076\times100\times(-0{,}005)=+2{,}54$ ; effet spread : $-5{,}076\times100\times0{,}018=-9{,}14$. Total à l'ordre 1 : $-6{,}60$ ; avec convexité, $\frac12\times32{,}46\times0{,}013^2\times100=+0{,}27$, soit $-6{,}32$.\\
+\textbf{Commentaire :} une obligation peut baisser alors que les taux d'État baissent. Une couverture par des titres d'État protège de $\Delta r$, pas de $\Delta s$, propre à l'émetteur.
+\end{examen}
+
+\begin{examen}{Investisseurs neutres au risque, marché parfaitement liquide. Le spread est-il nul ? Et si le recouvrement est total ?}
+\textbf{Premier cas : non.} $\pi=l=0$ donne $s=\frac{q(1+r)}{1-q}>0$ dès que $p>0$ et $\alpha<1$. Avec les données de la diapo 58, $s=1{,}06\pc$ : c'est la pure compensation de la perte moyenne.\\
+\textbf{Second cas ($\alpha=1$) : oui.} $q=0$, donc $s=\pi+l=0$ avec les hypothèses de l'énoncé. Sans elles, le flux étant certain, $\pi=0$ : il ne resterait que la prime de liquidité $l$.
+\end{examen}
+
+\begin{examen}{Le spread augmente-t-il nécessairement avec la durée ? Raisonnez sur des zéro-coupons sans recouvrement, sans primes, avec $r=3\pc$. \hors{Prolonge le cours}}
+Si $p$ est la probabilité de défaut de chaque année, sachant que l'émetteur a survécu :\\ $(1+r+s)^T(1-p)^T=(1+r)^T$, donc $1+r+s=\frac{1+r}{1-p}$, \textbf{indépendant de $T$}.\\
+Si $p$ vaut 1\pc{} puis 3\pc, le spread passe de 1,04\pc{} (1 an) à 2,11\pc{} (2 ans) : courbe croissante, cas d'une bonne signature qui peut se dégrader. Si $p$ vaut 3\pc{} puis 1\pc, il passe de 3,19\pc{} à 2,11\pc{} : courbe décroissante, cas d'un émetteur fragile qui, s'il survit, se redresse.\\
+\textbf{Conclusion :} la croissance avec la durée est une régularité générale, pas une nécessité. $\pi$ et $l$ y contribuent aussi.
+\end{examen}
+
+\begin{examen}{Vrai ou faux, en justifiant. (a) Un spread qui s'élargit prouve que le défaut est devenu plus probable. (b) Qui garde son titre jusqu'à l'échéance ne craint pas une dégradation.}
+\textbf{(a) Faux.} $s=[r^*_{max}-\E(\tilde r^*)]+\pi+l$ : une aversion au risque plus forte ou un marché moins liquide suffit, à $p$ et $\alpha$ inchangés. C'est ce qu'on observe en crise.\\
+\textbf{(b) Vrai pour la moins-value, faux pour le risque.} Sans revente, la baisse du prix reste latente et s'annule si l'émetteur paie. Mais la dégradation signale un défaut plus probable, et le défaut touche tout porteur, même celui qui ne vend pas.
+\end{examen}
+
+\begin{controle}[title={AVANT DE RENDRE SA COPIE}]
+$r<\E(\tilde r^*)<r^*_{max}$ si $\pi+l>0$ et $q>0$ \;·\; spread exact $>$ triangle \;·\; les trois morceaux du spread redonnent $s$ \;·\; $1-\alpha$ et non $\alpha$ \;·\; $r$ de \textbf{même durée} que le titre \;·\; $S$ et $\Delta s$ en décimal.
+\end{controle}
+\end{document}
