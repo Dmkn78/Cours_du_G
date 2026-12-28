@@ -1,5 +1,7 @@
 # Mandat A04 – Audit d'une fiche avant livraison
 
+> **Chemins** : ce mandat a été écrit avant le rangement par matière. Sources `.tex` : « Sources LaTeX » de chaque matière ; gabarit : `_technique/gabarit/` ; outils : `_technique/outils/` ; compilation : `_technique/build/` ; rapports : `_technique/verifications/` ; transcriptions : « Transcriptions » de chaque matière.
+
 **Mission.** Chercher ce qui est faux, trompeur, illisible ou manquant dans une fiche de révision, comme un examinateur exigeant et comme un étudiant qui n'a pas le cours. Tu n'as pas rédigé ces fiches : pars du principe qu'elles contiennent des erreurs.
 
 **Contrôles, dans l'ordre**

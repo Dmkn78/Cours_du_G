@@ -2,7 +2,7 @@
 
 | Étape | État | Preuve |
 |---|---|---|
-| 1. Environnement et inventaire | Fait | 11 PDF, 498 pages, empreintes dans `00_pdfs_source/SHA256SUMS.txt` |
+| 1. Environnement et inventaire | Fait | 11 PDF, 498 pages, empreintes dans `correspondance_fichiers_origine.md` |
 | 2. Espace de travail | Fait | arborescence, conventions, gabarit, mandats |
 | 3a. Transcription (A01) | Fait | 11 documents, 498 pages lues en image ; 8 sous-agents, un seul cours par agent |
 | 3b. Vérification (A02) | Fait | 11 documents validés, zéro divergence critique ; divergences mineures corrigées ; test témoin : 6 erreurs glissées sur 6 détectées |
@@ -11,6 +11,7 @@
 | 5b. Contre-vérification | Fait | 19 fiches validées ; dernières retouches mineures appliquées |
 | 5c. Compilation finale | Fait | 19 PDF, 100 pages, zéro erreur, zéro débordement, pages contrôlées en image |
 | 6. Finalisation | Fait | README, décisions et reprise à jour |
+| 7. Rangement par matière | Fait | 11 cours d'origine et 25 copies de fiches, identiques aux originaux (empreintes comparées) |
 
 ## Limites connues
 

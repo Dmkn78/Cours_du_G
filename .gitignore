@@ -1,4 +1,6 @@
-# --- LaTeX ---
+# --- Compilation ---
+_technique/build/
+__pycache__/
 *.aux
 *.log
 *.toc
@@ -6,13 +8,13 @@
 *.fls
 *.fdb_latexmk
 *.synctex.gz
-03_fiches_latex/build/
-__pycache__/
 
 # --- Contenu NON publié tant que le dépôt GitHub est PUBLIC ---
-# (documents des enseignants, transcriptions quasi intégrales, demande originale)
-# Si le dépôt passe en privé : supprimer ce bloc puis committer ces dossiers.
-00_pdfs_source/*.pdf
-01_transcriptions_md/
-02_verifications/
-user_request.md
+# Seuls les PDF nommés « Fiche … » sont publiés. Les cours, TD et sujets des
+# enseignants, leurs transcriptions et les rapports restent en local.
+# Si le dépôt passe en privé : supprimer ce bloc, puis tout committer.
+*.pdf
+!Fiche *.pdf
+Transcriptions/
+_technique/verifications/
+_technique/user_request.md

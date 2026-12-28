@@ -17,6 +17,9 @@
 | D13 | Les TD de Marchés Financiers 1 sont signalés comme manquants (README, fiche 00) | Le programme les exige, mais l'archive ne contient que ceux de maths financières. |
 | D14 | Chaque fiche passe par un audit indépendant, une correction, puis une contre-vérification | Le premier tour a trouvé 3 constats critiques et 49 importants, y compris dans les fiches écrites par l'orchestrateur. |
 | D15 | Les rapports de vérification de S01 et S02 ne sont pas archivés | Le mode automatique a refusé leur écriture au vérificateur. Leur verdict est connu (validées, zéro divergence critique) ; seul le demandeur peut autoriser leur écriture. |
+| D16 | Un dossier par matière, un sous-dossier par chapitre ; le cours et ses fiches côte à côte, avec des noms lisibles | Demande explicite : l'ancienne organisation (`output_PDF/`, `00_pdfs_source/`…) n'était pas intuitive. |
+| D17 | Les numéros de fiches sont conservés | Les fiches se renvoient les unes aux autres par leur numéro, et des exemplaires circulent déjà. |
+| D18 | Les fiches 01 à 05 et 18 sont copiées dans deux dossiers | Elles servent à deux matières ; `publier.py` tient les copies à jour depuis une source unique. |
 
 ## Découpage des fiches
 

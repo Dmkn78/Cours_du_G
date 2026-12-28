@@ -1,0 +1,20 @@
+# source .tex	dossier des sources	nom du PDF	dossiers de destination (séparés par |)
+00_synthese_marches_financiers	1 - Marchés Financiers/Sources LaTeX/	Fiche 00 - Synthèse et sujet blanc.pdf	1 - Marchés Financiers/0 - À lire en premier/
+01_obligation_taux_fixe	1 - Marchés Financiers/Sources LaTeX/	Fiche 01 - Obligation à taux fixe.pdf	1 - Marchés Financiers/3 - Partie 2, obligations et taux/|2 - Mathématiques Financières/2 - Obligations/
+02_courbe_zero_coupon	1 - Marchés Financiers/Sources LaTeX/	Fiche 02 - Courbe des taux zéro-coupon.pdf	1 - Marchés Financiers/3 - Partie 2, obligations et taux/|2 - Mathématiques Financières/2 - Obligations/
+03_taux_a_terme	1 - Marchés Financiers/Sources LaTeX/	Fiche 03 - Taux à terme.pdf	1 - Marchés Financiers/3 - Partie 2, obligations et taux/|2 - Mathématiques Financières/2 - Obligations/
+04_duration_sensibilite	1 - Marchés Financiers/Sources LaTeX/	Fiche 04 - Duration et sensibilité.pdf	1 - Marchés Financiers/3 - Partie 2, obligations et taux/|2 - Mathématiques Financières/2 - Obligations/
+05_convexite_approximations	1 - Marchés Financiers/Sources LaTeX/	Fiche 05 - Convexité et approximations du prix.pdf	1 - Marchés Financiers/3 - Partie 2, obligations et taux/|2 - Mathématiques Financières/2 - Obligations/
+06_risque_credit_spread	1 - Marchés Financiers/Sources LaTeX/	Fiche 06 - Risque de crédit et spread.pdf	1 - Marchés Financiers/3 - Partie 2, obligations et taux/
+07_taux_flottant_indexees_options	1 - Marchés Financiers/Sources LaTeX/	Fiche 07 - Taux flottant, indexées, options.pdf	1 - Marchés Financiers/3 - Partie 2, obligations et taux/
+08_marche_equilibre_arbitrage_efficience	1 - Marchés Financiers/Sources LaTeX/	Fiche 08 - Équilibre, arbitrage, efficience, liquidité.pdf	1 - Marchés Financiers/1 - Introduction, les marchés/
+09_actions_indices	1 - Marchés Financiers/Sources LaTeX/	Fiche 09 - Actions et indices.pdf	1 - Marchés Financiers/2 - Partie 1, actions et portefeuilles/
+10_choix_incertain_esperance_variance	1 - Marchés Financiers/Sources LaTeX/	Fiche 10 - Choix dans l'incertain.pdf	1 - Marchés Financiers/2 - Partie 1, actions et portefeuilles/
+11_frontiere_efficiente_diversification	1 - Marchés Financiers/Sources LaTeX/	Fiche 11 - Frontière efficiente et diversification.pdf	1 - Marchés Financiers/2 - Partie 1, actions et portefeuilles/
+12_medaf	1 - Marchés Financiers/Sources LaTeX/	Fiche 12 - MEDAF.pdf	1 - Marchés Financiers/2 - Partie 1, actions et portefeuilles/
+13_apt	1 - Marchés Financiers/Sources LaTeX/	Fiche 13 - APT.pdf	1 - Marchés Financiers/2 - Partie 1, actions et portefeuilles/
+14_performance_gestion	1 - Marchés Financiers/Sources LaTeX/	Fiche 14 - Performance et gestion.pdf	1 - Marchés Financiers/2 - Partie 1, actions et portefeuilles/
+15_interets_emprunts_van_tri	2 - Mathématiques Financières/Sources LaTeX/	Fiche 15 - Intérêts, emprunts, VAN et TRI.pdf	2 - Mathématiques Financières/1 - Intérêts, emprunts, investissement/
+16_annales_exercices_types	2 - Mathématiques Financières/Sources LaTeX/	Fiche 16 - Examen 2026 et exercices corrigés.pdf	2 - Mathématiques Financières/3 - TD et examen/
+17_analyse_financiere_entreprise	3 - Analyse Financière/Sources LaTeX/	Fiche 17 - Analyse financière d'entreprise.pdf	3 - Analyse Financière/
+18_methode_analyse_financiere	3 - Analyse Financière/Sources LaTeX/	Fiche 18 - Méthode d'analyse financière.pdf	3 - Analyse Financière/|1 - Marchés Financiers/0 - À lire en premier/

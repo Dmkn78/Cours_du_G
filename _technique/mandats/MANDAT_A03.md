@@ -1,5 +1,7 @@
 # Mandat A03 – Rédaction de fiches de révision
 
+> **Chemins** : ce mandat a été écrit avant le rangement par matière. Sources `.tex` : « Sources LaTeX » de chaque matière ; gabarit : `_technique/gabarit/` ; outils : `_technique/outils/` ; compilation : `_technique/build/` ; rapports : `_technique/verifications/` ; transcriptions : « Transcriptions » de chaque matière.
+
 **Lecteur.** Un étudiant de M1 qui prépare l'examen **sans avoir accès au cours**. Il doit comprendre un bloc au premier regard, puis pouvoir refaire la démonstration et le calcul seul. Hypothèse de travail : une épreuve exigeante, qui teste la compréhension fine, les démonstrations, les hypothèses et les limites, pas la récitation.
 
 **Modèle à suivre.** Lis en entier `fiche.sty`, `04_duration_sensibilite.tex` et `05_convexite_approximations.tex` avant d'écrire : même gabarit, même densité, même niveau d'exigence. Regarde aussi leur rendu (`build/*.pdf`, à convertir avec `outils/planche.py`).
