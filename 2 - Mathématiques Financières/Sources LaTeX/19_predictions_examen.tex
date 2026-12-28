@@ -1,0 +1,214 @@
+\documentclass[10pt]{article}
+\usepackage{fiche}
+% \coupure : autorise un saut de page a l'interieur d'un bloc (memes ressorts que \needspace)
+\newcommand{\coupure}{\par\vskip 0pt plus 6\baselineskip\penalty-100\vskip 0pt plus -6\baselineskip}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+% etiquettes en ligne, a l'interieur d'une question
+\newcommand{\pg}{\par\smallskip\etiquette{rouge}{PIÈGE}}
+\newcommand{\vr}{\par\smallskip\etiquette{bleu}{VARIANTE}}
+\newcommand{\ct}{\par\smallskip\etiquette{vert}{CONTRÔLE}}
+\newcommand{\an}[2]{a_{#1|#2}}
+\begin{document}
+\fiche{19}{Prédictions d'examen}{Ce qui peut tomber, classé par probabilité ; dix questions d'entraînement durcies ; un sujet blanc corrigé}{Mathématiques financières}
+
+\begin{source}[title={À LIRE D'ABORD : CE SONT DES HYPOTHÈSES}]
+Personne ne connaît le sujet. Ces prédictions reposent sur le cours, les 17 exercices de TD et \textbf{un seul} sujet connu (janvier 2026, fiche 16). Une probabilité indique la chance estimée que le thème occupe \textbf{au moins une question} ; elles ne s'additionnent pas. Ce sont des \textbf{jugements}, pas des fréquences : un seul sujet ne permet aucune statistique. Donc \textbf{ne faites aucune impasse} sur cette base. Notation : $\an{n}{i}=\frac{1-(1+i)^{-n}}{i}$, valeur actuelle de $n$ annuités de 1~€ (absente du cours : définissez-la sur votre copie).
+\end{source}
+
+\begin{formule}[title={LE CLASSEMENT}]
+{\small\setlength{\extrarowheight}{1.5pt}
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries}r>{\raggedright\arraybackslash}p{61mm}>{\bfseries}rL>{\raggedright\arraybackslash}p{29mm}@{}}
+ & \textbf{Thème} & \textbf{Prob.} & \textbf{Raison principale} & \textbf{Où réviser}\\ \midrule
+\multicolumn{5}{@{}l}{\sffamily\bfseries\footnotesize\textcolor{vert}{PROBABLE}}\\
+1 & Emprunt « durci » : annuités constantes, tableau, différé, taux par paliers ; inconnue $A$, $n$, $i$ ou $C$ & 85\pc & 2 questions sur 5 au sujet précédent ; 8 exercices de TD sur 17 & fiches 15, 16 ; Q1 ; blanc II, III\\
+2 & Formule littérale (« donner la formule ») avec paliers ou progression & 75\pc & question I précédente ; TD 4 et 6 (TD 3 et 10 : littéraux, sans palier) & Q1, Q4 ; blanc I\\
+3 & Obligation : revente, réinvestissement, rendement effectif, duration, sensibilité & 70\pc & question IV précédente (et V sur la convexité) ; séance 3, p.~5 à 10 & fiches 04, 16 ; Q6, Q7 ; blanc IV, V\\
+4 & Investissement : VAN, TRI, taux d'indifférence, VAN globale & 65\pc & un chapitre entier, sans TD sur la VAN ni le TRI (le TD 1 actualise les flux d'un projet) ; 1 question sur 5 & fiche 15 ; Q4, Q5\\
+5 & Question de cours courte : « définir, puis justifier » & 60\pc & question V précédente & Q10 ; blanc V\\
+\multicolumn{5}{@{}l}{\sffamily\bfseries\footnotesize\textcolor{ocre}{POSSIBLE}}\\
+6 & Taux actuariel, prime, titre amortissable & 40\pc & TD 11 à 13, absents du sujet de 2026 & fiches 01, 16 ; Q9\\
+7 & Annuités en progression géométrique ou arithmétique & 35\pc & trois pages de cours ; ni TD ni annale & fiche 15 ; Q2, Q3\\
+8 & Démontrer une formule de duration & 35\pc & TD 14 et 15 (« montrer que »), absents du sujet de 2026 & fiches 04, 16 ; Q7\\
+9 & Courbe zéro-coupon, taux à terme & 30\pc & trois pages de cours ; aucun TD & fiches 02, 03 ; Q8\\
+10 & Intérêts et placements : composition, taux continu, précompté, versements réguliers ; systèmes à deux inconnues & 30\pc & premier chapitre ; TD 5, 16 et 17 & fiche 15 ; Q8, Q10 (d) ; blanc I (versements)\\
+11 & Convexité, cette fois chiffrée (ordre 2) & 20\pc & tombée en définition : un retour à l'identique est peu probable & fiche 05\\
+12 & Délai de récupération ; coupon couru & 15\pc & un exemple de cours chacun & fiches 15, 01\\
+\multicolumn{5}{@{}l}{\sffamily\bfseries\footnotesize\textcolor{rouge}{COUP DUR : PEU PROBABLE, MAIS COÛTEUX SI L'ON N'A RIEN PRÉPARÉ}}\\
+13 & Démonstration complète de l'immunisation & 12\pc & une des plus longues démonstrations du cours & fiche 04 ; Q6\\
+14 & Redémontrer la formule des annuités arithmétiques, ou la limite de la composition continue & 8\pc & démonstrations rédigées dans le cours & fiche 15 ; Q3\\
+15 & Bisection ou Newton à la main ; TRI multiples & 8\pc & long sans tableur ; un exemple de cours & fiche 15\\
+\end{tabularx}}
+\end{formule}
+
+\textbf{Trois scénarios de difficulté}, tous plausibles : même niveau que le sujet précédent, avec au plus un « montrer que » tiré du TD (environ 55\pc) ; plus dur, avec davantage de littéral et une démonstration longue (25\pc) ; plus simple, proche des TD et chiffré (20\pc). Les questions ci-dessous visent le scénario dur ; elles préparent aussi aux deux autres, à condition d'avoir refait les 17 exercices de TD.
+
+\bloc{Comment le sujet de janvier 2026 est construit}
+\begin{enumerate}
+\item \textbf{Cinq questions courtes et indépendantes}, sans barème affiché, qui couvrent les trois chapitres : deux sur les emprunts, une sur l'investissement, deux sur les obligations.
+\item \textbf{Quatre questions sur cinq partent d'un calcul du cours ou du TD} ; trois y ajoutent une ou deux complications : taux par paliers, différé, progression d'un taux, inconnue déplacée (on cherche $n$ ou $i$ au lieu de $A$).
+\item \textbf{Le littéral} occupe une question : des lettres, aucun chiffre, « donner la formule ».
+\item \textbf{Le piège est souvent une date} : quand le flux est-il réellement touché, quel taux s'applique à quelle année, sur quel capital portent les intérêts.
+\item \textbf{La question de cours demande la définition \emph{et} le « pourquoi ».} Dans les calculs, le corrigé justifie en général chaque flux et chaque annuité, puis conclut par une phrase : faites de même.
+\end{enumerate}
+\textbf{Relecture après coup} (ce n'est pas une preuve : la grille vient de ce même sujet). Le cours et les TD seuls auraient désigné trois questions sur cinq du sujet précédent (durée d'un prêt, emprunt à tranches égales, revente d'une obligation). La convexité était un candidat parmi d'autres. La VAN à taux progressifs était une surprise : elle venait d'un court complément de cours, sans TD. \textbf{Leçon :} les compléments de cours sans exercice tombent aussi.
+
+%==================================================================
+\partie{DIX QUESTIONS PRÉDITES · dans le style du sujet de janvier 2026, volontairement durcies}
+
+\begin{examen}[breakable,lines before break=4]{Un emprunt de capital $C$ est remboursé par $n$ annuités constantes $A$. Le taux annuel est $i_1$ pendant les $p$ premières années, puis $i_2$. (a) Donner la formule de $A$. (b) Donner le capital restant dû juste après la $p$-ième annuité. (c) Application : $C=200\,000$~€, $n=10$, $p=4$, $i_1=3$\pc, $i_2=5$\pc.}
+(a) Équivalence à la date 0. Les $n-p$ dernières annuités sont d'abord ramenées à la date $p$ au taux $i_2$, puis à la date 0 au taux $i_1$ :
+\[ C=A\,\an{p}{i_1}+\frac{A}{(1+i_1)^{p}}\,\an{n-p}{i_2}\iff A=\frac{C}{\an{p}{i_1}+(1+i_1)^{-p}\,\an{n-p}{i_2}} \]
+(b) Le capital restant dû est la valeur, à cette date, des annuités \textbf{restant à payer} : $K_p=A\,\an{n-p}{i_2}$.\\
+(c) $A=\mathbf{24\,310{,}83}$~€ et $K_4=\mathbf{123\,394{,}30}$~€.
+\ct $A$ est comprise entre l'annuité à 3\pc{} partout ($23\,446{,}10$) et à 5\pc{} partout ($25\,900{,}91$). Le tableau d'amortissement se termine bien à zéro.
+\pg Additionner $\an{p}{i_1}+\an{n-p}{i_2}$ sans le facteur $(1+i_1)^{-p}$ : on trouve $22\,745{,}91$~€, moins que l'annuité à 3\pc. Impossible.
+\vr À la fin de l'année 4, le taux des années suivantes est renégocié à 4\pc{} et l'emprunteur garde $A$. Durée restante : $-\frac{\ln(1-0{,}04\,K_4/A)}{\ln 1{,}04}=5{,}79$, soit 5 annuités pleines et une sixième de $19\,190{,}83$~€. S'il garde 6 ans : nouvelle annuité $\frac{K_4}{\an{6}{4\pc}}=23\,538{,}93$~€.
+\end{examen}
+
+\begin{examen}[breakable,lines before break=4]{Un prêt de 200\,000~€ à 4\pc{} est remboursé en 25 annuités qui augmentent de $g$ par an. (a) Établir la formule de la première annuité $A_1$. (b) Que vaut $A_1$ si $g=i$ ? (c) Calculer $A_1$ pour $g=5$\pc{} et commenter l'évolution du capital restant dû.}
+(a) $C=\sum_{k=1}^{n}\frac{A_1(1+g)^{k-1}}{(1+i)^k}$ : somme géométrique de premier terme $\frac{A_1}{1+i}$ et de raison $q=\frac{1+g}{1+i}$. Donc $C=\frac{A_1}{1+i}\cdot\frac{1-q^n}{1-q}$, et comme $(1+i)(1-q)=i-g$ : $A_1=C\,\dfrac{i-g}{1-q^n}$.\\
+(b) Si $g=i$, $q=1$ et la formule donne $\frac00$. On revient à la somme : $n$ termes égaux à $\frac{A_1}{1+i}$, donc $A_1=\frac{C(1+i)}{n}=8\,320$~€.\\
+(c) $q=\frac{1{,}05}{1{,}04}>1$ ; numérateur et dénominateur sont négatifs, la formule reste valable : $A_1=\mathbf{7\,399{,}77}$~€. Or les intérêts de la première année valent $iC=8\,000$~€ : l'annuité ne les couvre pas. Le capital restant dû \textbf{augmente} : $200\,600{,}23$ puis $200\,854{,}48$~€, et ne baisse qu'à partir de la troisième annuité.
+\pg Croire que le capital dû baisse toujours. Il baisse dès la première année seulement si $A_1>iC$, soit ici $g<4{,}34$\pc{} (résolution numérique). Autre faute : exposant $k$ au lieu de $k-1$ sur $(1+g)$.
+\vr Coût total : $353\,170$~€ versés, contre $320\,060$~€ avec une annuité constante de $12\,802{,}39$~€. À 4\pc, les deux suites ont pourtant la même valeur actuelle, $200\,000$~€ : on paie plus parce qu'on garde le capital plus longtemps (fiche 15).
+\end{examen}
+
+\begin{examen}[breakable,lines before break=4]{Un emprunt $C$ de 5~M€, au taux $i=8\pc$ sur $n=5$ ans, est remboursé par des annuités qui augmentent de $B=100\,000$~€ par an ; $A$ est la première. (a) Montrer que $C=A\,\an{n}{i}+B\,\frac{1-(1+i)^{-n}(1+ni)}{i^2}$. (b) Calculer $A$ et dresser le tableau.}
+(a) Annuité $k$ : $A+(k-1)B$. Avec $v=\frac{1}{1+i}$ : $C=A\,\an{n}{i}+B\sum_{k=1}^{n}(k-1)v^k$. Or $\sum_{k=1}^{n}(k-1)v^k=\sum_{k=1}^{n}kv^k-\an{n}{i}$, et l'exercice 14 donne $\sum kv^k=\frac{(1+i)(1-v^n)-ni\,v^n}{i^2}$. Donc
+\[ \sum_{k=1}^{n}(k-1)v^k=\frac{(1+i)(1-v^n)-ni\,v^n-i(1-v^n)}{i^2}=\frac{1-v^n(1+ni)}{i^2}. \]
+(b) $\sum(k-1)v^k=7{,}37243$ et $\an{5}{8\pc}=3{,}99271$ : $A=\frac{5\,000\,000-737\,243}{3{,}99271}=\mathbf{1\,067\,635}$~€.\coupure\par\smallskip
+\hfill{\small\begin{tabular}{@{}crrrr@{}}
+\toprule Année & Capital dû (début) & Intérêts & Annuité & Capital remboursé\\ \midrule
+1 & 5\,000\,000 & 400\,000 & 1\,067\,635 & 667\,635\\
+2 & 4\,332\,365 & 346\,589 & 1\,167\,635 & 821\,046\\
+3 & 3\,511\,319 & 280\,906 & 1\,267\,635 & 986\,730\\
+4 & 2\,524\,589 & 201\,967 & 1\,367\,635 & 1\,165\,668\\
+5 & 1\,358\,921 & 108\,714 & 1\,467\,635 & 1\,358\,921\\ \bottomrule
+\end{tabular}}\hfill\null
+\ct La dernière ligne solde exactement le capital. Total des intérêts : $1\,338\,176$~€. Avec $B=0$, on retrouve l'annuité constante.
+\pg Écrire $kB$ au lieu de $(k-1)B$ : la première annuité ne contient pas $B$.
+\vr Forme équivalente, à savoir retrouver : $A=\frac{C}{\an{n}{i}}-B\left(\frac1i-\frac{n}{(1+i)^n-1}\right)=1\,252\,282-184\,647$. La progression arithmétique retire à l'annuité constante un montant proportionnel à $B$.
+\end{examen}
+
+\begin{examen}[breakable,lines before break=4]{Un projet coûte $I$. Il verse $F$ à la fin de l'année 1, puis un flux qui augmente de $g$ par an, pendant $n$ ans. Le taux d'actualisation annuel est $i_1$ pendant les $p$ premières années, puis $i_2$. Donner une formule fermée de la VAN. Application : $I=600$, $F=100$, $g=3$\pc, $i_1=6$\pc, $i_2=9$\pc, $p=3$, $n=8$.}
+Flux de l'année $k$ : $F(1+g)^{k-1}$. Facteur d'actualisation : $(1+i_1)^{-k}$ si $k\le p$ ; $(1+i_1)^{-p}(1+i_2)^{-(k-p)}$ si $k>p$. On pose $q_1=\frac{1+g}{1+i_1}$, $q_2=\frac{1+g}{1+i_2}$. Deux sommes géométriques ($g\ne i_1$ et $g\ne i_2$ ; si $g=i_1$, le premier bloc vaut $\frac{pF}{1+i_1}$) :
+\[ \mathit{VAN}=\underbrace{\frac{F}{i_1-g}\left(1-q_1^{\,p}\right)}_{\text{années 1 à }p}+\underbrace{q_1^{\,p}\,\frac{F}{i_2-g}\left(1-q_2^{\,n-p}\right)}_{\text{années }p+1\text{ à }n}-I=275{,}08+377{,}01-600=\mathbf{52{,}09} \]
+\ct Si $i_1=i_2$, on retrouve la formule de la fiche 15 (le cours, p.~19, imprime un facteur $\frac1{1+i}$ en trop). Le résultat est compris entre la VAN à 9\pc{} partout ($7{,}08$) et à 6\pc{} partout ($84{,}04$).
+\pg Le second bloc commence par le flux $F(1+g)^p$, à ramener de $p$ années : d'où le facteur $q_1^{\,p}$, et non $(1+i_1)^{-p}$ seul. \textbf{Convention à écrire :} ici les taux sont annuels et s'enchaînent ; le corrigé précédent lisait autrement un taux «~d'échéance~$k$~» (fiche 16, question I).
+\vr Durée infinie (il faut $g<i_2$) : $q_2^{\,n-p}\to0$ et $\mathit{VAN}=\frac{F}{i_1-g}(1-q_1^{\,p})+q_1^{\,p}\frac{F}{i_2-g}-I=1\,204{,}21$.
+\end{examen}
+
+\begin{examen}[breakable,lines before break=4]{Un projet coûte 1000 et verse 400 par an pendant 3 ans. Les flux sont réinvestis à $y=4$\pc. (a) Calculer la VAN globale à 6\pc{} et le TRI global. (b) Démontrer que, si $y$ est inférieur au TRI, alors $y<\text{TRI global}<\text{TRI}$.}
+(a) Valeur acquise en 3 : $V=400\,(1{,}04^2+1{,}04+1)=1248{,}64$. VAN globale $=\frac{1248{,}64}{1{,}06^3}-1000=\mathbf{48{,}38}$. TRI global : $\left(\frac{1248{,}64}{1000}\right)^{1/3}-1=\mathbf{7{,}68}$\pc. Pour mémoire : VAN ordinaire à 6\pc{} $=69{,}20$ ; TRI $=9{,}70$\pc.\\
+(b) Soit $V(y)=\sum F_m(1+y)^{n-m}$, croissante en $y$ (flux positifs), $r$ le TRI et $t$ le TRI global : $(1+t)^n=\frac{V(y)}{I}$.\\
+\emph{Majoration.} Par définition du TRI, $V(r)=I(1+r)^n$. Si $y<r$ : $V(y)<V(r)$, donc $(1+t)^n<(1+r)^n$ et $t<r$.\\
+\emph{Minoration.} La VAN ordinaire décroît avec le taux et s'annule en $r$ : elle est positive en $y<r$, soit $V(y)(1+y)^{-n}>I$. Donc $(1+t)^n>(1+y)^n$ et $t>y$.
+\pg Recopier la formule imprimée dans le cours, qui actualise chaque flux sur $m$ années : après réinvestissement, tout est touché en $n$, donc on actualise sur $n$ années (fiche 15).
+\vr Flux non réinvestis ($y=0$) : TRI global $=1{,}2^{1/3}-1=6{,}27$\pc. Si $y=\text{TRI}$, le TRI global égale le TRI : c'est l'hypothèse cachée du TRI.
+\end{examen}
+
+\begin{examen}[breakable,lines before break=4]{Une obligation de nominal 1000 et de coupon 70, à 5 ans, est achetée et remboursée au pair. Juste après l'achat, le taux passe de 7\pc{} à $i$ et n'en bouge plus. (a) Montrer que la richesse du porteur à la date $m$ est $W_m(i)=P(i)(1+i)^m$. (b) En déduire la date à laquelle $W_m$ est insensible à une petite variation de $i$. (c) Vérifier pour $i=5$\pc{} et $i=9$\pc.}
+(a) Coupons replacés jusqu'en $m$ plus prix de revente ($C_n$ inclut le remboursement) : $W_m=\sum_{k\le m}C_k(1+i)^{m-k}+\sum_{k>m}C_k(1+i)^{-(k-m)}=(1+i)^m\sum_{k=1}^{n}C_k(1+i)^{-k}$.\\
+(b) $\ln W_m=\ln P(i)+m\ln(1+i)$. Comme $\frac{P'(i)}{P(i)}=-\frac{D}{1+i}$ : $\frac{\partial\ln W_m}{\partial i}=\frac{m-D}{1+i}$, nul si et seulement si $m=D$.\\
+(c) $D=\frac{1{,}07}{0{,}07}(1-1{,}07^{-5})=4{,}387$ ans (formule de la question 7).\par\smallskip
+\hfill{\small\begin{tabular}{@{}lrrr@{}}
+\toprule Richesse à la date & $i=5$\pc & $i=7$\pc & $i=9$\pc\\ \midrule
+$m=2$ & 1197,96 & 1144,90 & 1095,67\\
+$m=D=4{,}387$ & \textbf{1345,95} & \textbf{1345,59} & \textbf{1345,94}\\
+$m=5$ & 1386,79 & 1402,55 & 1418,93\\ \bottomrule
+\end{tabular}}\hfill\null\par\smallskip
+Avant $D$, la hausse des taux pénalise (la revente domine) ; après $D$, elle profite (le réinvestissement domine) ; en $D$, les deux effets se compensent. C'est une version courte de la démonstration du cours (fiche 04).
+\pg $D$ se calcule au taux \textbf{initial}, 7\pc. Le résultat suppose une seule variation, immédiate, identique pour toutes les échéances.
+\vr Rendement effectif si $i=9$\pc{} : $\left(\frac{1095{,}67}{1000}\right)^{1/2}-1=4{,}67$\pc{} en revendant en 2 ; $7{,}25$\pc{} en gardant 5 ans.\\ \emph{Sensibilité} à 7\pc{} : $S=\frac{4{,}387}{1{,}07}=4{,}100$. Si le taux passe à 8\pc{} : $P\approx1000\,(1-4{,}100\times0{,}01)=959{,}00$ ; avec la convexité ($G=25{,}14$, terme $\frac12\frac{G}{1{,}07^2}\times0{,}01^2$) : $960{,}10$ ; valeur exacte : $960{,}07$.
+\end{examen}
+
+\begin{examen}[breakable,lines before break=4]{Soit une obligation remboursable à l'échéance $n$, de taux de coupon $c$, remboursée au pair et cotée au pair ; $i$ est son taux actuariel. Montrer que sa duration s'écrit $D=\frac{1+i}{i}\left(1-(1+i)^{-n}\right)$. Retrouver la duration du titre du cours (8 ans, 10\pc).}
+Au pair, le taux actuariel égale le taux de coupon (exercice 13) : $i=c$ et $P=N$. On prend $N=1$ et $v=\frac{1}{1+i}$ :
+\[ D=c\sum_{k=1}^{n}kv^k+nv^n,\qquad\text{avec}\quad\sum_{k=1}^{n}kv^k=\frac{(1+i)(1-v^n)}{i^2}-\frac{n\,v^n}{i}\quad\text{(exercice 14)}. \]
+On multiplie par $c=i$ : $\frac{(1+i)(1-v^n)}{i}-nv^n$. Le terme $-nv^n$ s'annule avec $+nv^n$ : $D=\frac{1+i}{i}(1-v^n)$.
+\ct $n=1$ donne $D=1$ ; $n\to\infty$ donne $\frac{1+i}{i}$, la rente perpétuelle (exercice 15) ; $n=8$, $i=10$\pc{} : $11\times(1-1{,}1^{-8})=\mathbf{5{,}868}$, la valeur du cours.
+\pg La formule ne vaut qu'\textbf{au pair}. Sinon \hors{Hors cours} : $D=\frac{1+i}{i}-\frac{(1+i)+n(c-i)}{c\left((1+i)^n-1\right)+i}$. Coupon 6\pc, taux 5\pc, 6 ans : $5{,}234$.
+\vr Sensibilité au pair : $S=\frac{D}{1+i}=\frac{1-(1+i)^{-n}}{i}=\an{n}{i}$, la valeur actuelle d'une rente de 1 pendant $n$ ans.
+\end{examen}
+
+\begin{examen}[breakable,lines before break=4]{Trois titres de nominal 100 : un zéro-coupon à 6 mois coté 98 ; un zéro-coupon à 1 an coté 95,5 ; une obligation à 18 mois, de coupon annuel 6 payé par moitié tous les six mois, cotée 101,2. Les taux sont composés en continu. (a) Taux zéro-coupon à 6, 12 et 18 mois. (b) Taux à terme entre 12 et 18 mois.}
+(a) $z_{0{,}5}=-\frac{\ln0{,}98}{0{,}5}=\mathbf{4{,}041}$\pc{} ; $z_1=-\ln0{,}955=\mathbf{4{,}604}$\pc. Le troisième titre verse 3, 3 puis 103 :
+\[ 3\times0{,}98+3\times0{,}955+103\,e^{-1{,}5\,z}=101{,}2\iff e^{-1{,}5\,z}=\frac{95{,}395}{103}=0{,}926165\iff z_{1{,}5}=\mathbf{5{,}114}\pc \]
+(b) $f_{1;\,1{,}5}=\frac{z_{1{,}5}\times1{,}5-z_1\times1}{1{,}5-1}=\frac{0{,}076703-0{,}046044}{0{,}5}=\mathbf{6{,}132}$\pc.
+\ct La courbe est croissante, donc le taux à terme dépasse le taux au comptant de l'échéance longue : $6{,}13>5{,}11$.
+\pg Prendre pour $z_{1{,}5}$ le taux actuariel du titre ($5{,}093$\pc) ; écrire un dernier flux de 106 ; actualiser les coupons au taux cherché au lieu des taux déjà trouvés.
+\vr Taux à 15 mois par interpolation linéaire : $\frac{4{,}604+5{,}114}{2}=4{,}859$\pc. Taux à terme entre 6 et 12 mois : $5{,}168$\pc.
+\end{examen}
+
+\begin{examen}[breakable,lines before break=4]{Un emprunt obligataire de nominal $N$ et de taux de coupon $c$ est amorti en $n$ tranches égales. (a) Donner le flux de l'année $k$. (b) Montrer que sa valeur au taux $i$ est $P=N\left[\frac ci+\left(1-\frac ci\right)\frac{\an{n}{i}}{n}\right]$. (c) Coupon 5\pc, 8 ans : quel prix d'émission donne un taux actuariel de 6\pc{} ?}
+(a) Au début de l'année $k$, il reste $n-k+1$ tranches à rembourser : $F_k=\frac Nn+c\,\frac{N(n-k+1)}{n}$.\\
+(b) $P=\frac Nn\left[\an{n}{i}+c\sum_{k=1}^{n}(n-k+1)v^k\right]$. La somme vaut $\an{1}{i}+\an{2}{i}+\dots+\an{n}{i}$ : le terme $v^k$ figure dans les rentes de durée $k$ à $n$, soit $n-k+1$ fois. Donc $\sum_{k=1}^{n}(n-k+1)v^k=\sum_{j=1}^{n}\frac{1-v^j}{i}=\frac{n-\an{n}{i}}{i}$, d'où la formule.\\
+(c) $\an{8}{6\pc}=6{,}20979$ : $P=100\left[\frac56+\frac16\times\frac{6{,}20979}{8}\right]=\mathbf{96{,}27}$. Le même titre remboursé à l'échéance vaudrait $93{,}79$.
+\ct $c=i$ donne $P=N$. Titre 1 de l'exercice 12 ($c=5{,}5$\pc, $n=5$) : à $6{,}66$\pc, la formule donne $97{,}00$, le prix de l'énoncé.
+\pg Calculer chaque coupon sur le nominal entier : il porte sur le capital \textbf{restant dû}.
+\vr Taux de coupon qui permet d'émettre à 99 pour 6\pc{} de taux actuariel : $c=i\,\frac{0{,}99-\an{n}{i}/n}{1-\an{n}{i}/n}=5{,}73$\pc.
+\end{examen}
+
+\begin{examen}[breakable,lines before break=4]{Questions de cours courtes. (a) Pourquoi ne faut-il pas confondre taux d'actualisation et taux actuariel ? (b) Pourquoi VAN et TRI peuvent-ils classer deux projets différemment, et lequel croire ? (c) Une hausse des taux est-elle une bonne nouvelle pour le porteur d'une obligation ? (d) Un taux précompté de 7\pc{} vaut-il mieux qu'un taux postcompté de 7,05\pc{} sur 70 jours ?}
+(a) Le taux d'actualisation d'échéance $m$ est un taux de marché, propre à chaque \textbf{date} ; il sert à calculer une valeur. Le taux actuariel est le taux \textbf{unique} qui redonne le prix observé ; c'est le TRI du placement, propre à chaque \textbf{titre}. Deux titres de même échéance et de flux différents ont en général des taux actuariels différents (sauf si la courbe est plate).\\
+(b) Ils supposent des réinvestissements différents : au taux d'actualisation pour la VAN, au TRI pour le TRI. Le premier est un taux de marché, donc plausible ; le second n'a pas de lien avec le marché. On retient la VAN. Le taux d'indifférence dit à partir de quel taux le classement s'inverse.\\
+(c) Cela dépend de l'horizon : la hausse abaisse le prix de revente (risque de réalisation) et améliore le replacement des coupons (risque de réinvestissement). Avant la duration, elle pénalise ; après, elle profite.\\
+(d) Non, pour l'emprunteur. Équivalent postcompté de 7\pc{} : $\frac{0{,}07}{1-0{,}07\times70/360}=7{,}10\pc>7{,}05$\pc. Le postcompté est moins cher.
+\end{examen}
+
+%==================================================================
+\partie{SUJET BLANC · cinq questions, comme le sujet précédent}
+\renewcommand{\thequestion}{\Roman{question}}\setcounter{question}{0}
+\begin{exemple}[title={ÉNONCÉ}]
+\emph{Durée conseillée : 1 h 30, sans notes. C'est un choix d'entraînement : le sujet de 2026 n'indique ni durée, ni barème, ni matériel autorisé. Calculatrice scientifique (puissance, logarithme) supposée autorisée ; vérifiez la consigne de votre épreuve.}\par\smallskip
+\textbf{I.} Un épargnant verse un montant $A$ au début de la première année puis, au début de chaque année suivante, un montant supérieur de $r$\pc{} à celui de l'année précédente, pendant $n$ années. Le taux de placement annuel est $i_1$ pendant les $p$ premières années, puis $i_2$. Donner la formule de la valeur acquise à la fin de l'année $n$.\par\smallskip
+\textbf{II.} Un particulier emprunte 300\,000~€ sur 20 ans, par mensualités constantes, au taux annuel \textbf{nominal} de 3,6\pc{} (taux mensuel proportionnel). Juste après la 96\textsuperscript{e} mensualité, il obtient un taux nominal de 2,4\pc{} pour la durée restante. Quelle est sa nouvelle mensualité ?\par\smallskip
+\textbf{III.} Soit un emprunt de 900\,000~€ remboursable en 5 annuités. Le remboursement du capital s'effectue par tranches égales avec un différé de 2 ans. Le taux $i$ s'applique aux deux premières échéances ; il est ensuite majoré, une seule fois, de 20\pc{} de sa valeur pour les trois dernières. Déterminer $i$ sachant que la somme des 5 annuités est égale à 1\,098\,000~€.\par\smallskip
+\textbf{IV.} Soit une obligation remboursable à l'échéance, de nominal 1000, sans prime à l'émission ni au remboursement, d'échéance 5 ans et de coupon annuel 50. Scénario 1 : le taux est de 5\pc{} chaque année. Scénario 2 : 5\pc{} la première année, puis 7\pc{} les quatre suivantes. Quel scénario est le plus favorable à l'acheteur à l'émission s'il revend à la fin de la deuxième année, juste après le deuxième coupon ? Et s'il conserve le titre jusqu'à l'échéance ? Expliquer. On suppose l'égalité des taux d'actualisation et de capitalisation.\par\smallskip
+\textbf{V.} Qu'est-ce que la duration d'une obligation ? Pourquoi la calcule-t-on ?\par\smallskip
+\emph{L'investissement n'est pas couvert ici : ajoutez la question 5 (15 minutes) pour un sujet complet.}
+\end{exemple}
+
+\begin{examen}[breakable,lines before break=4]{Valeur acquise de versements croissants, taux par paliers.}
+Le versement $k$, fait au début de l'année $k$, vaut $A(1+r)^{k-1}$. S'il est fait pendant le premier palier ($k\le p$), il est placé $p-k+1$ ans à $i_1$, puis $n-p$ ans à $i_2$. Sinon, il est placé $n-k+1$ ans à $i_2$. Avec $r$ en décimal, $q_1=\frac{1+r}{1+i_1}$ et $q_2=\frac{1+r}{1+i_2}$ ($r\ne i_1$, $r\ne i_2$ ; sinon, la somme correspondante compte des termes égaux) :
+\[ V=A(1+i_1)^{p}(1+i_2)^{n-p}\,\frac{1-q_1^{\,p}}{1-q_1}+A(1+r)^{p}(1+i_2)^{n-p}\,\frac{1-q_2^{\,n-p}}{1-q_2} \]
+\textbf{Détail du premier bloc :} $\sum_{k=1}^{p}A(1+r)^{k-1}(1+i_1)^{p-k+1}(1+i_2)^{n-p}=A(1+i_1)^p(1+i_2)^{n-p}\sum_{k=1}^{p}q_1^{\,k-1}$. Le second s'obtient de même, en posant $k=p+j$.
+\ct Si $i_1=i_2=i$, les deux blocs se regroupent en $A(1+i)^n\frac{1-q^n}{1-q}$, la formule du cours. Essai chiffré ($A=1000$, $r=2$\pc, 3\pc{} puis 5\pc, $p=4$, $n=10$) : $14\,050{,}75$ par la formule et par le calcul direct.
+\pg Versements en \textbf{début} d'année : le dernier est placé un an. Et les versements du premier palier profitent \emph{aussi} du second taux.
+\end{examen}
+\begin{examen}[breakable,lines before break=4]{Mensualité renégociée.}
+Taux mensuel proportionnel, comme dans l'exercice 6 du TD : $t=\frac{3{,}6\pc}{12}=0{,}3$\pc. Mensualité initiale : $m=\frac{300\,000}{\an{240}{0{,}3\pc}}=1\,755{,}33$~€. Capital restant dû après 96 mensualités, soit la valeur des 144 restantes : $K=m\,\an{144}{0{,}3\pc}=205\,005{,}88$~€. Nouveau taux mensuel $0{,}2$\pc{} : $m'=\frac{K}{\an{144}{0{,}2\pc}}=\mathbf{1\,639{,}90}$~€, soit $115{,}44$~€ de moins par mois.
+\pg Recalculer sur 300\,000~€, ou sur 240 mois. \textbf{Convention à écrire :} avec un taux mensuel équivalent, $1{,}036^{1/12}-1$, on trouverait $1\,746{,}35$~€, puis $1\,634{,}37$~€.
+\vr S'il garde $1\,755{,}33$~€ : $-\frac{\ln(1-0{,}002\,K/m)}{\ln1{,}002}=133{,}1$ mois au lieu de 144 ; il gagne environ 11 mois.
+\end{examen}
+\begin{examen}[breakable,lines before break=4]{Différé, deux taux, taux inconnu.}
+Différé de 2 ans sur 5 annuités : \textbf{trois} tranches de 300\,000~€, aux années 3, 4 et 5. « Majoré de 20\pc{} de sa valeur » : le second taux vaut $1{,}2\,i$. Intérêts : $900\,000\,i$ les années 1 et 2 ; puis $1{,}2\,i$ fois $900\,000$, $600\,000$ et $300\,000$.
+\[ \text{En milliers d'euros :}\quad 900+i\,(2\times900)+1{,}2\,i\,(900+600+300)=1098\iff3960\,i=198\iff i=\mathbf{5}\pc \]
+Second taux : 6\pc. Annuités : $45\,000$ ; $45\,000$ ; $354\,000$ ; $336\,000$ ; $318\,000$~€, de somme $1\,098\,000$~€.
+\pg Cinq tranches de 180\,000~€ ; lire « $i+20$ points » (on trouverait $i=-4{,}5\pc$, impossible) ; oublier que les intérêts courent pendant le différé.
+\end{examen}
+\begin{examen}[breakable,lines before break=4]{Revente ou conservation : deux scénarios de taux.}
+Le titre est acheté 1000 dans les deux cas. \textbf{Revente en 2.} Scénario 1 : coupons $50\times1{,}05+50=102{,}50$ ; prix de revente 1000 (taux égal au coupon) ; richesse $\mathbf{1102{,}50}$. Scénario 2 : coupons $50\times1{,}07+50=103{,}50$ ; prix $\frac{50}{1{,}07}+\frac{50}{1{,}07^2}+\frac{1050}{1{,}07^3}=947{,}51$ ; richesse $\mathbf{1051{,}01}$. Le \textbf{scénario 1} l'emporte de $51{,}49$.\\
+\textbf{Conservation jusqu'en 5.} Scénario 1 : $50\,\frac{1{,}05^5-1}{0{,}05}+1000=\mathbf{1276{,}28}$. Scénario 2 : $50\,(1{,}07^4+1{,}07^3+1{,}07^2+1{,}07+1)+1000=\mathbf{1287{,}54}$. Le \textbf{scénario 2} l'emporte de $11{,}26$.\\
+\textbf{Explication.} La hausse des taux abaisse le prix de revente et améliore le replacement des coupons. Les deux effets se compensent à peu près à la duration, ici $\frac{1{,}05}{0{,}05}(1-1{,}05^{-5})=4{,}55$ ans (date exacte : $4{,}53$, car la hausse n'est pas infinitésimale). Avant, la hausse pénalise ; après, elle profite. Vérification en 4 : $1215{,}51$ contre $1203{,}31$, le scénario 1 l'emporte encore.
+\pg Faire capitaliser le premier coupon au taux de l'année 1 : il tombe à la \emph{fin} de l'année 1. À l'échéance, il n'y a plus de prix de revente, seulement le remboursement de 1000.
+\end{examen}
+\clearpage
+\begin{examen}[breakable,lines before break=4]{La duration : définir, puis justifier.}
+\textbf{Définition.}\[ D=\frac{\displaystyle\sum_{k=1}^{n}k\,C_k(1+i)^{-k}}{\displaystyle\sum_{k=1}^{n}C_k(1+i)^{-k}} \]
+Le remboursement est compris dans $C_n$. C'est la moyenne des dates des flux, pondérées par leur valeur actuelle. Elle s'exprime en années et ne dépasse jamais l'échéance.\\
+\textbf{Pourquoi.} (1) Elle mesure le risque de taux : la sensibilité $S=\frac{D}{1+i}$ donne $P(i+\Delta i)\approx P(i)(1-S\,\Delta i)$. (2) Elle donne l'horizon d'immunisation : revendu à la date $D$, le titre procure une richesse insensible à une petite variation des taux, car la perte sur le prix compense le gain sur les coupons replacés. (3) Elle permet de comparer des titres de coupons et d'échéances différents.\\
+\textbf{Limites à citer.} Petite variation, identique pour toutes les échéances ; au-delà, on ajoute la convexité (fiche 05).
+\end{examen}
+
+%==================================================================
+\partie{QUE RÉVISER S'IL RESTE PEU DE TEMPS}
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries}p{15mm}L@{}}
+Un jour & (1) Refaire le sujet précédent sans regarder (fiche 16). (2) Annuités constantes dans les quatre sens ($A$, $C$, $n$, $i$), tableau avec différé, taux par paliers : Q1, blanc II et III. (3) Revente d'une obligation à taux annuels, définition et rôle de la duration : blanc IV et V. (4) VAN globale, avec l'actualisation sur $n$ années : Q5. (5) Relire les pièges de cette fiche.\\[3pt]
+Trois jours & \textbf{Jour 1, emprunts :} fiche 15 (six modes de remboursement), TD 1 à 10, Q1 à Q3. \textbf{Jour 2, intérêts et investissement :} fiche 15 (intérêts, délai, VAN, TRI, taux d'indifférence, VAN globale), TD 16, Q4, Q5, Q10. \textbf{Jour 3, obligations :} fiches 01 à 05, TD 11 à 15 avec leurs trois démonstrations (13, 14, 15), TD 17, Q6 à Q9 ; puis le sujet blanc en temps limité.
+\end{tabularx}
+
+\begin{controle}[title={AVANT DE RENDRE SA COPIE}]
+Une seule date de référence par équation \;·\; taux par paliers : les actualisations s'\textbf{enchaînent} \;·\; convention écrite (taux annuels ou d'échéance, proportionnel ou équivalent, hausse relative ou en points) \;·\; formule littérale testée sur un cas limite ($g=0$, $i_1=i_2$, $n=1$) \;·\; résultat chiffré encadré par deux cas simples \;·\; une phrase de conclusion.
+\end{controle}
+\end{document}

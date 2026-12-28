@@ -12,6 +12,7 @@
 | 5c. Compilation finale | Fait | 19 PDF, 100 pages, zéro erreur, zéro débordement, pages contrôlées en image |
 | 6. Finalisation | Fait | README, décisions et reprise à jour |
 | 7. Rangement par matière | Fait | 11 cours d'origine et 25 copies de fiches, identiques aux originaux (empreintes comparées) |
+| 8. Prédictions d'examen, maths financières | Fait | fiche 19, 7 pages ; audit : aucun calcul faux, 5 constats importants et 18 mineurs traités ; analyse détaillée en local |
 
 ## Limites connues
 

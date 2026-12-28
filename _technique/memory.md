@@ -1,6 +1,6 @@
 # Reprise : lire ce fichier en premier, puis progress.md
 
-- **État** : mission terminée. 19 fiches validées, rangées par matière et par chapitre.
+- **État** : mission terminée. 19 fiches validées (00 à 18), rangées par matière et par chapitre ; fiche 19 (prédictions d'examen) ajoutée ensuite, auditée une fois.
 - **Où** : dépôt `Cours_du_G`, branche `claude/beautiful-dirac-se9x1z`. Ne pas toucher au dépôt `home`.
 - **Organisation** : trois dossiers de matière à la racine ; tout le reste est dans `_technique/`.
 - **Quelle fiche va où** : `plan_des_fiches.tsv` (source, nom du PDF, dossiers de destination).

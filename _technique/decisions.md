@@ -20,6 +20,7 @@
 | D16 | Un dossier par matière, un sous-dossier par chapitre ; le cours et ses fiches côte à côte, avec des noms lisibles | Demande explicite : l'ancienne organisation (`output_PDF/`, `00_pdfs_source/`…) n'était pas intuitive. |
 | D17 | Les numéros de fiches sont conservés | Les fiches se renvoient les unes aux autres par leur numéro, et des exemplaires circulent déjà. |
 | D18 | Les fiches 01 à 05 et 18 sont copiées dans deux dossiers | Elles servent à deux matières ; `publier.py` tient les copies à jour depuis une source unique. |
+| D19 | Fiche 19 : prédictions d'examen de Mathématiques financières, présentées comme des hypothèses | Demande explicite. Un seul sujet connu dans la matière : les probabilités sont des jugements. L'analyse détaillée reste en local (`verifications/predictions/`). |
 
 ## Découpage des fiches
 
@@ -44,5 +45,6 @@
 | 16 | Annales : examen 2026 décortiqué et exercices types | Maths fi | S07 à S10 |
 | 17 | Analyse financière d'entreprise | Analyse financière | S11 |
 | 18 | Méthode d'analyse financière (obligataire et entreprise) | Transversal | S04, S06, S11 |
+| 19 | Prédictions d'examen et sujet blanc | Maths fi | S05 à S10 |
 
 Ordre retenu : le bloc obligataire (01 à 07) d'abord, car c'est la priorité de la mission.

@@ -5,7 +5,7 @@ Un dossier par matière. Dans chaque dossier, un sous-dossier par chapitre, avec
 | Matière | Contenu |
 |---|---|
 | [**1 - Marchés Financiers**](<1 - Marchés Financiers>) | marchés, actions, portefeuilles, MEDAF, obligations, courbe des taux |
-| [**2 - Mathématiques Financières**](<2 - Mathématiques Financières>) | intérêts, emprunts, VAN et TRI, obligations, TD, examen 2026 |
+| [**2 - Mathématiques Financières**](<2 - Mathématiques Financières>) | intérêts, emprunts, VAN et TRI, obligations, TD, examen 2026, [prédictions d'examen](<2 - Mathématiques Financières/3 - TD et examen/Fiche 19 - Prédictions d'examen.pdf>) |
 | [**3 - Analyse Financière**](<3 - Analyse Financière>) | analyse d'une entreprise : bilan, marges, flux, dette, rentabilité |
 
 Le dossier `_technique` ne sert pas à réviser : il contient les outils et le suivi du projet.
@@ -33,5 +33,5 @@ Le dossier `_technique` ne sert pas à réviser : il contient les outils et le s
 ## À savoir
 
 - **Il manque les TD de Marchés Financiers.** Le programme demande de les réviser, mais ils ne figuraient pas dans les documents de départ.
-- Les « questions probables » et le sujet blanc ont été construits pour ces fiches : ce ne sont pas des sujets officiels.
-- Chaque fiche a été relue et recalculée par deux contrôles indépendants. Une erreur reste possible : en cas de doute, le cours fait foi.
+- Les « questions probables », les prédictions et les sujets blancs ont été construits pour ces fiches : ce ne sont pas des sujets officiels.
+- Chaque fiche a été relue et recalculée par deux contrôles indépendants (un seul pour la fiche 19). Une erreur reste possible : en cas de doute, le cours fait foi.
