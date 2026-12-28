@@ -1,0 +1,250 @@
+\documentclass[10pt]{article}
+\usepackage{fiche}
+\let\needspace\Needspace % évite les coupures de page prématurées de \needspace
+\begin{document}
+\fiche{12}{MEDAF : le modèle d'équilibre des actifs financiers}{Quel rendement exiger pour un risque donné ? CML, SML, bêta, prix d'équilibre, tests}{Marchés Financiers 1}
+
+\begin{formule}[title={L'ESSENTIEL EN QUATRE LIGNES}]\aere
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries}l>{$\displaystyle}l<{$}X@{}}
+MEDAF (SML) & \mu_i=R_f+\beta_i(\mu_M-R_f) & \textbf{tout} actif, à l'équilibre : seul le risque de marché est rémunéré\\
+Bêta & \beta_i=\frac{\sigma_{iM}}{\sigma_M^2}=\rho_{iM}\frac{\sigma_i}{\sigma_M} & sensibilité au marché ; $\beta_M=1$, $\beta_F=0$\\
+CML & \mu_Q=R_f+\frac{\mu_M-R_f}{\sigma_M}\,\sigma_Q & portefeuilles \textbf{efficients} seulement ; pente = prix de marché du risque\\
+Risque & \sigma_i^2=\underbrace{\beta_i^2\sigma_M^2}_{\text{systématique}}+\underbrace{\sigma_{\epsilon_i}^2}_{\text{spécifique}} & le second s'élimine par diversification, donc n'est pas payé
+\end{tabularx}
+\end{formule}
+{\footnotesize\color{gris}\textbf{Notations.} $\mu_i=E(R_i)$, $\sigma_i$, $\sigma_{iM}=\Cov(R_i,R_M)$, $\rho_{iM}$ : corrélation. $M$ : portefeuille de marché. $R_f$ : taux sans risque. MEDAF = CAPM. CML : \emph{capital market line}, droite de marché des capitaux. SML : \emph{security market line}, droite de marché des actifs risqués.}
+
+%------------------------------------------------------------------
+\bloc{La question et les hypothèses}
+\idee{Un investisseur diversifié ne supporte plus que le risque systématique. C'est donc le seul que le marché rémunère : on passe de la variance au bêta.}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule & \textbf{Hypothèse} & \textbf{À quoi elle sert}\\ \midrule
+H1 & $M$ contient tous les actifs risqués de l'économie et il est \textbf{efficient} au sens espérance-variance (E-V) & fonde toute la relation\\
+H2 & mêmes anticipations, même horizon pour tous & tous détiennent le même portefeuille risqué : $M$\\
+H3 & tous les agents optimisent & à l'équilibre, demande = offre pour chaque titre\\
+H4 & marchés parfaits, sans friction ni effet des ordres & prix unique, connu de tous\\
+H5 & actif sans risque ; prêt et emprunt illimités à $R_f$ & donne la CML\\
+H6 & ventes à découvert libres & aucun poids n'est contraint\\
+\bottomrule
+\end{tabularx}\end{center}
+\textbf{Portefeuille de marché :} tous les titres risqués, pondérés par leur \textbf{capitalisation}. On l'approche par un indice.\\
+\textbf{Investisseur ou industriel ?} Le premier diversifie et ne supporte que le risque systématique ; le second, le risque \textbf{total}.
+
+%------------------------------------------------------------------
+\bloc{La CML : le meilleur couple rentabilité-risque}
+\idee{Sous H1 et H5, le portefeuille tangent de la fiche 11 est le portefeuille de marché. La droite d'allocation du capital devient la CML.}
+\begin{formule}
+\[ \mu_Q=R_f+\frac{\mu_M-R_f}{\sigma_M}\,\sigma_Q\qquad\text{pour }Q=w_MM+(1-w_M)F,\ w_M\ge0 \]
+\end{formule}
+\begin{demo}
+$\mu_Q=R_f+w_M(\mu_M-R_f)$ et $\sigma_Q=w_M\sigma_M$, car $F$ n'a ni variance ni covariance. On élimine $w_M=\sigma_Q/\sigma_M$. Et $M$, efficient par H1, est le portefeuille tangent : il n'existe qu'\textbf{un seul} portefeuille efficient composé uniquement de titres risqués quand $F$ existe.
+\end{demo}
+\textbf{Ce que cela implique :} l'investisseur n'a pas intérêt à parier sur tel ou tel titre. Il achète le marché, puis règle son risque en prêtant ($w_M<1$) ou en empruntant ($w_M>1$) à $R_f$.
+
+%------------------------------------------------------------------
+\bloc{Démontrer la relation du MEDAF}
+\idee{Si $M$ est efficient, la rentabilité espérée de chaque titre est une fonction affine de sa covariance avec $M$. Il reste à trouver deux constantes.}
+\begin{formule}
+\[ \mu_i=\lambda+\theta\,\sigma_{iM}\quad\Longrightarrow\quad\theta=\frac{\mu_M-\lambda}{\sigma_M^2}\quad\Longrightarrow\quad\mu_i=\lambda+\beta_i(\mu_M-\lambda),\qquad\text{avec }\lambda=R_f\text{ si }F\text{ existe} \]
+\end{formule}
+\begin{demo}[title={DÉMONSTRATION DU COURS}]
+\textbf{Proposition (admise).} $M$ est efficient si et seulement s'il existe $\lambda$ et $\theta>0$ tels que, pour chaque titre $i$ : $\mu_i=\lambda+\theta\,\sigma_{iM}$.\\[2pt]
+\textbf{Étape 1.} On l'applique à $M$ lui-même. Comme $\sigma_{MM}=\sigma_M^2$ : $\mu_M=\lambda+\theta\sigma_M^2$, donc $\theta=\dfrac{\mu_M-\lambda}{\sigma_M^2}$.\\[2pt]
+\textbf{Étape 2.} On remplace : $\mu_i=\lambda+\dfrac{\mu_M-\lambda}{\sigma_M^2}\,\sigma_{iM}$. On pose $\beta_i=\dfrac{\sigma_{iM}}{\sigma_M^2}$ : $\boxed{\mu_i=\lambda+\beta_i(\mu_M-\lambda)}$\\[3pt]
+\textbf{Étape 3.} L'actif sans risque a une covariance nulle avec $M$, donc $\mu_F=\lambda$. Ainsi $\lambda=R_f$.
+\end{demo}
+\begin{demo}[title={POURQUOI LA PROPOSITION EST VRAIE · \normalfont\sffamily hors cours}]
+On part de $M$ et on place une petite fraction $x$ (positive ou négative, H6) dans le titre $i$, le reste $1-x$ dans $M$. Alors $\mu(x)=\mu_M+x(\mu_i-\mu_M)$ et $\sigma^2(x)=x^2\sigma_i^2+(1-x)^2\sigma_M^2+2x(1-x)\sigma_{iM}$.\\
+$M$ a le ratio de Sharpe maximal : la dérivée de $\frac{\mu(x)-R_f}{\sigma(x)}$ est nulle en $x=0$. Or $\mu'(0)=\mu_i-\mu_M$ et $\sigma'(0)=\frac{\sigma_{iM}-\sigma_M^2}{\sigma_M}$. La condition s'écrit
+\[ (\mu_i-\mu_M)\,\sigma_M=(\mu_M-R_f)\,\frac{\sigma_{iM}-\sigma_M^2}{\sigma_M}\iff\mu_i-\mu_M=(\mu_M-R_f)(\beta_i-1)\iff\mu_i=R_f+\beta_i(\mu_M-R_f)\]
+\end{demo}
+\begin{minipage}[t]{.49\linewidth}\vspace{0pt}
+\textbf{Version standard} (Sharpe, Lintner, Treynor, Mossin). Il existe un actif sans risque :
+\[ \mu_i=R_f+\beta_i(\mu_M-R_f) \]
+$R_f$ est approché par le rendement nominal des obligations d'État, si l'inflation est faible et le risque de défaut de l'État nul.
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\vspace{0pt}
+\textbf{Version zéro-bêta} (Black). Pas d'actif sans risque, mais ventes à découvert libres. $z$ est un actif \textbf{non corrélé} avec $M$ :
+\[ \mu_i=\mu_z+\beta_i(\mu_M-\mu_z) \]
+$z$ est risqué ($\sigma_z>0$) : seul son bêta est nul.
+\end{minipage}
+
+%------------------------------------------------------------------
+\bloc{CML et SML : ne plus jamais les confondre}
+\idee{La CML mesure le risque par $\sigma$ et ne vaut que pour les portefeuilles efficients. La SML mesure le risque par $\beta$ et vaut pour tous les actifs.}
+\begin{exemple}[title={EXEMPLE CHIFFRÉ (EXERCICE 4 DU COURS)}] $R_f=6$\pc, $\mu_M=11$\pc, $\sigma_M=18$\pc.\par\vspace{2pt}
+\begin{tabularx}{\linewidth}{@{}Xrrrrrr@{}}
+\toprule Titre & $\sigma_i$ & $\rho_{iM}$ & $\sigma_{iM}$ & $\beta_i$ & $\mu_i$ (SML) & à titre de comparaison, CML à $\sigma_i$\\ \midrule
+A & 35\pc & 0,80 & 0,0504 & 1,556 & \textbf{13,78\pc} & 15,72\pc\\
+B & 50\pc & 0,25 & 0,0225 & 0,694 & \textbf{9,47\pc} & 19,89\pc\\
+\bottomrule
+\end{tabularx}\par\smallskip
+$\beta_A=\frac{0{,}8\times0{,}35\times0{,}18}{0{,}18^2}=1{,}556$ et $\mu_A=6+1{,}556\times5=13{,}78$\pc. \textbf{B a un écart-type plus élevé que A et rapporte pourtant moins} : presque tout son risque est spécifique.
+\end{exemple}
+\begin{minipage}[t]{.49\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=5.1cm,xmin=0,xmax=58,ymin=4,ymax=21,xlabel={écart-type $\sigma$ (\pc)},ylabel={$\mu$ (\pc)},xtick={0,18,35,50},ytick={6,11,16,21},title={\sffamily\bfseries\footnotesize Plan $(\sigma,\mu)$ : la CML},title style={yshift=-1mm}]
+\addplot[bleu,very thick,domain=0:52,samples=2]{6+.277778*x};
+\addplot[only marks,mark=*,mark size=2pt,color=encre] coordinates{(18,11)} node[above left,font=\sffamily\scriptsize]{M};
+\addplot[only marks,mark=square*,mark size=2pt,color=rouge] coordinates{(35,13.778)} node[right,xshift=1pt,font=\sffamily\scriptsize]{A};
+\addplot[only marks,mark=triangle*,mark size=2.6pt,color=ocre] coordinates{(50,9.472)} node[right,xshift=1pt,font=\sffamily\scriptsize]{B};
+\draw[gris,densely dotted,line width=.8pt](axis cs:35,14.1)--(axis cs:35,15.72);\draw[gris,densely dotted,line width=.8pt](axis cs:50,9.9)--(axis cs:50,19.89);
+\node[font=\sffamily\scriptsize,bleu,anchor=south east] at (axis cs:44,18.4){CML};
+\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}A et B, non efficients, sont \textbf{sous} la CML}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=5.1cm,xmin=0,xmax=2,ymin=4,ymax=21,xlabel={bêta},ylabel={$\mu$ (\pc)},xtick={0,.694,1,1.556},xticklabels={0,{0,69},1,{1,56}},ytick={6,11,16,21},title={\sffamily\bfseries\footnotesize Plan $(\beta,\mu)$ : la SML},title style={yshift=-1mm}]
+\addplot[bleu,very thick,domain=0:1.9,samples=2]{6+5*x};
+\addplot[only marks,mark=*,mark size=2pt,color=encre] coordinates{(1,11)} node[above left,font=\sffamily\scriptsize]{M};
+\addplot[only marks,mark=square*,mark size=2pt,color=rouge] coordinates{(1.5556,13.778)} node[below right,font=\sffamily\scriptsize]{A};
+\addplot[only marks,mark=triangle*,mark size=2.6pt,color=ocre] coordinates{(.6944,9.472)} node[below right,font=\sffamily\scriptsize]{B};
+\node[font=\sffamily\scriptsize,bleu,anchor=south east] at (axis cs:1.75,15){SML};
+\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Les mêmes titres, bien évalués, sont \textbf{sur} la SML}
+\end{minipage}\par\smallskip
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{3.1cm}XX@{}}
+\toprule & \textbf{CML} & \textbf{SML}\\ \midrule
+Mesure du risque & $\sigma_Q$ : risque \textbf{total} & $\beta_i$ : risque \textbf{systématique}\\
+Qui est dessus ? & les mélanges de $M$ et de $F$ seulement & tous les titres et portefeuilles, à l'équilibre\\
+Pente & $\frac{\mu_M-R_f}{\sigma_M}$, prix de marché du risque & $\mu_M-R_f$, prime de risque du marché\\
+Être en dessous & portefeuille non efficient, prix normal possible & titre \textbf{trop cher}\\
+Être au-dessus & impossible si $M$ est efficient & titre \textbf{pas assez cher}\\
+\bottomrule
+\end{tabularx}
+\begin{demo}[title={LE LIEN ENTRE LES DEUX}]
+$\beta_i=\rho_{iM}\frac{\sigma_i}{\sigma_M}$, donc la SML s'écrit $\mu_i=R_f+\frac{\mu_M-R_f}{\sigma_M}\,\rho_{iM}\,\sigma_i$. Si $\rho_{iM}=1$, on retrouve la CML. Sinon, le titre est sous la CML : seule la part $\rho_{iM}\sigma_i$ de son écart-type est rémunérée. \hors{Hors diapos, déduit des deux formules}
+\end{demo}
+
+%------------------------------------------------------------------
+\bloc{Titres mal évalués : le retour vers la SML}
+\idee{Au-dessus de la SML, un titre rapporte trop pour son bêta : son prix est trop bas. On l'achète, son prix monte, sa rentabilité espérée baisse.}
+\begin{formule}
+\[ \mu_i=\frac{E(\tilde P_{i,t+1})}{P_{i,t}}-1\qquad\text{à prix futur anticipé donné, }P_{i,t}\nearrow\ \Longleftrightarrow\ \mu_i\searrow \]
+\end{formule}
+\begin{exemple}[title={EXEMPLE CHIFFRÉ (EXERCICE 1 DU COURS)}]
+Titres 1 (6\pc, $\beta=0{,}5$) et 2 (12\pc, $\beta=1{,}5$) bien évalués ; titre 3 : 15\pc, $\beta=1{,}2$.\\
+\textbf{SML :} $6=R_f+0{,}5\pi$ et $12=R_f+1{,}5\pi$, donc $\pi=\mu_M-R_f=6$ et $R_f=3$. Un actif de bêta 2 doit rapporter $3+2\times6=15$\pc.\\
+\textbf{Portefeuille D de même bêta que le titre 3 :} $0{,}5w+1{,}5(1-w)=1{,}2$, donc $w=0{,}3$. Il rapporte $0{,}3\times6+0{,}7\times12=10{,}2$\pc, et la SML donne la même valeur.\\
+\textbf{Stratégie :} acheter le titre 3, vendre D à découvert. Pour 100~€ du titre 3, on vend 30~€ du titre 1 et 70~€ du titre 2. Mise nulle, bêta nul, gain espéré $15-10{,}2=4{,}8$~€.
+\end{exemple}
+\begin{piege}
+Ce gain de 4,8\pc{} est \textbf{espéré, pas certain}. La stratégie a un bêta nul, mais garde le risque spécifique du titre 3. Il ne serait certain que si ce risque était éliminé par diversification. La diapo 170 écrit « rendement espéré net (certain) » : ne reprenez pas ce mot sans cette réserve.
+\end{piege}
+\begin{piege}
+\textbf{Lire une SML.} Dans $E(R_i)=0{,}04+0{,}10\,\beta_i$ (exercice 3 du cours), $0{,}10$ est la \emph{prime} $\mu_M-R_f$. La rentabilité espérée du marché est $\mu_M=0{,}04+0{,}10=14$\pc.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Le prix d'équilibre d'un titre risqué}
+\idee{Deux façons d'actualiser un flux risqué : augmenter le taux, ou diminuer le flux.}
+\begin{formule}
+\[ P_{i,t}=\frac{E(\tilde P_{i,t+1})}{1+\lambda+\theta\,\sigma_{iM}}=\frac{\overbrace{E(\tilde P_{i,t+1})-\theta\Cov(\tilde P_{i,t+1},R_M)}^{\text{équivalent certain}}}{1+\lambda},\qquad\lambda=R_f,\quad\theta=\frac{\mu_M-R_f}{\sigma_M^2} \]
+\end{formule}
+\begin{demo}
+On égale $\mu_i=\frac{E(\tilde P_{i,t+1})}{P_{i,t}}-1$ et $\mu_i=\lambda+\theta\sigma_{iM}$ : c'est la première forme.\\
+Comme $R_i=\frac{\tilde P_{i,t+1}}{P_{i,t}}-1$ et que $P_{i,t}$ est connu, $\sigma_{iM}=\frac{1}{P_{i,t}}\Cov(\tilde P_{i,t+1},R_M)$. Donc $E(\tilde P_{i,t+1})=P_{i,t}(1+\lambda)+\theta\Cov(\tilde P_{i,t+1},R_M)$. On isole $P_{i,t}$ : c'est la seconde.
+\end{demo}
+\begin{exemple}
+$R_f=4$\pc, $\mu_M=9$\pc, $\sigma_M=20$\pc, $E(\tilde P)=120$, $\Cov(\tilde P,R_M)=4{,}8$. $\theta=\frac{0{,}05}{0{,}04}=1{,}25$. Équivalent certain : $120-1{,}25\times4{,}8=114$. Prix : $\frac{114}{1{,}04}=109{,}62$.\\
+\textbf{Contrôle par l'autre forme :} $\sigma_{iM}=\frac{4{,}8}{109{,}62}=0{,}0438$, $\beta=1{,}095$, $\mu_i=4+1{,}095\times5=9{,}47$\pc{} et $\frac{120}{1{,}0947}=109{,}62$. Sans risque, le même flux vaudrait $\frac{120}{1{,}04}=115{,}38$.
+\end{exemple}
+\begin{piege}
+Deux covariances différentes : celle de la \textbf{rentabilité} $\sigma_{iM}$ au dénominateur, celle du \textbf{prix futur} au numérateur. Elles diffèrent d'un facteur $P_{i,t}$. On ajuste le taux \emph{ou} le flux, jamais les deux.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Décomposer le risque et tester le modèle}
+\idee{On régresse les rentabilités en excès du titre sur celles du marché : la pente est le bêta, le résidu est le risque spécifique.}
+\begin{formule}
+\[ R_{it}=\alpha_i+\beta_iR_{Mt}+\epsilon_{it}\quad\Longrightarrow\quad\sigma_i^2=\beta_i^2\sigma_M^2+\sigma_{\epsilon_i}^2,\qquad R^2=\frac{\beta_i^2\sigma_M^2}{\sigma_i^2}=\rho_{iM}^2 \]
+{\centering\footnotesize Attention : ici seulement, $R_{it}=r_{it}-R_f$ et $R_{Mt}=r_{Mt}-R_f$ sont des rentabilités \textbf{en excès} du taux sans risque.\par}
+\end{formule}
+\begin{demo}
+$\alpha_i$ est constant, donc $\sigma_i^2=\beta_i^2\sigma_M^2+\sigma_{\epsilon_i}^2+2\beta_i\Cov(R_{Mt},\epsilon_{it})$. Le dernier terme est nul par hypothèse : $E(\epsilon_i)=0$ et $E(\epsilon_iR_{Mt})=0$. On suppose aussi $E(\epsilon_i\epsilon_j)=0$ pour $i\neq j$. \hors{$R^2=\rho_{iM}^2$ : résultat standard}
+\end{demo}
+\begin{exemple}[title={EXEMPLE CHIFFRÉ · SUITE DE L'EXERCICE 4}]
+A : variance $0{,}1225=0{,}0784+0{,}0441$, soit 64\pc{} de risque systématique. B : $0{,}2500=0{,}0156+0{,}2344$, soit $6{,}25$\pc{} seulement.
+\end{exemple}
+\begin{demo}[title={POURQUOI TRAVAILLER EN RENTABILITÉS EN EXCÈS}]
+Modèle de marché de Sharpe (1963), en rentabilités brutes : $r_{it}=\alpha_i+\beta_ir_{Mt}+\epsilon_{it}$, donc $\mu_i=\alpha_i+\beta_i\mu_M$. Si le MEDAF est vrai, $\mu_i=R_f(1-\beta_i)+\beta_i\mu_M$ : la constante attendue est $\alpha_i=R_f(1-\beta_i)$. Elle change d'un titre à l'autre et n'est en général ni 0 ni $R_f$. En excès de $R_f$, elle vaut simplement \textbf{0} pour tous.
+\end{demo}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{3cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule Test & \textbf{Régression (en excès de $R_f$)} & \textbf{Le MEDAF est conforté si…}\\ \midrule
+Séries temporelles & un titre $i$, $t=1,\dots,T$ :\newline $R_{it}=\alpha_i+\beta_iR_{Mt}+\epsilon_{it}$ & $\alpha_i=0$ \textbf{n'est pas rejeté}, et $\beta_i=0$ \textbf{est rejeté}\\
+Coupe transversale & une date $t$, $i=1,\dots,N$ :\newline $R_i=\gamma_0+\gamma_1\beta_i+\epsilon_i$ & $\gamma_0=0$ \textbf{n'est pas rejeté}, et $\gamma_1=0$ \textbf{est rejeté} ($\gamma_1$ estime la prime de marché)\\
+\bottomrule
+\end{tabularx}\end{center}
+\textbf{Le marché suffit-il ?} On regarde aussi la part de variance expliquée ($R^2$) et si les résidus de titres différents varient ensemble : ce serait le signe d'un facteur oublié.
+\begin{source}
+Diapo 165 : elle écrit « H0 : $\hat\alpha_i=0$ et $\hat\beta_i=0$ » sans dire quel résultat valide le modèle. Pris au pied de la lettre, ne pas rejeter $\beta_i=0$ voudrait dire que le marché n'explique rien, le \emph{contraire} de ce qu'on veut établir. Une hypothèse porte sur les paramètres ($\alpha_i$), pas sur leurs estimations ($\hat\alpha_i$).\\
+Diapo 142, équation (31) : $\sigma_Q$ est au dénominateur. Il faut $\mu_Q=R_f+\frac{\mu_M-R_f}{\sigma_M}\,\sigma_Q$, comme à la diapo 151.\\
+Diapo 153 : « deux paramètres positifs $\lambda$ et $\theta$ ». Seul $\theta>0$ est nécessaire.\\
+Diapo 176 : $E(R_B)=0{,}947$ est une faute de frappe. Il faut $0{,}0947$, soit 9,47\pc.
+\end{source}
+
+%------------------------------------------------------------------
+\bloc{À quoi sert le MEDAF, et ce qu'on lui reproche}
+\begin{minipage}[t]{.47\linewidth}\vspace{0pt}
+\textbf{Usages}
+\begin{itemize}
+\item \cle{Placements :} estimer $\beta_i$ et $\mu_M-R_f$ sur données passées, en déduire $\mu_i$ théorique et le comparer à ses anticipations ; gestion bêta-neutre, \emph{market timing}.
+\item \cle{Projets :} taux d'actualisation ajusté au risque du projet ; comparaison de projets.
+\item \cle{Performance :} alpha de Jensen, indice comme \emph{benchmark} (fiche 14).
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{.5\linewidth}\vspace{0pt}
+\textbf{Critiques}
+\begin{itemize}
+\item \cle{Roll (1977) :} le vrai portefeuille de marché n'est pas observable. On ne teste que l'efficience de l'indice choisi.
+\item \cle{Risque multidimensionnel (Ross, 1976) :} un seul facteur explique peu. Taille, \emph{book-to-market} et \emph{momentum} ajoutent du pouvoir explicatif.
+\item \cle{Risque variable dans le temps} (Jagannathan et Wang, 1996) : le bêta n'est pas constant.
+\end{itemize}
+\end{minipage}\par\smallskip
+\textbf{Bilan empirique.} Études favorables : Black, Jensen et Scholes (1972), Fama et MacBeth (1973). Études défavorables : Fama et French (1992), Jagannathan et Wang (1996). \textbf{Extensions :} modèles à plusieurs facteurs, observables ou latents (fiche 13) ; dynamique des bêtas ; CAPM conditionnel.
+
+%==================================================================
+\partie{QUESTIONS PROBABLES À L'EXAMEN · hypothèse : épreuve exigeante}
+
+\begin{examen}{Un titre a un écart-type de 50\pc, contre 18\pc{} pour le marché, et une rentabilité espérée de 9,47\pc, inférieure à celle du marché (11\pc). Un analyste conclut qu'il est surévalué. Que répondez-vous ? ($R_f=6$\pc, $\rho_{iM}=0{,}25$)}
+Il confond risque total et risque rémunéré. $\beta=\frac{0{,}25\times50}{18}=0{,}694$, donc le MEDAF donne $6+0{,}694\times5=9{,}47$\pc : le titre est \textbf{correctement évalué}.\\
+Décomposition : risque systématique $\beta^2\sigma_M^2=0{,}0156$, soit 6,25\pc{} de la variance. Les 93,75\pc{} restants disparaissent dans un portefeuille diversifié.\\
+\textbf{Ce qui fait la différence :} préciser qu'un investisseur qui ne détiendrait que ce titre ferait, lui, un mauvais choix. Sur la CML, un écart-type de 50\pc{} rapporte 19,89\pc.
+\end{examen}
+
+\begin{examen}{Démontrez la relation du MEDAF à partir de l'efficience du portefeuille de marché. Où interviennent l'actif sans risque et la prime de marché ?}
+Les trois étapes du bloc 3 : (1) $\mu_i=\lambda+\theta\sigma_{iM}$ ; (2) application à $M$, d'où $\theta=\frac{\mu_M-\lambda}{\sigma_M^2}$ ; (3) substitution et définition de $\beta_i$. L'actif sans risque fixe $\lambda=R_f$ ; sans lui, $\lambda=\mu_z$ (Black). La prime de marché $\mu_M-R_f=\theta\sigma_M^2$ est la rémunération d'un bêta de 1.\\
+\textbf{Attention au sens logique :} le MEDAF ne dit pas que le marché est efficient, il \textbf{traduit} cette hypothèse. Tester l'un, c'est tester l'autre.
+\end{examen}
+
+\begin{examen}{Une entreprise de bêta 0,8 étudie un projet de bêta 1,6. Coût : 1\,000\,000~€ ; flux espéré dans un an : 1\,120\,000~€. $R_f=3$\pc, prime de marché 6\pc. Faut-il investir ?}
+Le taux dépend du risque \textbf{du projet}, pas de celui de l'entreprise : $3+1{,}6\times6=12{,}6$\pc. $VAN=\frac{1\,120\,000}{1{,}126}-1\,000\,000=-5\,329$~€. \textbf{On refuse.}\\
+Avec le bêta de l'entreprise (taux 7,8\pc), on trouverait $+38\,961$~€ et on accepterait à tort. Bêta maximal acceptable : $\frac{12-3}{6}=1{,}5$. Le projet rapporte 12\pc{} : il est \textbf{sous la SML}.\\
+\textbf{Réserve :} les actionnaires doivent être diversifiés. Sinon, le risque total compte aussi.
+\end{examen}
+
+\begin{examen}{Vrai ou faux, en justifiant ($R_f=6$\pc, $\mu_M=11$\pc, $\sigma_M=18$\pc) : (a) un portefeuille X tel que $\mu=9{,}5$\pc, $\sigma=18$\pc{} et $\beta=0{,}7$ est mal évalué ; (b) X est un bon choix pour un investisseur ; (c) un portefeuille Y tel que $\mu=12$\pc{} et $\sigma=18$\pc{} est possible à l'équilibre.}
+\textbf{(a) Faux.} SML : $6+0{,}7\times5=9{,}5$\pc. X est exactement sur la SML.\\
+\textbf{(b) Faux, s'il ne détient que lui.} Pour $\sigma=18$\pc, le marché offre 11\pc. X est sous la CML : il n'est pas efficient ($\rho_{XM}=0{,}7$).\\
+\textbf{(c) Faux.} Y serait au-dessus de la CML, avec un ratio de Sharpe de $\frac{6}{18}=0{,}33$ contre $\frac{5}{18}=0{,}28$ pour $M$. Cela contredit H1.
+\end{examen}
+
+\begin{examen}{Un actif peut-il avoir, à l'équilibre, une rentabilité espérée inférieure au taux sans risque ? Donnez l'intuition et vérifiez par la formule de prix.}
+\textbf{Oui}, si son bêta est négatif. Avec $R_f=3$\pc{} et une prime de 6\pc, $\beta=-0{,}5$ donne $\mu=0$\pc. L'actif gagne quand le marché perd : il \textbf{réduit} le risque du portefeuille, comme une assurance. On accepte de payer cette protection.\\
+Formule de prix : $\Cov(\tilde P,R_M)<0$, donc l'équivalent certain $E(\tilde P)-\theta\Cov(\tilde P,R_M)$ \textbf{dépasse} $E(\tilde P)$. Avec les données du bloc 6 et une covariance de $-4{,}8$ : $\frac{120+6}{1{,}04}=121{,}15>120$, donc $\mu=-0{,}95$\pc.
+\end{examen}
+
+\begin{examen}{On régresse les rentabilités mensuelles en excès d'un fonds sur celles du marché : $\hat\alpha=0{,}30$\pc{} (statistique de Student $t=2{,}6$), $\hat\beta=1{,}1$ ($t=9$), $R^2=0{,}28$. Le MEDAF est-il rejeté ? À cause de quel chiffre ?}
+$\beta$ est significatif : le marché explique bien une partie des rentabilités. Mais $\alpha=0$ est \textbf{rejeté} au seuil de 5\pc{} ($2{,}6>1{,}96$) : une rentabilité moyenne reste inexpliquée, ce qui contredit le MEDAF.\\
+\textbf{Piège :} le $R^2$ de 28\pc{} ne le contredit pas à lui seul. Il dit que 72\pc{} de la variance est spécifique, ce que le modèle autorise.\\
+\textbf{Trois réserves :} l'indice n'est pas le vrai marché (Roll) ; un facteur a pu être oublié ; le bêta a pu varier. On peut aussi être face à un gérant performant : test du modèle et mesure de performance utilisent la \emph{même} statistique.
+\end{examen}
+
+\begin{examen}{Les titres S (8\pc{} ; $\beta=0{,}5$) et T (18\pc{} ; $\beta=1{,}8$) sont proposés. La SML est $E(R_i)=0{,}04+0{,}08\beta_i$. Que faire ? Décrivez le retour à l'équilibre. Le prix anticipé de T est de 100~€ : de combien son cours doit-il varier ?}
+S : $4+8\times0{,}5=8$\pc, \textbf{bien évalué}. T : $4+8\times1{,}8=18{,}4$\pc{} exigés pour 18\pc{} offerts : \textbf{trop cher}, sous la SML. On le vend, au besoin à découvert.\\
+Les ventes font baisser son prix, donc monter sa rentabilité espérée jusqu'à 18,4\pc. Cours actuel : $\frac{100}{1{,}18}=84{,}75$~€. Cours d'équilibre : $\frac{100}{1{,}184}=84{,}46$~€, soit une baisse de $0{,}34$\pc. C'est la \textbf{baisse du prix} qui ramène le titre sur la droite.
+\end{examen}
+
+\begin{controle}[title={AVANT DE RENDRE SA COPIE}]
+$\sigma$ sur l'axe : CML ; $\beta$ sur l'axe : SML \;·\; $\beta=\frac{\Cov}{\sigma_M^2}$, au carré \;·\; $\beta$ d'un portefeuille = moyenne pondérée des $\beta$ \;·\; au-dessus de la SML : sous-évalué, acheter \;·\; multiplier $\beta$ par $\mu_M-R_f$, pas par $\mu_M$ \;·\; risque systématique + spécifique = variance totale (pas les écarts-types).
+\end{controle}
+\end{document}

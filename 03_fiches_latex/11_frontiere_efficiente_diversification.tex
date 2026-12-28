@@ -1,0 +1,317 @@
+\documentclass[10pt]{article}
+\usepackage{fiche}
+\let\needspace\Needspace % évite les coupures de page prématurées de \needspace
+\begin{document}
+\fiche{11}{Frontière efficiente et diversification}{Deux titres, N titres, actif sans risque, portefeuille tangent, limites de la diversification}{Marchés Financiers 1}
+
+\begin{formule}[title={L'ESSENTIEL EN CINQ LIGNES}]\aere
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries}l>{$\displaystyle}l<{$}X@{}}
+Deux titres & \sigma_p^2=w^2\sigma_1^2+(1-w)^2\sigma_2^2+2w(1-w)\rho_{12}\sigma_1\sigma_2 & et $\mu_p=w\mu_1+(1-w)\mu_2$, qui ne dépend pas de $\rho_{12}$\\
+Variance min. & w^*=\frac{\sigma_2^2-\sigma_{12}}{\sigma_1^2+\sigma_2^2-2\sigma_{12}} & point de départ de la frontière efficiente\\
+Avec $F$ & \mu_Q=R_f+\frac{\mu_{P^*}-R_f}{\sigma_{P^*}}\,\sigma_Q & la frontière devient une \textbf{droite} ; pente = ratio de Sharpe maximal\\
+Séparation & Q=w_pP^*+(1-w_p)F & même $P^*$ pour tous ; seul $w_p$ dépend de l'aversion au risque\\
+Limite & \sigma_P^2=\tfrac1N\,\overline\sigma_j^2+\tfrac{N-1}{N}\,\overline\sigma_{jk}\;\longrightarrow\;\overline\sigma_{jk} & le risque systématique ne se diversifie pas
+\end{tabularx}
+\end{formule}
+{\footnotesize\color{gris}\textbf{Notations.} $w$ : poids du titre 1. $\mu$ : espérance de rentabilité, $\sigma$ : écart-type, $\sigma_{12}=\rho_{12}\sigma_1\sigma_2$ : covariance. $F$ : actif sans risque, de rentabilité $R_f$. VAD : vente à découvert. E-V : espérance-variance (fiche 10). \textbf{Hors programme :} la résolution matricielle à $N$ titres (diapos 116-118 et 137-141).}
+
+%------------------------------------------------------------------
+\bloc{Le cadre de Markowitz}
+\idee{À risque égal, on veut la rentabilité espérée la plus forte ; à rentabilité espérée égale, le risque le plus faible.}
+\begin{itemize}
+\item \cle{Portefeuille efficient :} espérance maximale à variance donnée, ou, ce qui revient au même, variance minimale à espérance donnée.
+\item \cle{Frontière efficiente :} l'ensemble des portefeuilles efficients. Les autres sont \textbf{dominés}.
+\end{itemize}
+\begin{validite}
+Une seule période, de $t-1$ à $t$, sans modifier les positions. Critère E-V, ce qui suppose des préférences \textbf{quadratiques} ou des rentabilités \textbf{normales}. Espérances, variances et covariances sont estimées sur les rentabilités passées.
+\end{validite}
+
+%------------------------------------------------------------------
+\bloc{Deux titres : pourquoi mélanger réduit le risque}
+\idee{L'espérance d'un mélange est une moyenne. Son écart-type est \textbf{inférieur} à la moyenne dès que les titres ne bougent pas exactement ensemble.}
+\begin{formule}
+\[ \mu_p=w\mu_1+(1-w)\mu_2\qquad\qquad\sigma_p\;<\;w\sigma_1+(1-w)\sigma_2\quad\text{dès que }\rho_{12}<1\text{ et }0<w<1 \]
+\end{formule}
+\begin{demo}
+\textbf{Variance.} $\sigma_p^2=\operatorname{Var}\big(wR_1+(1-w)R_2\big)=w^2\sigma_1^2+(1-w)^2\sigma_2^2+2w(1-w)\sigma_{12}$.\\
+\textbf{Gain.} $\big[w\sigma_1+(1-w)\sigma_2\big]^2-\sigma_p^2=2w(1-w)\,\sigma_1\sigma_2\,(1-\rho_{12})$. C'est strictement positif si $\rho_{12}<1$, nul si $\rho_{12}=1$.
+\end{demo}
+\begin{exemple}[title={EXEMPLE CHIFFRÉ DU COURS}]
+Poids $\frac23$ et $\frac13$, $\mu_1=12$\pc, $\mu_2=18$\pc, $\sigma_1=\sigma_2=40$\pc, $\rho_{12}=0{,}5$ (donc $\sigma_{12}=0{,}08$).\\
+$\mu_p=14$\pc. $\sigma_p^2=\frac49\times0{,}16+\frac19\times0{,}16+2\times\frac23\times\frac13\times0{,}08=0{,}1244$, soit $\sigma_p=35{,}3$\pc. La moyenne des écarts-types est 40\pc : la diversification économise 4,7 points.
+\end{exemple}
+\begin{piege}
+Le gain se mesure par rapport à la \textbf{moyenne} des écarts-types. Descendre \emph{sous le titre le moins risqué} est plus exigeant : sans VAD, il faut $\rho_{12}<\frac{\sigma_{\text{petit}}}{\sigma_{\text{grand}}}$ (question 2).
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Le portefeuille de variance minimale et la frontière efficiente}
+\idee{La variance est une parabole en $w$. Son sommet est le portefeuille le moins risqué, et la frontière efficiente part de là.}
+\begin{formule}
+\[ w^*=\frac{\sigma_2^2-\sigma_{12}}{\sigma_1^2+\sigma_2^2-2\sigma_{12}}\qquad\qquad\sigma_{\min}^2=\frac{\sigma_1^2\sigma_2^2\,(1-\rho_{12}^2)}{\sigma_1^2+\sigma_2^2-2\sigma_{12}} \]
+\end{formule}
+\begin{demo}
+\textbf{Premier ordre.} $\dfrac{\partial\sigma_p^2}{\partial w}=2w\sigma_1^2-2(1-w)\sigma_2^2+2(1-2w)\sigma_{12}=0\iff w(\sigma_1^2+\sigma_2^2-2\sigma_{12})=\sigma_2^2-\sigma_{12}$. D'où $w^*$.\\
+\textbf{Second ordre.} $\dfrac{\partial^2\sigma_p^2}{\partial w^2}=2(\sigma_1^2+\sigma_2^2-2\sigma_{12})=2\operatorname{Var}(R_1-R_2)>0$ : c'est bien un \textbf{minimum} (seule exception : $\rho_{12}=1$ et $\sigma_1=\sigma_2$).\\
+\textbf{Valeur.} En remplaçant $w$ par $w^*$, on obtient $\sigma_{\min}^2$. \hors{Formule de $\sigma_{\min}^2$ hors diapos}
+\end{demo}
+\begin{minipage}[c]{.44\linewidth}
+\textbf{Exemple du cours : BIC (1) et TOTAL (2)}\par\smallskip
+$\mu_1=6$\pc, $\sigma_1=10$\pc ; $\mu_2=13$\pc, $\sigma_2=17$\pc.\\ Le tableau du cours correspond à $\rho_{12}=0{,}30$.\par\smallskip
+{\small\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule Portefeuille & $w$ (BIC) & $\mu_p$ & $\sigma_p$\\ \midrule
+$P_1$ : 100\pc{} TOTAL & 0 & 13,0\pc & 17,00\pc\\
+$P_5$ & 0,40 & 10,2\pc & 12,02\pc\\
+$P_8$ & 0,70 & 8,1\pc & 9,82\pc\\
+\textbf{$P_{\min}$ (grille : $P_9$)} & \textbf{0,80} & \textbf{7,4\pc} & \textbf{9,59\pc}\\
+\textbf{$P_{\min}$ (exact)} & \textbf{0,829} & \textbf{7,2\pc} & \textbf{9,57\pc}\\
+$P_{11}$ : 100\pc{} BIC & 1 & 6,0\pc & 10,00\pc\\
+\bottomrule
+\end{tabularx}}\par\smallskip
+$w^*=\frac{0{,}0289-0{,}0051}{0{,}01+0{,}0289-0{,}0102}=\frac{0{,}0238}{0{,}0287}=0{,}829$.
+\end{minipage}\hfill
+\begin{minipage}[c]{.54\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=6.6cm,xmin=6,xmax=21.5,ymin=4,ymax=15,xlabel={écart-type $\sigma_p$ (\pc)},ylabel={$E(R_p)$ (\pc)},xtick={6,8,...,20},ytick={4,6,...,14}]
+\addplot[bleu,line width=1.6pt,variable=\w,domain=0:.8293,samples=60]({sqrt(\w^2*100+(1-\w)^2*289+2*\w*(1-\w)*51)},{13-7*\w});
+\addplot[bleu,thick,dashed,variable=\w,domain=-.22:0,samples=20]({sqrt(\w^2*100+(1-\w)^2*289+2*\w*(1-\w)*51)},{13-7*\w});
+\addplot[gris,thick,variable=\w,domain=.8293:1,samples=20]({sqrt(\w^2*100+(1-\w)^2*289+2*\w*(1-\w)*51)},{13-7*\w});
+\addplot[gris,thick,dashed,variable=\w,domain=1:1.22,samples=20]({sqrt(\w^2*100+(1-\w)^2*289+2*\w*(1-\w)*51)},{13-7*\w});
+\fill[encre](axis cs:17,13) circle(2pt) node[below right,font=\sffamily\scriptsize]{TOTAL};
+\fill[encre](axis cs:10,6) circle(2pt) node[right,xshift=2pt,font=\sffamily\scriptsize]{BIC};
+\fill[vert](axis cs:9.573,7.195) circle(2.2pt) node[left,xshift=-1pt,font=\sffamily\bfseries\scriptsize]{$P_{\min}$};
+\fill[encre](axis cs:9.819,8.1) circle(1.6pt) node[left,xshift=-1pt,font=\sffamily\scriptsize]{$P_8$};
+\node[bleu,font=\sffamily\scriptsize,align=right,anchor=east] at (axis cs:12.6,11.7){frontière\\ efficiente};
+\node[gris,font=\sffamily\scriptsize,anchor=west] at (axis cs:11.7,4.8){dominés};
+\node[bleu,font=\sffamily\scriptsize,align=right,anchor=east] at (axis cs:18,14.4){avec VAD};
+\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Trait gras : frontière sans VAD. Tirets : prolongement avec VAD}
+\end{minipage}\par\smallskip
+\textbf{Lecture.} BIC est \textbf{dominé} : $P_8$ rapporte plus (8,1\pc{} contre 6\pc) avec un risque un peu plus faible (9,82\pc{} contre 10\pc). TOTAL est efficient : sans VAD, c'est l'extrémité haute de la frontière. \textbf{Méthode en quatre étapes :} faire varier $w$, calculer $\mu_p$ et $\sigma_p$, repérer $P_{\min}$, ne garder que la branche au-dessus.
+\begin{piege}
+La frontière efficiente n'est pas toute la courbe, mais seulement la branche \textbf{au-dessus} de $P_{\min}$. En dessous, un autre portefeuille offre plus de rentabilité pour le même risque.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Le rôle de la corrélation : trois cas à savoir démontrer}
+\idee{Plus la corrélation est faible, plus la courbe se creuse vers la gauche. À $-1$, elle touche l'axe : le risque disparaît.}
+\begin{minipage}[c]{.5\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=6cm,xmin=0,xmax=19,ymin=4,ymax=15,xlabel={écart-type $\sigma_p$ (\pc)},ylabel={$E(R_p)$ (\pc)},xtick={0,5,10,15},ytick={4,6,...,14}]
+\addplot[rouge,very thick] coordinates{(17,13)(0,8.5926)(10,6)};
+\addplot[ocre,very thick,dash dot,variable=\w,domain=0:1,samples=60]({sqrt(\w^2*100+(1-\w)^2*289)},{13-7*\w});
+\addplot[bleu,very thick,dashed,variable=\w,domain=0:1,samples=60]({sqrt(\w^2*100+(1-\w)^2*289+2*\w*(1-\w)*51)},{13-7*\w});
+\addplot[encre,thick,domain=10:17,samples=2]{6+x-10};
+\fill[encre](axis cs:17,13) circle(2pt) node[above,font=\sffamily\scriptsize]{TOTAL};
+\fill[encre](axis cs:10,6) circle(2pt) node[below right,font=\sffamily\scriptsize]{BIC};
+\node[rouge,font=\sffamily\scriptsize,anchor=south] at (axis cs:4,10.1){$\rho=-1$};
+\node[ocre,font=\sffamily\scriptsize,anchor=east] at (axis cs:8.5,7.6){$\rho=0$};
+\node[bleu,font=\sffamily\scriptsize,anchor=west,fill=white,inner sep=1pt] at (axis cs:10.15,7.6){$0{,}3$};
+\node[encre,font=\sffamily\scriptsize,anchor=west] at (axis cs:13.7,9.2){$\rho=1$};
+\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Mêmes titres, quatre corrélations, sans VAD}
+\end{minipage}\hfill
+\begin{minipage}[c]{.48\linewidth}
+\begin{tabularx}{\linewidth}{@{}>{$}l<{$}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule \rho_{12} & \textbf{Forme} & \textbf{Gain}\\ \midrule
++1 & segment de droite & nul (sans VAD)\\
+0 & hyperbole & réel\\
+-1 & deux segments & maximal : risque nul possible\\
+\bottomrule
+\end{tabularx}\par\smallskip
+\textbf{Mélange 50/50} (exemple 2 du cours : 6,5\pc{} et 12,5\pc{} ; mêmes $\sigma$). $\mu_p=9{,}5$\pc{} dans tous les cas, et :\par\smallskip
+\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+\toprule $\rho_{12}$ & $-1$ & $0$ & $0{,}5$ & $1$\\
+$\sigma_p$ & 3,50\pc & 9,86\pc & 11,82\pc & 13,50\pc\\
+\bottomrule
+\end{tabularx}\par\smallskip
+$\sigma_p$ croît avec $\rho_{12}$ dès que $0<w<1$ : le terme $2w(1-w)\rho_{12}\sigma_1\sigma_2$ est le seul à dépendre de $\rho_{12}$.
+\end{minipage}
+\begin{demo}[title={DÉMONSTRATION · $\rho_{12}=1$ : UNE DROITE}]
+$\sigma_p^2=[w\sigma_1+(1-w)\sigma_2]^2$, donc $\sigma_p=w\sigma_1+(1-w)\sigma_2$. On en tire $w=\frac{\sigma_2-\sigma_p}{\sigma_2-\sigma_1}$, que l'on reporte dans $\mu_p=\mu_2-w(\mu_2-\mu_1)$ :
+\[ \mu_p=\mu_1+\frac{\mu_2-\mu_1}{\sigma_2-\sigma_1}\,(\sigma_p-\sigma_1)\qquad\text{: droite passant par les deux titres.}\]
+\end{demo}
+\begin{demo}[title={DÉMONSTRATION · $\rho_{12}=-1$ : DEUX SEGMENTS ET UN PORTEFEUILLE SANS RISQUE}]
+$\sigma_p^2=[w\sigma_1-(1-w)\sigma_2]^2$, donc $\sigma_p=|w(\sigma_1+\sigma_2)-\sigma_2|$, nul pour $w_0=\frac{\sigma_2}{\sigma_1+\sigma_2}$, compris entre 0 et 1. Sa rentabilité est $\mu_0=\frac{\sigma_2\mu_1+\sigma_1\mu_2}{\sigma_1+\sigma_2}$. Selon le signe de l'expression :
+\[ w\le w_0:\ \mu_p=\mu_0+\frac{\mu_2-\mu_1}{\sigma_1+\sigma_2}\,\sigma_p\ \text{(efficient)}\qquad\qquad w\ge w_0:\ \mu_p=\mu_0-\frac{\mu_2-\mu_1}{\sigma_1+\sigma_2}\,\sigma_p\ \text{(dominé)} \]
+\end{demo}
+\begin{demo}[title={DÉMONSTRATION · $-1<\rho_{12}<1$ : UNE HYPERBOLE}]
+La parabole s'écrit $\sigma_p^2=\sigma_{\min}^2+A(w-w^*)^2$, avec $A=\sigma_1^2+\sigma_2^2-2\sigma_{12}$. Or $\mu_p-\mu_{\min}=-(\mu_2-\mu_1)(w-w^*)$. Donc :
+\[ \sigma_p^2=\sigma_{\min}^2+\frac{A}{(\mu_2-\mu_1)^2}\,(\mu_p-\mu_{\min})^2\qquad\text{: équation d'une hyperbole dans le plan }(\sigma_p,\mu_p). \]
+\end{demo}
+\begin{source}
+Diapos 108 et 109 : la source écrit $[w^2\sigma_1\pm(1-w)^2\sigma_2]^2$. Les carrés sur $w$ et $(1-w)$ sont en trop : il faut $[w\sigma_1\pm(1-w)\sigma_2]^2$.\\
+Diapo 100 : c'est $\sigma_p^2$, et non $\sigma_p$, qui est quadratique en $w$.
+\end{source}
+
+%------------------------------------------------------------------
+\bloc{Les ventes à découvert : plus de choix, plus de risque possible}
+\idee{Vendre à découvert, c'est donner un poids négatif au titre dominé pour investir plus de 100\pc{} dans l'autre.}
+\begin{itemize}
+\item \cle{Sans VAD :} $0\le w\le1$. La frontière va de $P_{\min}$ au titre de rentabilité espérée maximale, si $P_{\min}$ respecte la contrainte.
+\item \cle{Avec VAD :} $w$ n'est plus borné. Même courbe, mais la frontière \textbf{n'a plus de limite supérieure}.
+\end{itemize}
+\begin{exemple}
+$w=-0{,}2$ : on vend à découvert 20~€ de BIC et on place 120~€ dans TOTAL pour 100~€ de richesse. $\mu_p=14{,}4$\pc, plus que TOTAL seul (13\pc), mais $\sigma_p=19{,}9$\pc.
+\end{exemple}
+\textbf{Interdire les VAD} dégrade les choix : pour un même écart-type, l'espérance maximale est plus faible ou égale. La frontière contrainte se situe au \textbf{sud-est} de la frontière libre.
+\begin{source}
+Diapos 94, 112 et 115 : les bornes écrites sont trompeuses. Sans VAD, il faut $0\le w\le1$ (et non $w>0$) ; avec VAD, $w$ n'est pas borné (et non $-1<w<1$).
+\end{source}
+
+%------------------------------------------------------------------
+\bloc{N titres : la covariance prend le pouvoir}
+\idee{Dans un portefeuille, le risque d'un titre n'est pas sa variance : c'est sa covariance avec l'ensemble du portefeuille.}
+\begin{formule}
+\[ \mu_p=\sum_{i=1}^{N}w_i\mu_i,\qquad\sigma_p^2=\sum_{i=1}^{N}\sum_{j=1}^{N}w_iw_j\sigma_{ij}=\sum_{i=1}^{N}\underbrace{w_i\Cov(R_i,R_p)}_{\text{contribution du titre }i} \]
+\end{formule}
+\begin{demo}
+$\sum_iw_i\sum_jw_j\Cov(R_i,R_j)=\sum_iw_i\Cov\big(R_i,\sum_jw_jR_j\big)=\sum_iw_i\Cov(R_i,R_p)$, par linéarité de la covariance.
+\end{demo}
+\textbf{Construire la frontière :} on résout l'un des deux programmes équivalents, puis on fait varier $k^*$ ou $h^*$.
+\[ \max_{w_1,\dots,w_N}\ \sum_iw_i\mu_i\ \text{ s.c. }\sigma_p^2=k^*,\ \sum_iw_i=1\qquad\qquad\min_{w_1,\dots,w_N}\ \sigma_p^2\ \text{ s.c. }\mu_p=h^*,\ \sum_iw_i=1 \]
+Si les VAD sont interdites, on ajoute $w_i\ge0$. Ajouter des titres élargit le choix : la frontière se déplace vers le nord-ouest, ou reste en place. L'investisseur choisit ensuite son point : plus il tolère le risque, plus il va \textbf{en haut à droite}.
+
+%------------------------------------------------------------------
+\bloc{Avec un actif sans risque : la droite d'allocation du capital (DAC)}
+\idee{Prêter ou emprunter à $R_f$ remplace la courbe par une droite. La meilleure est celle qui touche la frontière de Markowitz : elle est tangente en $P^*$.}
+\begin{formule}
+\[ \mu_Q=R_f+\underbrace{\frac{\mu_{P^*}-R_f}{\sigma_{P^*}}}_{\mathclap{\text{ratio de Sharpe de }P^*}}\,\sigma_Q\qquad\text{pour }Q=w_pP^*+(1-w_p)F,\ w_p\ge0 \]
+\end{formule}
+\begin{demo}
+\textbf{Une droite.} $\mu_Q=w_p\mu_{P^*}+(1-w_p)R_f=R_f+w_p(\mu_{P^*}-R_f)$. Comme $F$ a une variance et une covariance nulles, $\sigma_Q^2=w_p^2\sigma_{P^*}^2$, soit $w_p=\sigma_Q/\sigma_{P^*}$. On remplace.\\
+\textbf{La plus raide.} Tout portefeuille risqué $P$ donne une telle droite, de pente $\frac{\mu_P-R_f}{\sigma_P}$. À risque égal, la plus raide offre l'espérance la plus forte. On retient donc le $P$ de \textbf{ratio de Sharpe maximal} : c'est $P^*$, et la droite est tangente à la frontière.
+\end{demo}
+\begin{minipage}[c]{.55\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=6.4cm,xmin=0,xmax=20,ymin=0,ymax=16,xlabel={écart-type $\sigma$ (\pc)},ylabel={$E(R)$ (\pc)},xtick={0,4,...,20},ytick={0,3,6,9,12,15}]
+\addplot[gris,thick,dashed,domain=0:14,samples=2]{1.5+.59494*x};
+\addplot[bleu,thick,variable=\w,domain=0:1,samples=80]({sqrt(\w^2*100+(1-\w)^2*289+2*\w*(1-\w)*51)},{13-7*\w});
+\addplot[vert,line width=1.5pt,domain=0:19,samples=2]{1.5+.72369*x};
+\fill[encre](axis cs:0,1.5) circle(2pt) node[right,xshift=3pt,yshift=-3pt,font=\sffamily\scriptsize]{$F$ : $R_f=1{,}5$\pc};
+\fill[rouge](axis cs:12.02,10.2) circle(2.4pt) node[above left,font=\sffamily\bfseries\scriptsize]{$P^*$};
+\fill[encre](axis cs:9.573,7.195) circle(1.6pt) ;
+\draw[gris,thin](axis cs:9.75,7.15)--(axis cs:11.3,6.9) node[right,inner sep=1.5pt,text=encre,font=\sffamily\scriptsize]{$P_{\min}$};
+\fill[encre](axis cs:10,6) circle(1.6pt) node[below right,font=\sffamily\scriptsize]{BIC};
+\fill[encre](axis cs:17,13) circle(1.6pt) node[below,yshift=-1pt,font=\sffamily\scriptsize]{TOTAL};
+\node[vert,font=\sffamily\scriptsize,rotate=33] at (axis cs:5.4,6.8){prêteurs};
+\node[vert,font=\sffamily\scriptsize,rotate=33] at (axis cs:15.2,13.9){emprunteurs};
+\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Trait gras : DAC par $P^*$. Tirets : droite par $P_{\min}$, moins raide}
+\end{minipage}\hfill
+\begin{minipage}[c]{.43\linewidth}
+\textbf{Trouver $P^*$} ($R_f=1{,}5$\pc) : on calcule le ratio de Sharpe de chaque mélange.\par\smallskip
+{\small\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule Mélange & $\mu_p$ & $\sigma_p$ & Sharpe\\ \midrule
+TOTAL ($w=0$) & 13,0\pc & 17,00\pc & 0,676\\
+$P_4$ ($w=0{,}3$) & 10,9\pc & 13,12\pc & 0,717\\
+\textbf{$P^*=P_5$ ($0{,}4$)} & \textbf{10,2\pc} & \textbf{12,02\pc} & \textbf{0,724}\\
+$P_6$ ($w=0{,}5$) & 9,5\pc & 11,08\pc & 0,722\\
+$P_9$ ($w=0{,}8$) & 7,4\pc & 9,59\pc & 0,616\\
+BIC ($w=1$) & 6,0\pc & 10,00\pc & 0,450\\
+\bottomrule
+\end{tabularx}}\par\smallskip
+\hors{Hors cours} Optimum exact, avec $e_i=\mu_i-R_f$ :
+\[ w=\frac{e_1\sigma_2^2-e_2\sigma_{12}}{e_1\sigma_2^2+e_2\sigma_1^2-(e_1+e_2)\sigma_{12}}=43{,}7\pc \]
+Sharpe $0{,}724$ aussi : la grille suffit.
+\end{minipage}\par\smallskip
+\begin{formule}[title={THÉORÈME DE SÉPARATION EN DEUX FONDS (TOBIN)}]
+En présence d'un actif sans risque, tout portefeuille efficient combine \textbf{deux fonds seulement} : $F$ et $P^*$. La composition de $P^*$ est la même pour tous. L'aversion au risque ne fixe que $w_p$.
+\end{formule}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{$}l<{$}X@{}}
+Prêteur & 0<w_p<1 & une partie dans $F$, le reste dans $P^*$. Cas limites : $w_p=0$ (tout sans risque) et $w_p=1$ (tout en $P^*$)\\
+Emprunteur & w_p>1 & on emprunte à $R_f$ pour investir plus que sa richesse dans $P^*$ : \textbf{levier}, espérance et risque plus élevés
+\end{tabularx}
+\begin{exemple}
+$w_p=0{,}5$ : $\mu_Q=1{,}5+0{,}5\times8{,}7=5{,}85$\pc, $\sigma_Q=6{,}01$\pc. $w_p=1{,}2$ : $\mu_Q=11{,}94$\pc, $\sigma_Q=14{,}43$\pc. Dans les deux cas, le ratio de Sharpe est de $0{,}724$ : \textbf{le levier ne l'améliore pas}.
+\end{exemple}
+\begin{piege}
+$P^*$ n'est \textbf{pas} le portefeuille de variance minimale. Il dépend de $R_f$ et des espérances, $P_{\min}$ non. Si $P^*$ est le portefeuille de marché, la DAC devient la CML (fiche 12).
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Les limites de la diversification}
+\idee{En ajoutant des titres, on dilue les variances, pas les covariances. Le risque commun reste.}
+\begin{formule}
+\[ \sigma_P^2=\frac1N\,\overline\sigma_j^2+\frac{N-1}{N}\,\overline\sigma_{jk}=\underbrace{\ \overline\sigma_{jk}\ }_{\mathclap{\text{systématique}}}\;+\;\underbrace{\frac1N\big(\overline\sigma_j^2-\overline\sigma_{jk}\big)}_{\text{diversifiable}}\;\xrightarrow[N\to\infty]{}\;\overline\sigma_{jk} \]
+\end{formule}
+\begin{demo}
+Portefeuille équipondéré, $w_j=\frac1N$. La double somme contient $N$ variances et $N(N-1)$ covariances :
+\[ \sigma_P^2=\frac{1}{N^2}\sum_{j}\sigma_j^2+\frac{1}{N^2}\sum_j\sum_{k\ne j}\sigma_{jk}=\frac1N\underbrace{\Big[\frac1N\sum_j\sigma_j^2\Big]}_{\mathclap{\text{variance moyenne }\overline\sigma_j^2}}+\frac{N-1}{N}\underbrace{\Big[\frac{1}{N(N-1)}\sum_j\sum_{k\neq j}\sigma_{jk}\Big]}_{\text{covariance moyenne }\overline\sigma_{jk}} \]
+Si la variance moyenne reste bornée, le premier terme tend vers 0 et $\frac{N-1}{N}\to1$ : il reste $\overline\sigma_{jk}$.
+\end{demo}
+\begin{minipage}[c]{.55\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=5cm,xmin=0,xmax=52,ymin=0,ymax=.175,xlabel={nombre de titres $N$},ylabel={variance $\sigma_P^2$},xtick={1,10,20,30,40,50},ytick={0,.04,.08,.12,.16},yticklabel style={/pgf/number format/fixed}]
+\addplot[bleu,very thick,domain=1:50,samples=120]{.04+.12/x};
+\addplot[rouge,thick,dashed,domain=0:50,samples=2]{.04};
+\draw[ocre,{Latex[length=1.6mm]}-{Latex[length=1.6mm]}](axis cs:4,.041)--(axis cs:4,.069);
+\node[ocre,font=\sffamily\scriptsize,anchor=west] at (axis cs:7,.078){risque spécifique, diversifiable};
+\draw[ocre,thin](axis cs:4.2,.057)--(axis cs:7,.075);
+\draw[rouge,{Latex[length=1.6mm]}-{Latex[length=1.6mm]}](axis cs:30,.001)--(axis cs:30,.039);
+\node[rouge,font=\sffamily\scriptsize,anchor=west] at (axis cs:30.6,.02){risque systématique};
+\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Variance moyenne 0,16 et covariance moyenne 0,04}
+\end{minipage}\hfill
+\begin{minipage}[c]{.43\linewidth}
+{\small\begin{tabularx}{\linewidth}{@{}rrrX@{}}
+\toprule $N$ & $\sigma_P^2$ & $\sigma_P$ & risque diversifiable restant\\ \midrule
+1 & 0,1600 & 40,0\pc & 100\pc\\
+10 & 0,0520 & 22,8\pc & 10\pc\\
+20 & 0,0460 & 21,4\pc & 5\pc\\
+100 & 0,0412 & 20,3\pc & 1\pc\\
+$\infty$ & 0,0400 & 20,0\pc & 0\\
+\bottomrule
+\end{tabularx}}\par\smallskip
+Il reste toujours la fraction $\frac1N$ du risque diversifiable. Les premiers titres font l'essentiel du travail.
+\end{minipage}
+\begin{validite}
+Le calcul suppose des poids \textbf{égaux}. Le risque spécifique disparaît seulement si la covariance moyenne ne contient que du risque commun et si aucun titre ne domine le portefeuille. En crise, les corrélations montent souvent : la limite $\overline\sigma_{jk}$ monte avec elles \hors{Hors cours}.
+\end{validite}
+
+%==================================================================
+\partie{QUESTIONS PROBABLES À L'EXAMEN · hypothèse : épreuve exigeante}
+
+\begin{examen}{BIC et TOTAL du cours, mais avec $\rho_{12}=-1$. Montrez qu'il existe un portefeuille sans risque, donnez sa composition et sa rentabilité. Le taux sans risque est de 1,5\pc : qu'en déduisez-vous ?}
+$\sigma_p=|w(\sigma_1+\sigma_2)-\sigma_2|=0$ pour $w=\frac{17}{10+17}=63{,}0$\pc{} de BIC et 37,0\pc{} de TOTAL. Aucune VAD n'est nécessaire. Rentabilité : $0{,}630\times6+0{,}370\times13=8{,}59$\pc.\\
+Deux actifs sans risque rapportent 8,59\pc{} et 1,5\pc : c'est une \textbf{opportunité d'arbitrage}. On emprunte à 1,5\pc{} et on achète le mélange : gain certain de 7,09\pc, sans mise. À l'équilibre, ces cinq données ($\mu$, $\sigma$, $R_f$) ne peuvent donc pas coexister avec $\rho_{12}=-1$.
+\end{examen}
+
+\begin{examen}{« Le portefeuille le moins risqué, c'est 100\pc{} du titre le moins risqué. » À quelle condition sur la corrélation est-ce vrai, sans VAD ? Appliquez avec $\rho_{12}=0{,}3$, puis $0{,}8$.}
+Titre 1 le moins risqué ($\sigma_1<\sigma_2$). $w^*\ge1\iff\sigma_2^2-\sigma_{12}\ge\sigma_1^2+\sigma_2^2-2\sigma_{12}\iff\sigma_{12}\ge\sigma_1^2\iff\boxed{\rho_{12}\ge\frac{\sigma_1}{\sigma_2}}$.\\
+Ici, le seuil est $\frac{10}{17}=0{,}588$. Avec $\rho_{12}=0{,}3$ : \textbf{faux}, 17,1\pc{} de TOTAL font descendre le risque de 10\pc{} à 9,57\pc. Avec $\rho_{12}=0{,}8$ : \textbf{vrai sans VAD}, car $w^*=130{,}8$\pc. Avec VAD, on vendrait 30,8\pc{} de TOTAL pour atteindre 9,43\pc.\\
+\textbf{Ce qui fait la différence :} ajouter un titre \emph{plus risqué} peut réduire le risque, mais $\rho_{12}<1$ ne suffit pas.
+\end{examen}
+
+\begin{examen}{Un client veut une rentabilité espérée de 8\pc. Comparez sa meilleure solution sans actif sans risque, puis avec ($R_f=1{,}5$\pc, $P^*=P_5$).}
+\textbf{Sans $F$ :} $6w+13(1-w)=8$ donne $w=71{,}4$\pc{} de BIC, et $\sigma_p=9{,}77$\pc.\\
+\textbf{Avec $F$ :} $w_p=\frac{8-1{,}5}{10{,}2-1{,}5}=74{,}7$\pc{} dans $P^*$, soit 29,9\pc{} de BIC, 44,8\pc{} de TOTAL et 25,3\pc{} sans risque. $\sigma_Q=0{,}747\times12{,}02=8{,}98$\pc.\\
+Même espérance, risque plus faible de 0,79 point : la DAC \textbf{domine} la frontière de Markowitz partout, sauf en $P^*$ où elles se touchent.
+\end{examen}
+
+\begin{examen}{Un conseiller propose surtout des BIC aux clients prudents et surtout des TOTAL aux clients audacieux. Un actif sans risque est disponible. Critiquez.}
+Il contredit la \textbf{séparation}. La poche risquée doit être identique pour tous : 40\pc{} de BIC, 60\pc{} de TOTAL. La prudence se règle par $w_p$, pas par la composition de $P^*$.\\
+Preuve chiffrée : un client prudent à 100\pc{} en BIC a 6\pc{} pour $\sigma=10$\pc. Avec $w_p=\frac{10}{12{,}02}=83{,}2$\pc, il obtient $1{,}5+0{,}724\times10=8{,}74$\pc{} pour le même risque.\\
+\textbf{Limites du théorème :} mêmes anticipations pour tous, prêt et emprunt au même taux, critère E-V. Sans actif sans risque, le conseiller aurait raison de faire varier la composition.
+\end{examen}
+
+\begin{examen}{Combien de titres équipondérés faut-il pour éliminer 95\pc{} du risque diversifiable ? Trente titres de même variance peuvent-ils avoir deux à deux une corrélation de $-0{,}1$ ?}
+Risque diversifiable restant : $\frac1N(\overline\sigma_j^2-\overline\sigma_{jk})$, soit une fraction $\frac1N$ de celui d'un titre seul. $\frac1N\le5$\pc{} donne \textbf{$N=20$}, quelles que soient les données.\\
+Une variance est positive ou nulle : $\sigma_P^2=\frac{\sigma^2}{N}\big[1+(N-1)\rho\big]\ge0$ impose $\rho\ge-\frac{1}{N-1}$. Pour $N=30$ : $\rho\ge-3{,}4$\pc. \textbf{C'est impossible} avec $-10$\pc. Des corrélations toutes nettement négatives n'existent pas dans un grand marché : la diversification a une limite.
+\end{examen}
+
+\begin{examen}{Dans $P_5$, BIC pèse 40\pc{} du portefeuille. Porte-t-il 40\pc{} du risque ?}
+Contribution : $w_1\Cov(R_1,R_p)=0{,}4\,(0{,}4\times0{,}01+0{,}6\times0{,}0051)=0{,}00282$. Pour TOTAL : $0{,}6\,(0{,}6\times0{,}0289+0{,}4\times0{,}0051)=0{,}01163$. Somme : $0{,}01445=\sigma_p^2$, ce qui valide le calcul.\\
+BIC porte \textbf{19,5\pc} du risque, TOTAL 80,5\pc. Le poids en argent n'est pas le poids en risque. C'est la covariance avec le portefeuille qui compte : cette idée mène au bêta (fiche 12).
+\end{examen}
+
+\begin{examen}{Vrai ou faux, en justifiant : (a) avec $\rho_{12}=0$, la diversification est sans effet ; (b) si l'on ajoute un titre à l'univers, la frontière efficiente peut reculer ; (c) emprunter pour investir augmente le ratio de Sharpe.}
+\textbf{(a) Faux.} Le mélange 50/50 a un écart-type de 9,86\pc, contre 13,5\pc{} en moyenne. Il y a un gain dès que $\rho_{12}<1$.\\
+\textbf{(b) Faux.} Les anciens portefeuilles restent possibles (poids nul sur le nouveau titre). Au pire, la frontière ne bouge pas.\\
+\textbf{(c) Faux.} $\frac{\mu_Q-R_f}{\sigma_Q}=\frac{w_p(\mu_{P^*}-R_f)}{w_p\sigma_{P^*}}$ : $w_p$ se simplifie. Le levier déplace sur la DAC, il ne change pas sa pente.
+\end{examen}
+
+\begin{examen}{Exercice complet. Titre 1 : $\mu_1=8$\pc, $\sigma_1=12$\pc. Titre 2 : $\mu_2=14$\pc, $\sigma_2=24$\pc. $\rho_{12}=0{,}25$, $R_f=2$\pc. (a) Portefeuille de variance minimale. (b) Montrez que $P^*$, formé de $\frac23$ de titre 1 et $\frac13$ de titre 2, a un meilleur ratio de Sharpe que chaque titre. (c) Un client vise 14\pc : titre 2 seul, ou $P^*$ avec levier ? (d) Un autre tolère $\sigma=8$\pc : que lui proposer ?}
+\textbf{(a)} $\sigma_{12}=0{,}25\times0{,}12\times0{,}24=0{,}0072$. $w^*=\frac{0{,}0576-0{,}0072}{0{,}0144+0{,}0576-0{,}0144}=\frac{0{,}0504}{0{,}0576}=87{,}5$\pc. $\mu=8{,}75$\pc, $\sigma_{\min}=11{,}62$\pc, moins que le titre 1 seul, car $\rho_{12}=0{,}25<\frac{12}{24}$.\\
+\textbf{(b)} $\mu_{P^*}=10$\pc{} ; $\sigma_{P^*}^2=\frac49\times0{,}0144+\frac19\times0{,}0576+\frac49\times0{,}0072=0{,}016$, soit $\sigma_{P^*}=12{,}65$\pc. Sharpe : $\frac{8}{12{,}65}=0{,}632$, contre $\frac{6}{12}=\frac{12}{24}=0{,}5$ pour chacun des titres.\\
+\textbf{(c)} $w_p=\frac{14-2}{10-2}=1{,}5$ : le client emprunte 50\pc{} de sa richesse. $\sigma_Q=1{,}5\times12{,}65=18{,}97$\pc, contre 24\pc{} pour le titre 2 seul. \textbf{Même espérance, 5 points de risque en moins.}\\
+\textbf{(d)} Aucun mélange des deux titres ne descend sous 11,62\pc. Avec $F$ : $w_p=\frac{8}{12{,}65}=63{,}2$\pc{} dans $P^*$ et 36,8\pc{} sans risque. $\mu_Q=2+0{,}632\times8=7{,}06$\pc.\\
+\textbf{Vérifier que $P^*$ est bien le portefeuille tangent :} le rapport $\frac{\mu_i-R_f}{\Cov(R_i,R_{P^*})}$ doit être le même pour les deux titres. Ici $\frac{0{,}06}{0{,}012}=\frac{0{,}12}{0{,}024}=5$. \hors{Critère hors cours, utile comme contrôle}
+\end{examen}
+
+\begin{controle}[title={AVANT DE RENDRE SA COPIE}]
+$\sigma_p$ entre 0 et $w\sigma_1+(1-w)\sigma_2$ pour $0\le w\le1$ \;·\; ne pas oublier le « 2 » de $2w(1-w)\sigma_{12}$ \;·\; prendre la racine de la variance \;·\; $w^*$ est le poids du titre 1 : $\sigma_2^2$ est au numérateur \;·\; $N(N-1)$ covariances \;·\; axes nommés : $\sigma$ en abscisse, $E(R)$ en ordonnée.
+\end{controle}
+\end{document}

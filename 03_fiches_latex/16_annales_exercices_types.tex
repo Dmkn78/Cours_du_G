@@ -1,0 +1,329 @@
+\documentclass[10pt]{article}
+\usepackage{fiche}
+\newcommand{\enonce}[1]{\etiquette{gris}{ÉNONCÉ}#1\par}
+% \coupure : autorise un saut de page a l'interieur d'un bloc (memes ressorts que \needspace)
+\newcommand{\coupure}{\par\vskip 0pt plus 6\baselineskip\penalty-100\vskip 0pt plus -6\baselineskip}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\begin{document}
+\fiche{16}{Annales et exercices types}{L'examen du 5 janvier 2026 question par question, puis les 17 exercices de TD classés par méthode}{Mathématiques financières}
+
+\begin{formule}[title={L'ESSENTIEL : CINQ OUTILS POUR PRESQUE TOUS LES CALCULS}]\aere
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries}l>{$\displaystyle}l<{$}L@{}}
+Équivalence & \sum\text{flux reçus actualisés}=\sum\text{flux versés actualisés} & tout ramener à \textbf{une seule} date\\
+Annuités constantes & C=A\,\frac{1-(1+i)^{-n}}{i} & on isole $C$, $A$ ou $n$\\
+Tableau d'emprunt & A_k=\text{capital remboursé}_k+i\times\text{capital restant dû}_{k} & capital dû en \textbf{début} d'année\\
+Taux annuels variables & \frac{1}{(1+r_1)(1+r_2)\cdots(1+r_k)} & on \textbf{enchaîne} les taux annuels\\
+Revente d'un titre & W_m=\text{coupons capitalisés jusqu'en }m+P_m & richesse à la date de revente $m$
+\end{tabularx}
+\end{formule}
+
+%==================================================================
+\partie{PARTIE A · L'EXAMEN DU 5 JANVIER 2026, QUESTION PAR QUESTION}
+
+Ce sujet est l'exemple réel \textbf{le plus récent} du format. Ce n'est \textbf{pas un pronostic} : il montre le type et le niveau des questions, pas ce qui tombera. Il compte cinq questions ; ni barème ni durée n'y figurent.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{\raggedright\arraybackslash}p{47mm}L>{\raggedright\arraybackslash}p{33mm}@{}}
+\toprule
+ & \textbf{Thème} & \textbf{Ce qui est vraiment testé} & \textbf{Où réviser}\\ \midrule
+I & VAN avec flux réinvestis & ramener des flux à une date unique ; hausse \emph{relative} d'un taux & fiche 15 (VAN globale)\\
+II & Durée d'un prêt à annuités constantes & isoler $n$ avec un logarithme ; interpréter un $n$ non entier & TD 8, fiche 15\\
+III & Emprunt avec différé, taux inconnu & construire le tableau d'amortissement & TD 9, fiche 15\\
+IV & Revente d'une obligation, deux scénarios & réinvestissement \emph{et} réalisation ; quel taux s'applique à quelle date & fiche 04\\
+V & Convexité & définir, puis \emph{justifier} l'usage & fiche 05\\
+\bottomrule
+\end{tabularx}\end{center}
+La question III part des mêmes données que l'exercice 9 du TD (600\,000~€, 4 annuités), avec un différé et deux taux en plus. La question II reprend la méthode de l'exercice 8. \textbf{Travailler les TD prépare donc directement à ce format.}
+
+\renewcommand{\thequestion}{\Roman{question}}
+%------------------------------------------------------------------
+\bloc{Question I : VAN avec réinvestissement à taux progressifs}
+\idee{Un flux réinvesti n'est touché qu'à la fin de l'année 4. On capitalise tout jusque-là, puis on actualise \textbf{une seule fois}, sur 4 ans.}
+\begin{examen}{Un investissement de coût initial $I$ verse $F_1,F_2,F_3,F_4$ (années 1 à 4). Le taux d'actualisation d'échéance 1 an est $i_1$ ; à partir de la 2\textsuperscript{e} année, il augmente chaque année de $x$\pc{} par rapport à celui de l'année précédente. Le taux de réinvestissement du flux de l'année 1 est $r_1$ ; à partir de la 2\textsuperscript{e} année, il augmente chaque année de $y$\pc{} par rapport au précédent. Donner la formule de la VAN.}
+\begin{enumerate}
+\item \textbf{Taux} ($x$ et $y$ en décimal ; hausses relatives) : $i_4=i_1(1+x)^3$, $r_2=r_1(1+y)$, $r_3=r_1(1+y)^2$.
+\item \textbf{Capitaliser jusqu'en 4} : $F_1$ pendant 3 ans à $r_1$, $F_2$ pendant 2 ans à $r_2$, $F_3$ pendant 1 an à $r_3$ ; $F_4$ n'est pas réinvesti.
+\item \textbf{Actualiser} ce total sur 4 ans au taux d'échéance 4 ans, puis retrancher $I$ :
+\end{enumerate}
+\[ \mathit{VAN}=\frac{F_1(1+r_1)^3+F_2\big(1+r_1(1+y)\big)^2+F_3\big(1+r_1(1+y)^2\big)+F_4}{\big(1+i_1(1+x)^3\big)^4}-I \]
+\textbf{Contrôle à écrire :} si $x=y=0$ et $r_1=i_1$, on retrouve la VAN ordinaire $\sum F_k(1+i_1)^{-k}-I$.
+\end{examen}
+\coupure
+\schema{On monte à la date 4 par le taux de réinvestissement, puis on redescend à la date 0 par le taux d'actualisation à 4 ans.}{%
+\begin{tikzpicture}[x=2.9cm,y=1cm,font=\sffamily\footnotesize]
+\draw[fleche] (-.15,0)--(4.45,0) node[right]{années};
+\foreach \t/\l in {0/{$-I$},1/{$F_1$},2/{$F_2$},3/{$F_3$},4/{$F_4$}}{\draw[gris] (\t,.07)--(\t,-.07);\node[below=1mm,fill=white,inner sep=1pt] at (\t,-.02){\t};\node[anchor=south west,inner sep=2pt,font=\footnotesize] at (\t,.03){\l};}
+\draw[-{Latex[length=2mm]},bleu,line width=.8pt] (1,.5) to[out=62,in=128] node[pos=.36,above=1pt]{$\times(1+r_1)^3$} (3.98,.62);
+\draw[-{Latex[length=2mm]},bleu,line width=.8pt] (2,.5) to[out=50,in=145] node[pos=.4,below=1pt]{$\times(1+r_2)^2$} (3.93,.54);
+\draw[-{Latex[length=2mm]},bleu,line width=.8pt] (3,.42) to[out=20,in=165] node[pos=.52,below=.5pt]{$\times(1+r_3)$} (3.88,.44);
+\draw[-{Latex[length=2mm]},rouge,line width=.8pt] (4,-.48) to[out=205,in=-25] node[midway,below=1pt]{$\div(1+i_4)^4$, une seule fois, sur le total} (0,-.48);
+\end{tikzpicture}}
+\begin{piege}
+Écrire $F_1(1+i_1)^{-1}(1+r_1)^3+F_2(1+i_2)^{-2}(1+r_2)^2+\dots$ : on actualise $F_1$ sur 1 an alors qu'il est touché en 4. La VAN est \textbf{surestimée}. Avec $I=1000$, flux $200, 300, 300, 400$, $i_1=5$\pc, $x=10$\pc, $r_1=3$\pc, $y=10$\pc : formule juste $\mathbf{-34{,}32}$ (rejet) ; formule fausse $+65{,}54$ (accepté). L'erreur \textbf{inverse la décision}.
+\end{piege}
+\begin{validite}[title={CONVENTION À ÉCRIRE SUR LA COPIE}]
+Le corrigé lit $i_4$ comme un \textbf{taux d'échéance 4 ans}, appliqué aux 4 années, et $r_1$ comme un taux \textbf{bloqué} pendant tout le placement. Si l'on lisait des taux annuels successifs, comme à la question IV, le dénominateur serait $(1+i_1)(1+i_2)(1+i_3)(1+i_4)$.
+\end{validite}
+\begin{source}
+Corrigé, p. 1 : le flux $F_3$ est dit réinvesti « pendant deux ans ». Lire \textbf{un an} (de la fin de l'année 3 à la fin de l'année 4). La formule finale du corrigé est juste.
+\end{source}
+\coupure
+\begin{exemple}[title={VARIANTE PLUS DURE}]
+\textbf{Données chiffrées du piège ci-dessus. (a) Quel taux d'actualisation unique annule la VAN ? Comparer au TRI, 6,96\pc. (b) Avec $i_1=5$\pc, jusqu'à quelle hausse annuelle $x$ le projet reste-t-il acceptable ?}\\
+(a) Valeur acquise en 4 : $200\times1{,}03^3+300\times1{,}033^2+300\times1{,}0363+400=1249{,}56$. Donc $i=\left(\frac{1249{,}56}{1000}\right)^{1/4}-1=\mathbf{5{,}73}$\pc. C'est le TRI \emph{global}. Il est inférieur au TRI parce que les flux sont replacés à environ 3\pc, moins que 6,96\pc.\\
+(b) Il faut $i_4=0{,}05(1+x)^3\le0{,}0573$, soit $x\le\left(\frac{0{,}05728}{0{,}05}\right)^{1/3}-1=\mathbf{4{,}63}$\pc{} par an.
+\end{exemple}
+
+%------------------------------------------------------------------
+\bloc{Question II : la durée d'un prêt à annuités constantes}
+\idee{La capacité de remboursement fixe $A$. On retourne la formule de l'annuité pour isoler $n$.}
+\begin{examen}{Un particulier emprunte 100\,000~€ au taux fixe de 4,5\pc. Quelle est l'échéance d'un prêt à annuités constantes correspondant à une capacité de remboursement de 12\,000~€ par an ?}
+\[ C=A\,\frac{1-(1+i)^{-n}}{i}\iff(1+i)^{-n}=1-\frac{iC}{A}\iff n=-\frac{\ln\left(1-\frac{iC}{A}\right)}{\ln(1+i)}=-\frac{\ln(0{,}625)}{\ln(1{,}045)}=\mathbf{10{,}68}\text{ années} \]
+\textbf{Condition d'existence :} $A>iC=4\,500$~€. Sinon l'annuité couvre au mieux les intérêts, et le capital n'est jamais remboursé.\\
+\textbf{Interprétation} (ce qui fait la différence, le corrigé s'arrête à 10,6778) : $n$ n'est pas entier. Deux contrats possibles : 10 annuités de 12\,000~€ puis une 11\textsuperscript{e} de $8\,191{,}16$~€ ; ou 11 annuités constantes de $11\,724{,}82$~€.
+\end{examen}
+\begin{piege}
+Arrondir à 10 ans : l'annuité monterait à $12\,637{,}88$~€, \textbf{au-dessus} de la capacité. Ici on arrondit à l'entier \textbf{supérieur}. Autres fautes : oublier le signe « moins » ($n<0$), ou lire 10,68 comme un nombre de mois.
+\end{piege}
+\coupure
+\begin{exemple}[title={VARIANTE PLUS DURE}]
+\textbf{L'annuité part de $A_1=12\,000$~€ et augmente de $g=2$\pc{} par an. Durée ? Et si $g=i$ ?}\\
+$C=\sum_{k=1}^{n}\frac{A_1(1+g)^{k-1}}{(1+i)^k}=\frac{A_1}{i-g}\left[1-\left(\frac{1+g}{1+i}\right)^n\right]$, donc $n=\dfrac{\ln\left(1-\frac{C(i-g)}{A_1}\right)}{\ln\frac{1+g}{1+i}}=\mathbf{9{,}65}$ : 10 annuités, dont une dernière de $9\,330$~€.\\
+Si $g=i$, elle devient $\frac00$. On revient à la somme : chaque terme vaut $\frac{A_1}{1+i}$, donc $n=\frac{C(1+i)}{A_1}=8{,}71$, soit 9 annuités.
+\end{exemple}
+
+%------------------------------------------------------------------
+\bloc{Question III : emprunt avec différé, taux à trouver}
+\idee{Remplir le tableau avec l'inconnue $i_2$, sommer la dernière colonne, résoudre une équation du premier degré.}
+\begin{examen}{Un emprunt de 600\,000~€ est remboursable en 4 annuités. Le taux $i_1$ des deux premières échéances est de 5\pc. Le capital est remboursé par tranches égales avec un différé de 2 ans. Déterminer le taux $i_2$ des deux dernières échéances, sachant que la somme des 4 annuités vaut 800\,000~€.}
+\par\hfill\begin{tabular}{@{}crrrr@{}}
+\toprule
+Année & Capital dû (début) & Capital remboursé & Intérêts & Annuité\\ \midrule
+1 & 600\,000 & 0 & 30\,000 & 30\,000\\
+2 & 600\,000 & 0 & 30\,000 & 30\,000\\
+3 & 600\,000 & 300\,000 & $600\,000\,i_2$ & $300\,000+600\,000\,i_2$\\
+4 & 300\,000 & 300\,000 & $300\,000\,i_2$ & $300\,000+300\,000\,i_2$\\
+\bottomrule
+\end{tabular}\hfill\null\par\smallskip
+$660\,000+900\,000\,i_2=800\,000\iff i_2=\frac{140\,000}{900\,000}=\mathbf{15{,}56}$\pc. D'où $A_3=393\,333$~€ et $A_4=346\,667$~€.
+\end{examen}
+\begin{piege}
+\textbf{(1)} Différé ne veut pas dire « rien à payer » : les intérêts courent dès l'année 1. \textbf{(2)} Les tranches sont de $\frac{600\,000}{2}$ et non $\frac{600\,000}{4}$ : il ne reste que deux années. \textbf{(3)} En année 4, les intérêts portent sur 300\,000~€, pas sur 600\,000~€.
+\end{piege}
+\begin{source}
+Corrigé, p. 3 : $i_2\approx15{,}55$\pc{} est une troncature ; l'arrondi est \textbf{15,56\pc}. L'énoncé recopié dans le corrigé (p. 2) oublie « par tranches égales », pourtant indispensable.
+\end{source}
+\coupure
+\begin{exemple}[title={VARIANTE PLUS DURE}]
+\textbf{(a) Quel taux unique, sur les 4 ans, donnerait la même somme d'annuités ? (b) Quel est le taux actuariel de l'emprunt de l'examen ? (c) Pourquoi diffèrent-ils ?}\\
+(a) $i\,(600+600+600+300)=200\Rightarrow i=\frac{200}{2100}=\mathbf{9{,}52}$\pc.\quad
+(b) $600\,000=\frac{30\,000}{1+t}+\frac{30\,000}{(1+t)^2}+\frac{393\,333}{(1+t)^3}+\frac{346\,667}{(1+t)^4}\Rightarrow t=\mathbf{9{,}12}$\pc.\\
+(c) La somme des annuités ignore les dates. Dans l'emprunt de l'examen, les intérêts sont payés \textbf{plus tard} ; à somme égale, il coûte donc moins cher. Le taux actuariel, lui, tient compte des dates : c'est lui qu'il faut comparer.
+\end{exemple}
+
+%------------------------------------------------------------------
+\bloc{Question IV : revendre une obligation, quel scénario préférer ?}
+\idee{La richesse à la revente a deux morceaux : les coupons replacés (taux \textbf{passés}) et le prix de revente (taux \textbf{futurs}).}
+\begin{examen}{Obligation de nominal 1000, émise et remboursée sans prime, 6 ans, coupon annuel 60. Taux annuels, scénario 1 : 4\pc, 5\pc, 6,5\pc, 5,5\pc, 4,5\pc, 3\pc{} (années 1 à 6) ; scénario 2 : 5\pc{} chaque année. L'acheteur revend à la fin de la 3\textsuperscript{e} année, juste après le 3\textsuperscript{e} coupon. Quel scénario lui est le plus favorable ? (Taux d'actualisation $=$ taux de capitalisation.)}
+\[ P_3=\frac{60}{1+r_4}+\frac{60}{(1+r_4)(1+r_5)}+\frac{1060}{(1+r_4)(1+r_5)(1+r_6)}\qquad W_3=60(1+r_2)(1+r_3)+60(1+r_3)+60+P_3 \]
+\begin{tabularx}{\linewidth}{@{}Xrrrrrr@{}}
+\toprule
+ & Coupon 1 & Coupon 2 & Coupon 3 & Revente $P_3$ & \textbf{Richesse} $W_3$ & Rendement $r^*$\\ \midrule
+Scénario 1 & 67,10 & 63,90 & 60,00 & 1044,76 & \textbf{1235,76} & 7,31\pc\\
+Scénario 2 & 66,15 & 63,00 & 60,00 & 1027,23 & \textbf{1216,38} & 6,75\pc\\
+\bottomrule
+\end{tabularx}\par\smallskip
+\textbf{Scénario 1}, avec 19,38 de plus. Les deux effets vont dans le même sens : $r_3=6{,}5\pc>5\pc$ améliore les coupons replacés ($+1{,}85$), et les taux des années 4 à 6, en moyenne 4,33\pc, relèvent le prix de revente ($+17{,}53$).\\
+\textbf{Ce qui fait la différence :} dire que le titre est acheté \textbf{1000 dans les deux cas} (aucune prime à l'émission), ce qui autorise à comparer les seules richesses ; puis donner $r^*$, défini par $1000(1+r^*)^3=W_3$.
+\end{examen}
+\coupure
+\begin{piege}
+\textbf{(1)} Utiliser $r_1$ : le premier coupon tombe à la \emph{fin} de l'année 1, donc $r_1=4$\pc{} ne sert à rien. \textbf{(2)} Actualiser par $(1+r_5)^2$ et $(1+r_6)^3$ : on trouverait $P_3=1081{,}87$ au lieu de $1044{,}76$. \textbf{(3)} Comparer seulement les prix de revente : la conclusion est juste ici, mais le raisonnement est incomplet.
+\end{piege}
+\coupure
+\begin{exemple}[title={VARIANTE PLUS DURE}]
+\textbf{L'acheteur conserve finalement le titre jusqu'à l'échéance. La conclusion change-t-elle ? Répondre sans refaire tout le calcul.}\\
+Multiplier $P_3$ par $(1+r_4)(1+r_5)(1+r_6)$ redonne exactement les flux des années 4 à 6 capitalisés jusqu'en 6. Donc $W_6=W_3(1+r_4)(1+r_5)(1+r_6)$.\\
+Scénario 1 : $1235{,}76\times1{,}055\times1{,}045\times1{,}03=1403{,}27$. Scénario 2 : $1216{,}38\times1{,}05^3=\mathbf{1408{,}11}$. \textbf{Oui, elle s'inverse.} Sans revente, le risque de réalisation disparaît ; il ne reste que le réinvestissement, pénalisé par les taux bas des années 4 à 6.
+\end{exemple}
+
+%------------------------------------------------------------------
+\bloc{Question V : la convexité}
+\idee{Question de cours en deux temps : \textbf{définir}, puis \textbf{justifier}. Le corrigé renvoie au cours ; la réponse complète est dans la fiche 05.}
+\begin{examen}{Qu'est-ce que la convexité d'une obligation ? Pourquoi mesure-t-on la convexité d'un titre obligataire ?}
+\textbf{Définition.} La convexité mesure la courbure du prix $P(i)$ en fonction du taux. Dans ce cours :
+\[ G=\frac{\sum_{k=1}^{n}k(k+1)\,C_k(1+i)^{-k}}{\sum_{k=1}^{n}C_k(1+i)^{-k}}=(1+i)^2\,\frac{P''(i)}{P(i)}>0\qquad(C_n\text{ inclut le remboursement}) \]
+\textbf{Pourquoi.} (1) La duration remplace la courbe par sa tangente : c'est un développement de Taylor à l'ordre 1, valable pour de \emph{petites} variations. La convexité ajoute l'ordre 2 :
+$\frac{\Delta P}{P}\approx-\frac{D}{1+i}\Delta i+\frac{G}{2(1+i)^2}(\Delta i)^2$.
+(2) Ce terme est toujours positif : à variation de taux égale, le porteur gagne plus à la baisse qu'il ne perd à la hausse. (3) À prix, taux et duration égaux, et pour un déplacement parallèle de la courbe, on préfère donc le titre le plus convexe.\\
+\textbf{À joindre :} la courbe, sa tangente, et un exemple chiffré.
+\end{examen}
+\coupure
+\begin{exemple}[title={VARIANTE PLUS DURE}]
+\textbf{Titre de la question IV, taux de 5\pc{} partout. Le taux passe à 6\pc. Estimer le prix avec la duration, puis avec la convexité, et contrôler sans calcul.}\\
+$P=1050{,}76$ ; $D=5{,}234$ ; $G=34{,}91$. Ordre 1 : $998{,}38$. Ordre 2 : $1000{,}04$. \textbf{Contrôle immédiat :} à 6\pc, le taux égale le coupon, donc le prix exact est 1000 (exercice 13). L'erreur passe de $-1{,}62$ à $+0{,}04$.
+\end{exemple}
+
+%==================================================================
+\partie{PARTIE B · LES 17 EXERCICES DE TD, CLASSÉS PAR MÉTHODE}
+Les exercices littéraux sont accompagnés d'une application chiffrée (en gris) pour vérifier votre propre calcul.
+
+%------------------------------------------------------------------
+\bloc{Équivalence de flux : exercices 1, 2, 3, 4 et 10}
+\idee{Une équation d'équivalence, une date de référence, une inconnue. Exposant positif si le flux est \textbf{passé}, négatif s'il est \textbf{futur}.}
+{\small\setlength{\extrarowheight}{3pt}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{bleu}}l>{\raggedright\arraybackslash}p{56mm}L@{}}
+\toprule
+ & \textbf{Énoncé} & \textbf{Clé et résultat}\\ \midrule
+1 & Flux : $-100$ (1/4/2023), $+30$ (31/5/2023), $-15$ (1/2/2024), $+90$ (31/3/2025), $+40$ (1/1/2026). Valeur au 1/1/2024 ? En déduire la valeur au 1/3/2026. &
+$V_{1/1/24}=-100(1{+}i)^{\frac{9}{12}}+30(1{+}i)^{\frac{7}{12}}-15(1{+}i)^{-\frac{1}{12}}+90(1{+}i)^{-\frac{15}{12}}+40(1{+}i)^{-2}$\newline
+$V_{1/3/26}=V_{1/1/24}\,(1+i)^{2+\frac{2}{12}}$ : changer de date, c'est \textbf{multiplier}. \mbox{\textcolor{gris}{(5\pc{} : 33,16 et 36,85)}}\\
+2 & Emprunt de 10\,000~€ à 6\pc, 4 annuités : 1500 ; 3000 ; $x$ ; 3000. Trouver $x$. &
+$10\,000=\frac{1500}{1{,}06}+\frac{3000}{1{,}06^2}+\frac{x}{1{,}06^3}+\frac{3000}{1{,}06^4}\Rightarrow x=\mathbf{4\,214{,}57}$~€\\
+3 & Dette $X$ soldée par deux versements égaux $Y$, dans 4 et 5 ans. &
+$X=\frac{Y}{(1+i)^4}+\frac{Y}{(1+i)^5}\Rightarrow Y=\dfrac{X(1+i)^4}{1+\frac{1}{1+i}}=\frac{X(1+i)^5}{2+i}$ \textcolor{gris}{($X=10\,000$, 5\pc{} : 6\,225,76)}\\
+4 & Capital $C$ remboursé en 10 annuités : 2 de $Y$, puis 4 de $2Y$, puis 4 de $3Y$. &
+Trois blocs d'annuités constantes ; le 2\textsuperscript{e} est ramené de 2 ans, le 3\textsuperscript{e} de 6 ans :\newline
+$Y=C\Big/\Big[\frac{1-(1+i)^{-2}}{i}+\frac{2}{(1+i)^2}\frac{1-(1+i)^{-4}}{i}+\frac{3}{(1+i)^6}\frac{1-(1+i)^{-4}}{i}\Big]$ \mbox{\textcolor{gris}{($C=100\,000$, 5\pc{} : 6\,161,39)}}\\
+10 & 10~M€ au taux $i$, 5 annuités : $a,\ x,\ a,\ b,\ x$. Trouver $x$. &
+$x=\dfrac{(1+i)^5}{(1+i)^3+1}\left(10^7-\frac{a}{1+i}-\frac{a}{(1+i)^3}-\frac{b}{(1+i)^4}\right)$ \textcolor{gris}{($a=2$~M€, $b=3$~M€, 5\pc{} : 2,307~M€)}\\
+\bottomrule
+\end{tabularx}}
+\coupure
+\begin{demo}[title={DÉMONSTRATION · EXERCICE 4}]
+$C=\sum_{k=1}^{2}\frac{Y}{(1+i)^k}+\sum_{k=3}^{6}\frac{2Y}{(1+i)^k}+\sum_{k=7}^{10}\frac{3Y}{(1+i)^k}$. On met en facteur $\frac{1}{(1+i)^2}$ dans la 2\textsuperscript{e} somme et $\frac{1}{(1+i)^6}$ dans la 3\textsuperscript{e} : chacune devient une somme de 4 termes qui commence à $k=1$, égale à $\frac{1-(1+i)^{-4}}{i}$. On isole $Y$.
+\end{demo}
+\coupure
+\begin{source}
+\textbf{Exercice 2}, corrigé p. 2 : « $x=5000$ (à vérifier) » est \textbf{faux}. Avec 5000, la valeur actuelle des annuités serait $10\,659{,}46$~€ et non $10\,000$~€.\\
+\textbf{Exercice 1, question subsidiaire}, corrigé p. 1 : « pour quel $i$ la valeur au 1/1/2026 dépasse-t-elle 50 ? ». Le corrigé \emph{élève} la valeur de 2024 à la puissance $2+\frac{2}{12}$ ; il faut la \emph{multiplier} par $(1+i)^2$ (l'exposant $2+\frac2{12}$ correspond au 1/3/2026). Une fois l'inéquation corrigée, \textbf{aucun taux positif ou nul ne convient} : à $i=0$ la valeur est 45, la somme des flux, puis elle décroît.\\
+\emph{Preuve.} Pour $u=1+i\ge1$ : $V(u)=-100u^{11/4}+30u^{31/12}-15u^{23/12}+90u^{3/4}+40$ ; $V'(u)\le(-275+77{,}5+67{,}5)\,u^{7/4}<0$.
+\end{source}
+
+%------------------------------------------------------------------
+\bloc{Annuités constantes et tableau d'emprunt : exercices 6, 7, 8 et 9}
+\idee{Une seule formule, quatre inconnues possibles : la mensualité (6), le capital (7), la durée (8), le taux (9, par le tableau).}
+{\small\setlength{\extrarowheight}{3pt}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{bleu}}l>{\raggedright\arraybackslash}p{56mm}L@{}}
+\toprule
+ & \textbf{Énoncé} & \textbf{Clé et résultat}\\ \midrule
+6 & Prêt $C$, 9 mensualités constantes $m$ ; taux annuels $j_1$ (3 mois), $j_2$ (2 mois), $j_3$ (4 mois). &
+Taux mensuels $i_k=\frac{j_k}{12}$, puis \textbf{cumuler} les actualisations :\newline
+$m=C\Big/\Big[\frac{1-(1+i_1)^{-3}}{i_1}+\frac{1-(1+i_2)^{-2}}{i_2(1+i_1)^3}+\frac{1-(1+i_3)^{-4}}{i_3(1+i_1)^3(1+i_2)^2}\Big]$\newline
+\textcolor{gris}{($C=9000$ ; 6, 9 et 12\pc{} : 1\,033,82. Sans cumuler : 1\,016,96, faux.)}\\
+7 & Capacité annuelle $A$, durée $n$. Le taux est négocié de $i_1$ à $i_2<i_1$. (1) Capital supplémentaire ? (2) $A=10\,000$, $n=6$, $i_1=7$\pc{} : quel $i_2$ pour au moins 2000~€ ? &
+(1) $C_2-C_1=A\Big(\frac{1-(1+i_2)^{-n}}{i_2}-\frac{1-(1+i_1)^{-n}}{i_1}\Big)$\newline
+(2) Résolution numérique : $i_2\approx\mathbf{5{,}68}$\pc{} (5,6839\pc). Arrondir \textbf{vers le bas} : à 5,68\pc{} on gagne 2\,006~€, à 5,70\pc{} seulement 1\,975~€.\\
+8 & 10 annuités $A_1$ au taux $i$. L'emprunteur ne peut payer que $A_2<A_1$. Nouvelle durée ? &
+Même capital : $n=-\dfrac{\ln\left(1-\frac{A_1}{A_2}\left(1-(1+i)^{-10}\right)\right)}{\ln(1+i)}$, si $\frac{A_1}{A_2}\left(1-(1+i)^{-10}\right)<1$.\newline
+$A_1=16\,000$, $A_2=12\,000$, $i=9$\pc{} : $n=\mathbf{17{,}06}$.\\
+9 & 600\,000~€, 4 annuités, capital par tranches égales, somme des annuités 750\,000~€. Taux ? &
+Total des intérêts $=i\times\sum$ capital restant dû :\newline
+$i\,(600+450+300+150)=750-600\Rightarrow i=\frac{150}{1500}=\mathbf{10}$\pc\\
+\bottomrule
+\end{tabularx}}
+\coupure
+\begin{source}
+\textbf{Exercice 8}, corrigé p. 6 : $n=17$ est un arrondi de 17,06. Dix-sept annuités de 12\,000~€ ne suffisent pas : il manque 158,95~€ en valeur actuelle, soit un 18\textsuperscript{e} versement de $749{,}77$~€. De plus, la somme $\sum A_2(1+i)^{-k}$ y est appelée ce que le particulier « versera » : c'est la \emph{valeur actuelle} des versements ; leur total est $nA_2$.
+\end{source}
+
+%------------------------------------------------------------------
+\bloc{Systèmes à deux inconnues : exercices 5, 16 et 17}
+\idee{Deux conditions, deux inconnues : poser le système, puis substituer ou diviser une équation par l'autre.}
+{\small\setlength{\extrarowheight}{3pt}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{bleu}}l>{\raggedright\arraybackslash}p{56mm}L@{}}
+\toprule
+ & \textbf{Énoncé} & \textbf{Clé et résultat}\\ \midrule
+5 & Capital $C$ placé à $i$, valeur acquise $C_m$ en $m$. On sait $C+C_5=x$ et $C_2+C_7=y$. Trouver $C$ et $i$. &
+$C_2+C_7=(1+i)^2(C+C_5)$, donc $(1+i)^2=\frac yx$ :\newline
+$i=\sqrt{\frac yx}-1$ (racine positive, car $1+i>0$ ; $i>0$ exige $y>x$) et $C=\dfrac{x}{1+(1+i)^5}$.\newline
+\textcolor{gris}{($x=2216{,}65$ ; $y=2397{,}53$ : $i=4$\pc, $C=1000$)}\\
+16 & 10\,000~€ répartis entre A (2\pc) et B (5\pc), taux nominaux annuels à composition \textbf{semestrielle}. Gain en 2 ans : 900~€. &
+4 semestres à 1\pc{} et à 2,5\pc{} : $x(1{,}01^4-1)+y(1{,}025^4-1)=900$ et $x+y=10\,000$.\newline
+$0{,}040604\,x+0{,}103813\,y=900\Rightarrow x=\mathbf{2\,185{,}28}$~€ ; $y=\mathbf{7\,814{,}72}$~€\\
+17 & Obligations A (coupon 4\pc) et B (6\pc), nominal 100. Nominal total 20\,000~€, coupon total 1\,080~€. &
+$x+y=200$ et $4x+6y=1080\Rightarrow x=\mathbf{60}$ titres A, $y=\mathbf{140}$ titres B.\newline Contrôle : coupon moyen $\frac{1080}{20\,000}=5{,}4$\pc, entre 4 et 6\pc.\\
+\bottomrule
+\end{tabularx}}
+\begin{piege}
+Exercice 16 : traiter 2\pc{} et 5\pc{} en intérêts simples sur 2 ans donnerait $x=1\,666{,}67$~€. Le taux nominal se divise par 2 \textbf{et} s'applique 4 fois, avec capitalisation.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Prix et taux actuariel d'une obligation : exercices 11, 12 et 13}
+\idee{Le taux actuariel est le taux unique qui égalise le prix payé et la somme des flux actualisés : c'est le TRI du placement.}
+{\small\setlength{\extrarowheight}{3pt}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{bleu}}l>{\raggedright\arraybackslash}p{56mm}L@{}}
+\toprule
+ & \textbf{Énoncé} & \textbf{Clé et résultat}\\ \midrule
+11 & Émission à 99\pc, coupon 5\pc, 8 ans, remboursement à 100\pc{} plus une prime $p$. Quelle prime pour un taux actuariel de 6\pc{} ? &
+$99=5\,\frac{1-1{,}06^{-8}}{0{,}06}+\frac{100+p}{1{,}06^8}\Rightarrow p=99\times1{,}06^8-5\,\frac{1{,}06^8-1}{0{,}06}-100=\mathbf{8{,}30}$\pc{} du nominal\\
+12 & Trois titres à 5 ans. T1 : prix 97, coupon 5,5\pc, amorti en tranches égales. T2 : prix 105, coupon 8\pc, in fine. T3 : zéro-coupon, prix 70. Lequel choisir selon le taux actuariel ? &
+Flux de T1 : coupon sur le capital \textbf{restant dû}, soit 25,5 ; 24,4 ; 23,3 ; 22,2 ; 21,1.\newline
+$x_1=6{,}66$\pc{} ; $x_2=6{,}79$\pc{} ; $x_3=\left(\frac{100}{70}\right)^{1/5}-1=\mathbf{7{,}39}$\pc. On retient \textbf{T3}, si l'on peut se passer de revenus avant l'échéance (limites : question 8).\\
+\bottomrule
+\end{tabularx}}
+\coupure
+\begin{demo}[title={DÉMONSTRATION · EXERCICE 13 : AU PAIR, TAUX ACTUARIEL $=$ TAUX DE COUPON}]
+Obligation de coupon $c$, nominal $N$, cotée et remboursée au pair. Juste après un détachement de coupon, notons $n$ le nombre d'années restantes. Le taux actuariel $r$ vérifie
+\[ N=\sum_{k=1}^{n}\frac{cN}{(1+r)^k}+\frac{N}{(1+r)^n}=cN\,\frac{1-(1+r)^{-n}}{r}+N(1+r)^{-n}. \]
+On regroupe les termes en $N$ : $N\left[1-(1+r)^{-n}\right]=cN\,\dfrac{1-(1+r)^{-n}}{r}$, soit $r\cdot\dfrac{1-(1+r)^{-n}}{r}=c\cdot\dfrac{1-(1+r)^{-n}}{r}$.\\[3pt]
+La fraction est la somme $\sum_{k=1}^{n}(1+r)^{-k}$, strictement positive : on simplifie, et il reste $r=c$. Le résultat ne dépend pas de $n$ ; il vaut donc à \textbf{toute} date de détachement tant que le titre cote au pair.
+\end{demo}
+
+%------------------------------------------------------------------
+\bloc{Deux durations à démontrer : exercices 14 et 15}
+\idee{L'astuce commune : la somme $\sum k(1+i)^{-k}$ est, au facteur $-(1+i)$ près, la \textbf{dérivée} de $\sum(1+i)^{-k}$, que l'on connaît.}
+\begin{formule}
+{\aere\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries}l>{$\displaystyle}X<{$}@{}}
+Annuités constantes (14) & D=\frac{i(1+i)\left[1-(1+i)^{-n}-ni(1+i)^{-n-1}\right]}{i^2\left(1-(1+i)^{-n}\right)}=\frac{1+i}{i}-\frac{n}{(1+i)^n-1}\\[4pt]
+Rente perpétuelle (15) & D=\frac{1+i}{i}\qquad\text{(limite du cas précédent quand }n\to\infty)
+\end{tabularx}}
+\end{formule}
+\begin{demo}[title={DÉMONSTRATION · EXERCICE 14 : TITRE À ANNUITÉS CONSTANTES $C$}]
+\textbf{1. Définition.} $C$ se simplifie : $D=\dfrac{\sum_{k=1}^{n}kC(1+i)^{-k}}{\sum_{k=1}^{n}C(1+i)^{-k}}=\dfrac{\sum k(1+i)^{-k}}{A(i)}$, avec $A(i)=\sum_{k=1}^{n}(1+i)^{-k}=\dfrac{1-(1+i)^{-n}}{i}$.\\[3pt]
+\textbf{2. Dériver la somme terme à terme} (somme finie) : $A'(i)=\sum-k(1+i)^{-k-1}=-\dfrac{1}{1+i}\sum k(1+i)^{-k}$, donc $\sum k(1+i)^{-k}=-(1+i)A'(i)$.\\[3pt]
+\textbf{3. Dériver la formule fermée} (quotient $\frac uv$, $u=1-(1+i)^{-n}$, $v=i$) : $A'(i)=\dfrac{ni(1+i)^{-n-1}-\left(1-(1+i)^{-n}\right)}{i^2}$.\\[3pt]
+\textbf{4. Reporter :} $\sum k(1+i)^{-k}=\dfrac{(1+i)\left[1-(1+i)^{-n}-ni(1+i)^{-n-1}\right]}{i^2}$. Diviser par $A(i)$, c'est multiplier par $\dfrac{i}{1-(1+i)^{-n}}$ : on obtient la formule demandée.\\[3pt]
+\textbf{5. Forme courte :} on sépare la fraction, $D=\dfrac{1+i}{i}-\dfrac{n(1+i)^{-n}}{1-(1+i)^{-n}}=\dfrac{1+i}{i}-\dfrac{n}{(1+i)^n-1}$. Contrôle ($i=5$\pc, $n=5$) : $D=2{,}9025$ par les deux formes et par le calcul direct.
+\end{demo}
+\coupure
+\begin{demo}[breakable=false,title={DÉMONSTRATION · EXERCICE 15 : RENTE PERPÉTUELLE}]
+\textbf{Dénominateur.} $\sum_{k=1}^{\infty}(1+i)^{-k}=\lim_{n\to\infty}\dfrac{1-(1+i)^{-n}}{i}=\dfrac1i$, car $i>0$.\\[3pt]
+\textbf{Numérateur.} On dérive les deux membres par rapport à $i$ : $\sum-k(1+i)^{-k-1}=-\dfrac{1}{i^2}$. On multiplie par $-(1+i)$ : $\sum k(1+i)^{-k}=\dfrac{1+i}{i^2}$.\\[3pt]
+\textbf{Quotient.} $D=\dfrac{(1+i)/i^2}{1/i}=\dfrac{1+i}{i}$. À 5\pc{} : 21 ans.\\[3pt]
+\textbf{Le point délicat :} permuter dérivée et somme infinie demande une justification. Elle tient à la convergence uniforme, sur tout intervalle $[i_0,+\infty[$ avec $i_0>0$, de la série des dérivées. \textbf{Voie sans permutation :} faire tendre $n\to\infty$ dans l'exercice 14 ; comme $\frac{n}{(1+i)^n-1}\to0$, on a $D\to\frac{1+i}{i}$.
+\end{demo}
+\begin{source}
+\textbf{Exercice 14}, liste d'exercices p. 3 : le numérateur est imprimé avec $1\mathbf{+}(1+i)^{-n}$. Il faut $1\mathbf{-}(1+i)^{-n}$, comme dans le corrigé p. 10. Avec le signe $+$, on trouverait $D=154{,}9$ ans pour un titre à 5 ans : impossible, car $D\le n$.
+\end{source}
+
+%==================================================================
+\partie{PARTIE C · S'ENTRAÎNER AU MÊME NIVEAU : trois questions construites sur les mêmes thèmes}
+\renewcommand{\thequestion}{\arabic{question}}
+
+\begin{examen}{« Dans le scénario 1 de la question IV, le taux monte à 6,5\pc{} en année 3. L'obligation se déprécie donc, et ce scénario est défavorable. » Critiquez. Quel niveau des taux futurs rendrait le scénario 1 équivalent au scénario 2 ?}
+\textbf{Le raisonnement est faux.} Le prix de revente en 3 dépend des taux des années \textbf{4 à 6}, pas de $r_3$. Le taux $r_3$ n'agit que sur les coupons replacés, et dans le bon sens.\\
+\textbf{Seuil.} Les coupons valent $190{,}995$ dans le scénario 1. Pour égaler $1216{,}38$, il faut $P_3=1025{,}39$. Avec un taux constant $r$ sur les années 4 à 6, cela donne $r=\mathbf{5{,}07}$\pc. Au-dessus, le scénario 2 l'emporte. Exemple : avec 6,5\pc, 6\pc{} et 5,5\pc, $P_3=999{,}50$ et $W_3=1190{,}50$.
+\end{examen}
+\coupure
+\begin{examen}{Obligation in fine, nominal $N$ remboursé au pair, coupon $c$, taux actuariel $r>0$, échéance $n$. Démontrez que $P-N=N(c-r)\,\frac{1-(1+r)^{-n}}{r}$. Déduisez-en l'exercice 13 et la règle « pair, prime, décote ».}
+On part de $P=cN\,\frac{1-(1+r)^{-n}}{r}+N(1+r)^{-n}$ et on retranche $N$ :
+\[ P-N=cN\,\frac{1-(1+r)^{-n}}{r}-N\left[1-(1+r)^{-n}\right]=cN\,\frac{1-(1+r)^{-n}}{r}-rN\,\frac{1-(1+r)^{-n}}{r}=N(c-r)\,\frac{1-(1+r)^{-n}}{r}. \]
+La fraction est strictement positive, donc $P-N$ a le \textbf{signe de} $c-r$ : $P=N\iff r=c$ (exercice 13, dans les deux sens) ; $P>N\iff c>r$ ; $P<N\iff c<r$. L'écart au pair grandit avec $n$, car la fraction croît avec $n$.
+\end{examen}
+\coupure
+\begin{examen}{Exercice 12 : le gérant conclut que le zéro-coupon (7,39\pc) est sous-évalué puisqu'il rapporte plus que les deux autres titres. Ce raisonnement est-il suffisant ?}
+\textbf{Non, c'est un indice, pas une preuve.} Le corrigé juge cette sous-évaluation « probable » ; elle reste à vérifier.
+\begin{enumerate}
+\item Les titres n'ont pas la même \textbf{duration} : 2,78 ans (T1), 4,33 ans (T2), 5 ans (T3). Si les taux longs dépassent les taux courts, le titre le plus long a normalement le taux actuariel le plus élevé.
+\item Sur 5 ans, T1 et T2 ne rapportent leur taux actuariel que si leurs flux intermédiaires sont \textbf{réinvestis} à ce taux, ce qui n'est pas garanti. T3 n'a rien à réinvestir : 7,39\pc{} est acquis si le titre est conservé et sans défaut.
+\item Le critère ignore le \textbf{risque} de défaut, la liquidité et le besoin de revenus.
+\end{enumerate}
+\textbf{Le bon test :} réévaluer chaque titre avec la courbe zéro-coupon (fiche 02), puis comparer au prix coté.
+\end{examen}
+
+\begin{controle}[title={AVANT DE RENDRE SA COPIE}]
+Tous les flux sont à la \textbf{même date} \;·\; hausse de $x$\pc{} d'un taux : relative ou en points ? \;·\; $n$ non entier : interprété \;·\; somme du capital remboursé $=$ capital emprunté \;·\; intérêts sur le capital dû en \textbf{début} d'année \;·\; chaque taux annuel est affecté à la \textbf{bonne année} \;·\; convention écrite \;·\; phrase de conclusion.
+\end{controle}
+\end{document}

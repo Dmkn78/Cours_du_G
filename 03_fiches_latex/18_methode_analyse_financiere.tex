@@ -1,0 +1,173 @@
+\documentclass[10pt]{article}
+\usepackage{fiche}
+\begin{document}
+\fiche{18}{Méthode d'analyse financière}{Quelle donnée, quel calcul, quel contrôle : la marche à suivre, pour une obligation puis pour une entreprise}{Fiche de méthode transversale}
+
+\begin{formule}[title={LA RÈGLE QUI VAUT PARTOUT}]
+\centering\sffamily\bfseries donnée \;$\longrightarrow$\; convention \;$\longrightarrow$\; formule \;$\longrightarrow$\; calcul \;$\longrightarrow$\; contrôle \;$\longrightarrow$\; conclusion rédigée\par
+\normalfont\footnotesize\color{gris} Un résultat n'est terminé qu'une fois contrôlé et traduit en une phrase.
+\end{formule}
+
+%==================================================================
+\partie{PARTIE A · ANALYSER UNE OBLIGATION}
+
+\bloc{L'arbre de décision : quelle question me pose-t-on ?}
+\begin{center}
+\begin{tikzpicture}[node distance=3.2mm and 9mm,every node/.append style={text width=4.1cm},choix/.append style={text width=4.9cm},etape/.append style={text width=9.2cm,align=left}]
+\node[choix](q1){On cherche un \textbf{prix}};
+\node[etape,right=of q1](r1){Taux donnés \textbf{par échéance} : $V=\sum F_tb_t$. Taux \textbf{unique} : $V=\sum\frac{F_t}{(1+r)^t}$. Taux \textbf{de chaque année future} : diviser par le produit des $(1+f)$. \hfill{\color{gris}fiches 01, 03}};
+\node[choix,below=of q1,yshift=-3mm](q2){On cherche un \textbf{taux de rendement}};
+\node[etape,right=of q2](r2){Résoudre $V=\sum\frac{F_t}{(1+r)^t}$ : encadrer, puis interpoler. Titre au pair : réponse immédiate, $r=k$. \hfill{\color{gris}fiche 01}};
+\node[choix,below=of q2,yshift=-3mm](q3){On cherche un \textbf{taux pur} ou \textbf{futur}};
+\node[etape,right=of q3](r3){Bootstrapping, de l'échéance la plus courte à la plus longue ; puis $(1+f)^d=\frac{(1+r_2)^{T_2}}{(1+r_1)^{T_1}}$. \hfill{\color{gris}fiches 02, 03}};
+\node[choix,below=of q3,yshift=-3mm](q4){Les \textbf{taux bougent} : effet sur le prix ?};
+\node[etape,right=of q4](r4){Petite variation : $-S\Delta r$. Variation d'un point ou plus, ou titre long : ajouter $\frac12C(\Delta r)^2$. Prix exact demandé : recalculer. \hfill{\color{gris}fiches 04, 05}};
+\node[choix,below=of q4,yshift=-3mm](q5){\textbf{Revente} avant l'échéance};
+\node[etape,right=of q5](r5){Richesse à l'horizon $=$ coupons capitalisés $+$ prix de revente ; puis $r^*$ ; comparer l'horizon à $D$. \hfill{\color{gris}fiche 04}};
+\node[choix,below=of q5,yshift=-3mm](q6){\textbf{Choisir} entre deux titres};
+\node[etape,right=of q6](r6){Même risque, même durée ? Oui : taux actuariel, puis convexité à duration égale. Non : décomposer (spread, pente de la courbe, liquidité). \hfill{\color{gris}fiches 05, 06}};
+\foreach \i in {1,...,6}{\draw[fleche](q\i)--(r\i);}
+\foreach \i/\j in {1/2,2/3,3/4,4/5,5/6}{\draw[gris,line width=.6pt](q\i)--(q\j);}
+\end{tikzpicture}
+\end{center}
+\begin{piege}
+\textbf{Lire le tableau de taux avant de calculer.} « Taux à 3 ans » (au comptant, échéance 3) et « taux de l'année 3 » (de la date 2 à la date 3) ne s'emploient pas de la même façon : $(1+r_3)^{-3}$ dans un cas, $\frac{1}{(1+f_1)(1+f_2)(1+f_3)}$ dans l'autre.
+\end{piege}
+
+\bloc{La chaîne complète, étape par étape}
+\begin{tabularx}{\linewidth}{@{}>{\color{bleu}\sffamily\bfseries}r>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{5.6cm}@{}}
+\toprule & \textbf{Donnée} & \textbf{Calcul} & \textbf{Contrôle}\\ \midrule
+1 & nominal, coupon, échéance, mode de remboursement & échéancier $F_1,\dots,F_T$ & le dernier flux contient le remboursement\\
+2 & prix de titres de marché & facteurs $b_t$, taux $r_t$ & $b_t$ décroissants ; titres repricés exactement\\
+3 & $F_t$ et $b_t$ & prix $V$ & $k>r\Rightarrow V>$ nominal, et inversement\\
+4 & $V$ et $F_t$ & taux actuariel $r$ & compris entre le plus petit et le plus grand $r_t$\\
+5 & $F_t$, $r$, $V$ & poids $w_t$, puis $D$, $S$, $C$ & $\sum w_t=1$ ; $D\le T$ ; $C\ge\frac{D(D+1)}{(1+r)^2}$\\
+6 & $\Delta r$ en décimal & ordre 1, puis ordre 2 & ordre 1 $<$ exact ; signe opposé à $\Delta r$\\
+7 & horizon de l'investisseur & comparer à $D$ & horizon $<D$ : craint la hausse ; $>D$ : craint la baisse\\
+\bottomrule
+\end{tabularx}
+
+\bloc{Un cas traité de bout en bout}
+\textbf{Énoncé.} Obligation in fine, 4 ans, nominal 1000, coupon 5\pc. Taux zéro-coupon : 3,0\pc{} ; 3,5\pc{} ; 4,0\pc{} ; 4,4\pc. L'investisseur vendra dans 2 ans.
+\begin{exemple}[title={SOLUTION}]\par
+\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+Année & 1 & 2 & 3 & 4\\ \midrule
+Flux $F_t$ & 50 & 50 & 50 & 1050\\
+Facteur $b_t=(1+r_t)^{-t}$ & 0,97087 & 0,93351 & 0,88900 & 0,84178\\
+Valeur actuelle & 48,544 & 46,676 & 44,450 & 883,868\\
+Taux à terme de l'année & 3,00\pc & 4,00\pc & 5,01\pc & 5,61\pc
+\end{tabularx}\par\smallskip
+\textbf{Prix} : $V=1023{,}54$. \emph{Contrôle :} au-dessus du pair, car le coupon (5\pc) dépasse les taux du marché.\\
+\textbf{Taux actuariel} : $V(4\pc)=1036{,}30$ et $V(5\pc)=1000$ ; interpolation : $4+\frac{1036{,}30-1023{,}54}{36{,}30}=4{,}35$\pc{} (exact : 4,346\pc). \emph{Contrôle :} entre 3,0 et 4,4\pc, proche de 4,4\pc{} car le flux de l'année 4 domine.\\
+\textbf{Risque de taux} : $D=3{,}727$ ans ; $S=3{,}572$ ; $C=16{,}70$.\\
+\textbf{Hausse de 1 point} : ordre 1 : $986{,}98$ ; ordre 2 : $987{,}83$ ; exact : $987{,}82$, soit $-3{,}49$\pc.\\
+\textbf{Conclusion} : l'horizon (2 ans) est inférieur à $D$ (3,73 ans). L'investisseur est exposé à une \textbf{hausse} des taux : avec une hausse immédiate de 1 point, son rendement annuel tombe de 4,35 à 3,49\pc. Pour s'immuniser, il lui faut un titre de duration 2 ans, ou garder celui-ci environ 3,7 ans.
+\end{exemple}
+
+\bloc{Les conventions à fixer avant tout calcul}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule Point & \textbf{À écrire sur la copie} & \textbf{Erreur évitée}\\ \midrule
+Taux & annuel, proportionnel ou continu & mélanger $(1+r)^{-t}$ et $e^{-rt}$\\
+Unités & $\Delta r=0{,}01$ pour 1 point ; 50 points de base $=0{,}005$ & $(\Delta r)^2$ calculé avec 1 au lieu de 0,01\\
+Convexité & $C=\frac1V\frac{\dd^2V}{\dd r^2}$ ou $G=(1+r)^2C$ & diviser deux fois, ou pas du tout, par $(1+r)^2$\\
+Coupon & périodicité ; date du dernier détachement & oublier le coupon couru\\
+Arrondi & garder 5 décimales sur $b_t$, arrondir à la fin & écart de plusieurs centimes sur le prix\\
+\bottomrule
+\end{tabularx}
+
+%==================================================================
+\partie{PARTIE B · ANALYSER UNE ENTREPRISE}
+
+\bloc{Le fil conducteur : quatre questions, dans l'ordre}
+\begin{center}
+\begin{tikzpicture}[node distance=5mm,etape/.append style={text width=3.55cm,minimum height=2.05cm}]
+\node[etape](a){\textbf{1. Richesse}\\ Gagne-t-elle de l'argent sur ce qu'elle vend ?\\[2pt]{\color{gris}CA, marges, point mort}};
+\node[etape,right=of a](b){\textbf{2. Investissement}\\ Que faut-il immobiliser pour cela ?\\[2pt]{\color{gris}BFR, immobilisations}};
+\node[etape,right=of b](c){\textbf{3. Financement}\\ D'où vient l'argent ?\\[2pt]{\color{gris}flux, dette nette}};
+\node[etape,right=of c](d){\textbf{4. Rentabilité}\\ Est-ce que cela paie ?\\[2pt]{\color{gris}ROCE, ROE, levier}};
+\draw[fleche](a)--(b);\draw[fleche](b)--(c);\draw[fleche](c)--(d);
+\node[verif,below=4mm of $(b.south)!.5!(c.south)$,text width=14.2cm]{\textbf{À chaque étape :} un indicateur par question. Cohérent avec l'étape précédente ? On avance. Incohérent ? On cherche pourquoi avant d'avancer.};
+\end{tikzpicture}
+\end{center}
+\textbf{Avant de commencer :} choisir son point de vue (actionnaire ou créancier) et \textbf{retraiter le bilan} : immobilisations $+$ BFR $=$ capitaux propres $+$ dette financière nette.
+
+\bloc{Donnée, calcul, contrôle}
+{\aere\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{$\displaystyle}l<{$}>{\raggedright\arraybackslash}X@{}}
+\toprule \textbf{Étape} & \textbf{Calcul} & \textbf{Contrôle ou question à se poser}\\ \midrule
+Bilan retraité & \text{Immo}+\text{BFR}=\text{CP}+\text{DFN} & équilibré ? sinon, chercher le poste manquant (écart, ou moitié de l'écart)\\
+Marge d'exploitation & \frac{\text{résultat d'exploitation}}{\text{CA}} & évolue-t-elle dans le sens attendu, vu la croissance et la part de coûts fixes ?\\
+Point mort & \text{PM}=\frac{\text{coûts fixes}}{\text{taux de marge sur coûts variables}} & écart $\frac{\text{CA}-\text{PM}}{\text{PM}}$ : quelle marge de sécurité ?\\
+Flux & \text{CAF}-\Delta\text{BFR}-\text{CAPEX net} & un flux négatif doit se retrouver dans la dette ou le capital\\
+Dette & \frac{\text{DFN}}{\text{EBITDA}} & repères du cours : tension à partir de 3, risque très élevé à partir de 6\\
+Rentabilité économique & \text{ROCE}=\frac{\text{EBIT}\,(1-T)}{\text{Immo}+\text{BFR}} & supérieure au coût net de la dette $i(1-T)$ ?\\
+Rentabilité financière & \text{ROE}=\frac{\text{RN}}{\text{CP}} & $\text{ROE}-\text{ROCE}=\left[\text{ROCE}-i(1-T)\right]\frac{\text{DFN}}{\text{CP}}$\\
+\bottomrule
+\end{tabularx}}
+{\footnotesize\color{gris}CA : chiffre d'affaires \;·\; CP : capitaux propres \;·\; DFN : dette financière nette (dette $-$ trésorerie) \;·\; BFR : besoin en fonds de roulement \;·\; CAF : capacité d'autofinancement \;·\; CAPEX : investissements \;·\; EBIT : résultat d'exploitation \;·\; EBITDA : EBIT avant amortissements \;·\; RN : résultat net \;·\; $T$ : taux d'impôt \;·\; $i$ : coût de la dette.\par}
+
+\bloc{Un mini-cas traité}
+\begin{exemple}[title={DONNÉES ET CALCULS}]\par
+\begin{minipage}[t]{.44\linewidth}\vspace{0pt}\small
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule \textbf{Données} & \textbf{N$-$1} & \textbf{N}\\ \midrule
+Chiffre d'affaires & 1000 & 1200\\
+Coûts variables (50\pc) & 500 & 600\\
+Coûts fixes (dont amort. 50 ; 60) & 400 & 520\\
+Immobilisations nettes & 500 & 560\\
+BFR & 100 & 240\\
+Dette financière nette & 200 & 380\\
+Capitaux propres & 400 & 420\\
+\bottomrule
+\end{tabularx}\par\smallskip{\footnotesize\color{gris}Coût de la dette 5\pc{} ; impôt 25\pc.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.52\linewidth}\vspace{0pt}\small
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule \textbf{Résultats} & \textbf{N$-$1} & \textbf{N}\\ \midrule
+Résultat d'exploitation & 100 & 80\\
+Marge d'exploitation & 10,0\pc & 6,7\pc\\
+Point mort ; écart au point mort & 800 ; 25\pc & 1040 ; 15\pc\\
+DFN / EBITDA & 1,3 & 2,7\\
+ROCE & 12,5\pc & 7,5\pc\\
+ROE & 16,9\pc & 10,9\pc\\
+Effet de levier (ROE $-$ ROCE) & $+4{,}4$ pts & $+3{,}4$ pts\\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\smallskip
+\textbf{Flux de N} : résultat net 45,75 $+$ amortissements 60 $=$ CAF 105,75 ; $-\Delta$BFR 140 $\Rightarrow$ \textbf{flux d'exploitation $-34{,}25$} ; $-$ investissements 120 $\Rightarrow$ flux disponible $-154{,}25$ ; $-$ dividendes 25,75 $\Rightarrow$ dette $+180$. \emph{Contrôle :} $380-200=180$.
+\end{exemple}
+\begin{exemple}[title={CONCLUSION RÉDIGÉE}]
+Le CA croît de 20\pc, mais la marge \textbf{baisse}, alors que des coûts fixes stables auraient dû la faire monter : ils ont augmenté de 30\pc. Le BFR fait plus que doubler et absorbe toute la capacité d'autofinancement. La croissance est donc financée par la dette, encore supportable (2,7 fois l'EBITDA) mais proche du seuil de 3. L'effet de levier reste positif car le ROCE (7,5\pc) dépasse le coût net de la dette (3,75\pc), mais il s'appuie sur une rentabilité qui se dégrade. \textbf{Position :} entreprise rentable, trajectoire de financement à corriger ; la priorité est le BFR. \textbf{Information à demander :} délais clients, stocks par nature, échéancier de la dette.
+\end{exemple}
+\begin{piege}
+Un ROE élevé n'est pas une bonne nouvelle en soi : il peut venir d'un endettement qui augmente. On commente \textbf{toujours} le ROCE d'abord. Et on ne dit jamais « le ratio est bon » sans repère : année précédente, secteur, ou seuil.
+\end{piege}
+
+%==================================================================
+\partie{QUESTIONS PROBABLES À L'EXAMEN · la méthode elle-même}
+
+\begin{examen}{Les taux ZC à 1, 2 et 3 ans sont 3\pc, 3,5\pc{} et 4\pc. Un étudiant actualise un flux en 3 par $1{,}03\times1{,}035\times1{,}04$. Quelle confusion fait-il ? Quel est l'écart ?}
+Il traite des taux \textbf{au comptant} (par échéance) comme des taux \textbf{à terme} (par année). Juste : $1{,}04^3=1{,}12486$. Le sien : $1{,}10869$. Il sous-actualise, donc surévalue le flux de $1{,}5$\pc. Les bons taux annuels successifs sont 3,00\pc, 4,00\pc{} et 5,01\pc : leur produit redonne $1{,}04^3$.
+\end{examen}
+
+\begin{examen}{Vous avez cinq minutes pour vérifier un calcul de duration sans le refaire. Que contrôlez-vous ?}
+(1) $\sum w_t=1$. (2) $D\le T$, et proche de $T$ si le coupon est faible. (3) $S=\frac{D}{1+r}<D$. (4) Au pair : $D=\frac{1+r}{r}\left[1-(1+r)^{-T}\right]$. (5) Test direct : recalculer le prix à $r\pm0{,}1$ point ; $S\approx\frac{V(r-h)-V(r+h)}{2hV(r)}$.
+\end{examen}
+
+\begin{examen}{Dans le mini-cas, l'entreprise peut ramener son BFR de 240 à 140 et utiliser le cash pour rembourser sa dette. Chiffrez l'effet sur le ROCE et le ROE, à résultat d'exploitation inchangé. Commentez.}
+Actif économique : $560+140=700$ ; dette : $280$ ; capitaux propres inchangés : $420$.\\
+$\text{ROCE}=\frac{80\times0{,}75}{700}=8{,}6$\pc{} (contre 7,5) ; $\text{RN}=(80-14)\times0{,}75=49{,}5$ ; $\text{ROE}=\frac{49{,}5}{420}=11{,}8$\pc{} (contre 10,9).\\
+Les deux montent \textbf{alors que la dette baisse} : l'amélioration vient de l'actif économique, pas du levier. C'est ce qui la rend saine.
+\end{examen}
+
+\begin{examen}{Deux obligations de même échéance affichent des taux actuariels de 5,2\pc{} et 4,6\pc. Décrivez votre démarche avant de recommander la première.}
+Le taux actuariel n'est comparable qu'à risques comparables. Dans l'ordre : (1) \textbf{Crédit} : notation, spread ; l'écart de 0,6 point peut n'être que la compensation du défaut attendu, $p(1-\alpha)$. (2) \textbf{Liquidité} : une prime $l$ peut expliquer une partie. (3) \textbf{Coupon} : avec une courbe pentue, deux coupons différents donnent deux taux actuariels différents sans que l'un des titres soit moins cher ; revaloriser les deux avec la même courbe ZC. (4) \textbf{Clauses} : un titre remboursable par anticipation au gré de l'émetteur offre un taux plus élevé. (5) \textbf{Duration et convexité} face à l'horizon de l'investisseur. La première n'est recommandée que si un écart \textbf{reste} après ces cinq filtres.
+\end{examen}
+
+\begin{examen}{On vous donne un seul chiffre : DFN/EBITDA $=2{,}7$. Pouvez-vous conclure sur la solidité de l'entreprise ?}
+Non. Le niveau est sous le repère de 3, mais il manque : la \textbf{tendance} (dans le mini-cas, il a doublé en un an) ; la capacité à générer du cash, car l'EBITDA ignore la variation de BFR et les investissements ; l'échéancier de la dette ; le cycle d'investissement du secteur. Dans le mini-cas, 2,7 paraît acceptable alors que le flux d'exploitation est \textbf{négatif}. On conclut sur un faisceau d'indices, pas sur un ratio.
+\end{examen}
+
+\begin{controle}[title={AVANT DE RENDRE SA COPIE}]
+Convention écrite \;·\; unités sur chaque résultat \;·\; un contrôle par calcul \;·\; une phrase de conclusion par question \;·\; hypothèses et informations manquantes signalées \;·\; en analyse d'entreprise, prendre position.
+\end{controle}
+\end{document}

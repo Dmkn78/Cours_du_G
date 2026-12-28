@@ -1,0 +1,416 @@
+\documentclass[10pt]{article}
+\usepackage{fiche}
+\begin{document}
+\renewcommand{\arraystretch}{1.06}\setlength{\multicolsep}{2pt}
+\fiche{17}{Analyse financière d'entreprise}{Du bilan comptable au diagnostic : richesse, investissement, financement, rentabilité}{Analyse financière}
+
+\begin{formule}[title={L'ESSENTIEL EN CINQ LIGNES}]\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries}l>{$\displaystyle}l<{$}X@{}}
+Bilan & \text{Immo}+\text{BFR}=CP+D & actif économique $AE$ = capitaux propres + dette \textbf{nette}\\
+Flux & \text{CAF}-\Delta\text{BFR}-\text{CAPEX net} & cash disponible après frais financiers\\
+Dette & \text{DFN}/\text{EBITDA} & stress à partir de 3, risque très élevé à partir de 6 (cours)\\[2pt]
+Rentabilités & ROCE=\frac{REX(1-T)}{\text{Immo}+\text{BFR}},\quad ROE=\frac{RN}{CP} & seule la seconde dépend du financement\\[7pt]
+Levier & ROE=ROCE+\big[ROCE-i(1-T)\big]\frac{D}{CP} & la dette aide l'actionnaire \textbf{si} $ROCE>i(1-T)$
+\end{tabularx}
+\end{formule}
+
+{\footnotesize\color{gris}\textbf{Notations.} $REX$ = EBIT = résultat d'exploitation. EBITDA $\approx$ EBE = $REX$ + dotations aux amortissements. NOPAT = $REX(1-T)$. $RN$ : résultat net. $T$ : taux d'impôt. $i$ : taux d'intérêt. $D$ = DFN = dette financière nette. CV, CF : coûts variables, fixes. Entreprises \textbf{non financières} seulement.}
+
+%------------------------------------------------------------------
+\bloc{La démarche : quatre étapes, une question à la fois}
+\idee{Diagnostiquer le passé et comprendre le présent pour anticiper le futur. Ce n'est pas un commentaire de tableau.}
+\schema{Chaque étape explique la suivante. Un indicateur par question : si la réponse est cohérente, on avance ; sinon, on cherche pourquoi.}{%
+\begin{tikzpicture}[node distance=5.5mm]
+\node[etape,text width=35mm] (a) {\textbf{1. Richesse créée}\\gagne-t-on de l'argent\\sur ce qu'on vend ?\\[1pt]{\scriptsize CA, marges, point mort}};
+\node[etape,text width=35mm,right=of a] (b) {\textbf{2. Investissement}\\que faut-il immobiliser\\pour cela ?\\[1pt]{\scriptsize BFR, CAPEX}};
+\node[etape,text width=35mm,right=of b] (c) {\textbf{3. Financement}\\qui paie, et\\est-ce tenable ?\\[1pt]{\scriptsize flux, puis DFN/EBITDA}};
+\node[etape,text width=35mm,right=of c] (d) {\textbf{4. Rentabilité}\\le résultat justifie-t-il\\les fonds investis ?\\[1pt]{\scriptsize ROCE, ROE, levier}};
+\draw[fleche](a)--(b);\draw[fleche](b)--(c);\draw[fleche](c)--(d);
+\end{tikzpicture}}
+\vspace{-5pt}\cle{Trois préalables.} (1) La réalité économique préexiste aux chiffres, qui n'en sont qu'un code : partir du métier. (2) Dire de quel point de vue on se place : actionnaire (achèterais-je ?) et, si nécessaire, créancier (prêterais-je ?). (3) Retraiter le bilan : on fait confiance au chiffre publié, pas à sa présentation.\\
+\cle{Statique et dynamique.} D'abord le niveau de la dernière année, ensuite l'évolution ; dire laquelle compte ici.
+\begin{piege}
+\textbf{Création de richesse $\ne$ création de valeur.} L'étape 1 mesure la capacité à vendre plus cher que le coût. La création de valeur enrichit l'actionnaire : on n'en parle pas avant l'étape 4.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Du bilan comptable au bilan d'analyse financière}
+\begin{minipage}[c]{.47\linewidth}\centering\vspace{3pt}
+\begin{tikzpicture}[x=1cm,y=.0055cm,every node/.style={font=\sffamily\scriptsize,align=center,inner sep=0pt}]
+\newcommand{\case}[5]{\draw[gris,fill=#5,line width=.5pt] (#1,#2) rectangle ++(1.95,#3); \node at (#1+.975,#2+#3/2){#4};}
+\case{0}{0}{150}{Trésorerie 150}{vert!16}\case{0}{150}{50}{\fontsize{6.4}{6.4}\selectfont IDA 50}{white}\case{0}{200}{180}{Créances 180}{ocre!18}\case{0}{380}{120}{Stocks 120}{ocre!18}\case{0}{500}{500}{Immobilisations\\nettes 500}{bleu!12}
+\case{1.95}{0}{170}{Fournisseurs 170}{ocre!18}\case{1.95}{170}{270}{Dettes\\financières 270}{rouge!14}\case{1.95}{440}{60}{Retraites 60}{rouge!14}\case{1.95}{500}{70}{IDP 70}{white}\case{1.95}{570}{50}{\fontsize{6.4}{6.4}\selectfont Provisions 50}{gris!18}\case{1.95}{620}{380}{Capitaux\\propres 380}{gris!18}
+\case{4.55}{0}{130}{\textbf{BFR 130}}{ocre!18}\case{4.55}{130}{500}{\textbf{Immobilisations}\\\textbf{nettes 500}}{bleu!12}
+\case{6.5}{0}{180}{\textbf{DFN 180}}{rouge!14}\case{6.5}{180}{450}{\textbf{Capitaux}\\\textbf{propres 450}}{gris!18}
+\draw[fleche] (4.0,315)--(4.48,315);
+\node[font=\sffamily\bfseries\scriptsize] at (1.95,1045){COMPTABLE : 1000};
+\node[font=\sffamily\bfseries\scriptsize] at (6.5,680){RETRAITÉ : 630};
+\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Exemple fictif, à l'échelle. IDA, IDP : impôts différés actif, passif.}
+\end{minipage}\hfill
+\begin{minipage}[c]{.51\linewidth}
+\idee{Séparer ce que l'activité immobilise (à gauche) de ce qui le finance (à droite).}
+\begin{formule}\centering\small
+BFR = Stocks + Créances clients $-$ \textbf{Dettes non financières}\\[1pt]
+DFN = Dettes financières $-$ Trésorerie\\[1pt]
+Immobilisations + BFR = Capitaux propres + DFN
+\end{formule}
+\begin{exemple}
+BFR $=120+180-170=130$. $CP=380+50+(70-50)=450$. DFN $=270+60-150=180$. Contrôle : $500+130=450+180=630$.
+\end{exemple}
+Les quatre masses ne s'équilibrent pas deux à deux. \textbf{Bilan déséquilibré ?} Chercher un poste oublié ; sinon, diviser l'écart par 2 : un poste de ce montant est sans doute du mauvais côté.
+\end{minipage}
+
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{67mm}>{\raggedright\arraybackslash}p{38mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Qu'est-ce qu'on fait ?} & \textbf{Pourquoi le fait-on ?} & \textbf{Pourquoi a-t-on le droit ?}\\ \midrule
+\textbf{Dettes non financières} (fournisseurs…) : dans le BFR, à l'actif, en négatif & isoler ce qui porte intérêt & pas de taux d'intérêt ; le délai fournisseur est un geste commercial, pas un prêt\\
+\textbf{Trésorerie} (disponibilités, VMP) : déduite de la dette & voir la charge de dette réelle & placée presque sans risque, à un taux proche de celui de la dette\\
+\textbf{Provisions pour risques et charges} : en $CP$ & proches de réserves & sortie incertaine ; les réserves sont à l'actionnaire\\
+\textbf{Avantages du personnel} (retraites) : en dette & dette envers les salariés & sortie quasi certaine ; montant \textbf{actualisé}, qui grossit chaque année du taux d'intérêt\\
+\textbf{Impôts différés} : compensés, solde en $CP$ & ne pas polluer le BFR & choix du cours ; les placer dans le BFR serait le pire\\
+\textbf{Dérivés} : à côté de l'instrument couvert & lire la position couverte & ils n'ont de sens qu'avec ce qu'ils couvrent\\
+\bottomrule
+\end{tabularx}}
+\begin{demo}[title={DÉMONSTRATION · ON PEUT RAISONNER EN DETTE NETTE}]
+Coût net $=iD_{\text{brute}}-i'\,\text{Tréso}=i(D_{\text{brute}}-\text{Tréso})+(i-i')\,\text{Tréso}$. Si $i'=i$, seule la dette nette compte : à 3\pc, dette 100 et trésorerie 60 coûtent $3-1{,}8=1{,}2$, comme dette 40 et trésorerie nulle.
+\textbf{Limite :} si la trésorerie est placée à $i'=1$\pc, le coût réel est $3-0{,}6=2{,}4$, le double. D'où l'hypothèse à écrire : \textbf{pas de problème de \emph{gestion} de trésorerie}.
+\end{demo}
+\begin{piege}
+Problème de \emph{gestion} de trésorerie (cash mal placé) $\ne$ problème de trésorerie (pas assez de cash) : le second n'interdit pas la dette nette. Et ce BFR n'est pas celui de la comptabilité : il déduit \emph{toutes} les dettes non financières.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Étape 1a · Activité : d'où vient la croissance du chiffre d'affaires ?}
+\begin{center}\begin{tikzpicture}[node distance=3.5mm and 6mm]
+\node[choix,text width=30mm] (a) {Base de départ\\minuscule ?};
+\node[choix,right=of a,text width=30mm] (b) {Les prix\\ont-ils monté ?};
+\node[choix,right=of b,text width=32mm] (c) {Des sociétés\\ont-elles été achetées ?};
+\node[verif,right=of c,text width=38mm] (d) {\textbf{Effet quantité interne}\\= croissance organique};
+\node[alerte,below=of a,text width=30mm] (a1) {\textbf{Effet de base}\\taux peu parlant};
+\node[etape,below=of b,text width=40mm] (b1) {\textbf{Effet prix} : inflation générale,\\sectorielle, ou cause propre};
+\node[etape,below=of c,text width=32mm] (c1) {\textbf{Effet périmètre}\\croissance externe};
+\draw[fleche](a)--node[above,font=\sffamily\scriptsize]{non}(b);\draw[fleche](b)--node[above,font=\sffamily\scriptsize]{non}(c);\draw[fleche](c)--node[above,font=\sffamily\scriptsize]{non}(d);
+\draw[fleche](a)--node[right,font=\sffamily\scriptsize]{oui}(a1);\draw[fleche](b)--node[right,font=\sffamily\scriptsize]{oui}(b1);\draw[fleche](c)--node[right,font=\sffamily\scriptsize]{oui}(c1);
+\node[text width=38mm,below=of d,font=\sffamily\footnotesize,align=left] {Autre cause : la \textbf{gamme}.\\Les effets se cumulent.};
+\end{tikzpicture}\end{center}\vspace{-4pt}
+\textbf{Chiffrer} \hors{Hors cours} : $1+g_{CA}=(1+g_{\text{prix}})(1+g_{\text{quantité}})$. CA $+20$\pc{} et prix $+3$\pc{} donnent $\frac{1{,}20}{1{,}03}-1=16{,}5$\pc{} en quantité.\\
+\textbf{Raisonnement sur Tricky} (éditeur de jeux vidéo). Peu d'inflation sur la période, un jeu nettement plus cher que les autres ne se vend pas, l'entreprise est trop petite pour imposer ses prix : la croissance vient pour l'essentiel des \textbf{quantités}. Une part de croissance externe reste difficile à exclure : on le dit.
+
+%------------------------------------------------------------------
+\bloc{Étape 1b · Marges et effet de ciseaux}
+\begin{formule}
+\[ \text{Taux de marge d'exploitation}=\frac{REX}{CA}=\frac{CA-\text{charges d'exploitation}}{CA} \]
+\end{formule}
+\begin{demo}[title={DÉMONSTRATION · CE QUE LA CROISSANCE DEVRAIT DONNER}]
+Si le CA croît de $g$ et les charges $C$ de $h$, le taux passe de $1-\frac{C}{CA}$ à $1-\frac{C}{CA}\cdot\frac{1+h}{1+g}$ : il monte si et seulement si $h<g$.
+Si seuls les volumes croissent, à coûts fixes inchangés ($CF>0$), $h=\frac{CV}{CV+CF}\,g<g$ : \textbf{le taux de marge doit monter}. S'il baisse, c'est que le taux de marge sur coûts variables a baissé, ou que les coûts fixes ont crû plus vite que le CA.
+\end{demo}
+\cle{Effet de ciseaux} : CA et charges n'évoluent pas à la même vitesse ; il est \textbf{positif ou négatif}.
+\cle{Coût variable} : proportionnel à l'activité (achats du négoce).
+\cle{Coût fixe} : indépendant de l'activité, mais en hausse \textbf{par paliers} (amortissements, développement, intérêts même à taux variable).
+\cle{Repères du cours} : 10 à 15\pc{} est classique, 25\pc{} est très bon (secteur du cas). La marge \emph{nette} ne se commente pas ici : le financement et l'exceptionnel la polluent.\\
+\textbf{Raisonnement sur Tricky.} Coûts surtout fixes et forte croissance : la marge devrait monter, or elle baisse un peu. Développement et marketing ont donc crû plus vite que le CA. Ce n'est pas choquant dans ce métier, et le niveau reste élevé : diagnostic positif à ce stade.
+\begin{piege}
+Une marge qui passe de 28\pc{} à 25\pc{} baisse de \textbf{3 points}, pas de 3\pc. Pas de pourcentage de pourcentage.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Point mort : à quelle distance de la perte ?}
+\begin{formule}
+\[ m=\frac{CA-CV}{CA},\qquad PM=\frac{CF}{m},\qquad \text{écart au point mort}=\frac{CA-PM}{PM} \]
+\end{formule}
+\begin{minipage}[c]{.55\linewidth}
+\begin{demo}
+$REX=CA-CV-CF=m\,CA-CF$, nul pour $CA=\frac{CF}{m}$. D'où la forme utile $REX=m\,(CA-PM)$.\\
+C'est le point mort \textbf{d'exploitation}. Avec les intérêts, le point mort \textbf{de rentabilité} est plus élevé : $\frac{CF+iD}{m}$.
+\end{demo}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+\toprule
+\textbf{Base : CA 100, CV 50, CF 35} & CA & REX & marge & PM & écart\\ \midrule
+Année de départ & 100 & 15 & 15,0\pc & 70,0 & 43\pc\\
+Volumes $+10$\pc & 110 & 20 & 18,2\pc & 70,0 & 57\pc\\
+Prix $+10$\pc & 110 & 25 & 22,7\pc & 64,2 & 71\pc\\
+Volumes $+10$\pc, CF $+30$\pc & 110 & 9,5 & 8,6\pc & 91,0 & 21\pc\\
+\bottomrule
+\end{tabularx}}
+\end{minipage}\hfill
+\begin{minipage}[c]{.43\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=4.7cm,xmin=0,xmax=128,ymin=0,ymax=128,xlabel={chiffre d'affaires},xtick={0,35,70,100},ytick={0,35,70,100},legend style={at={(.02,1.03)},anchor=north west}]
+\addplot[bleu,very thick,domain=0:120,samples=2]{x};\addlegendentry{CA}
+\addplot[rouge,very thick,dashed,domain=0:120,samples=2]{35+.5*x};\addlegendentry{charges totales}
+\addplot[gris,thick,dotted,domain=0:120,samples=2]{35};\addlegendentry{coûts fixes}
+\fill[rouge!13](axis cs:0,0)--(axis cs:0,35)--(axis cs:70,70)--cycle;
+\fill[bleu!13](axis cs:70,70)--(axis cs:120,120)--(axis cs:120,95)--cycle;
+\draw[gris,dashed](axis cs:70,0)--(axis cs:70,70);\fill[encre](axis cs:70,70)circle(2pt);
+\node[font=\sffamily\scriptsize,anchor=west] at (axis cs:71,9){$PM=70$};
+\draw[{Latex[length=1.5mm]}-{Latex[length=1.5mm]},encre](axis cs:100,85.8)--(axis cs:100,99.2);\node[font=\sffamily\scriptsize,anchor=north] at (axis cs:103,82){REX 15};
+\end{axis}\end{tikzpicture}
+\end{minipage}
+\begin{validite}
+$m$ est constant si les prix, le coût variable unitaire et la gamme ne changent pas ; une hausse de prix relève $m$ et abaisse le point mort (ligne 3). Les coûts fixes ne sont constants que sur un même palier.
+\end{validite}
+\begin{source}
+Les notes annoncent «~les trois lois du point mort~» et \textbf{n'en énoncent aucune} : elles s'arrêtent au tableau 2008 ci-dessous. Voici une démonstration de remplacement ; la formulation du cours est à récupérer. Une séance manque ensuite, et l'étape 2 n'a pas de titre dans les notes : sa place ici est reconstituée d'après le contenu.
+\end{source}
+\begin{demo}[title={DÉMONSTRATION · POINT MORT ET SENSIBILITÉ DU RÉSULTAT}]
+\hors{Hors cours} $REX=m(CA-PM)$, avec $m$ et $PM$ constants, donc $\Delta REX=m\,\Delta CA$. Pour $CA>PM$, l'\textbf{élasticité} du résultat vaut :
+\[ e=\frac{\Delta REX/REX}{\Delta CA/CA}=\frac{CA}{CA-PM}=1+\frac{1}{\text{écart au point mort}},\qquad\text{d'où}\qquad \frac{PM}{CA}=1-\frac1e. \]
+\end{demo}
+\begin{minipage}[c]{.53\linewidth}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+\toprule \textbf{2008} & $\Delta$CA & $\Delta$REX & $e$ & $PM/CA$ déduit\\ \midrule
+Tesco & $+12$\pc & $+13$\pc & 1,08 & 8\pc{} (0 à 15)\\
+SEB & $+12$\pc & $+18$\pc & 1,50 & 33\pc{} (29 à 38)\\
+Iberia & $-1$\pc & $-82$\pc & 82 & 99\pc{} (98,2 à 99,4)\\
+\bottomrule
+\end{tabularx}}\par{\sffamily\footnotesize\color{gris}Entre parenthèses : fourchette due à l'arrondi des données.}
+\end{minipage}\hfill
+\begin{minipage}[c]{.45\linewidth}
+\textbf{Trois conséquences.} (1) Plus on est près du point mort, plus le résultat est volatil. (2) À CA et $REX$ égaux, l'entreprise aux coûts fixes les plus lourds est la plus exposée. (3) La dette ajoute un coût fixe : elle relève le point mort de rentabilité.
+\end{minipage}\par\smallskip
+\textbf{Lecture.} D'après ce modèle, Iberia frôlait son point mort : 1\pc{} de CA en moins, 82\pc{} de résultat en moins. La déduction suppose des prix et des coûts fixes inchangés sur l'année, hypothèse forte : c'est un ordre de grandeur, pas une mesure.
+
+%------------------------------------------------------------------
+\bloc{Étape 2 · Investissement : BFR, stocks, CAPEX}
+\idee{L'argent s'immobilise dans le cycle (BFR : affaire de \textbf{négociation}) et dans l'outil (CAPEX : affaire de \textbf{décision}).}
+{\small\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{\raggedright\arraybackslash}p{57mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Ce qui gonfle & \textbf{Question à poser} & \textbf{Lecture}\\ \midrule
+Créances clients & quel pouvoir de négociation ? & Tricky vend à la grande distribution : elle subit les délais\\
+Marchandises & saison, obsolescence, péremption ? & risque de brader ; si l'activité est cyclique, reprise anticipée\\
+Matières premières & a-t-on moins produit que prévu ? & moins inquiétant : hausse de la demande ou des prix anticipée\\
+En-cours & quelles charges avant la première vente ? & normal pour des jeux longs à créer, mais \textbf{montant} surprenant chez Tricky ; à équilibrer pour ne pas manquer de cash\\
+Produits finis & demande mal anticipée, surproduction ? & comparer au CA : s'ils doublent tous deux, rien de choquant\\
+\bottomrule
+\end{tabularx}}\par\smallskip
+\textbf{CAPEX net} (investissements $-$ désinvestissements), à comparer aux dotations : nettement au-dessus, croissance ; proche, renouvellement ; en dessous, un peu moins que le renouvellement. Élevé \emph{de temps en temps}, c'est normal ; élevé tous les ans, il interroge la gouvernance.
+\begin{piege}
+Un BFR \textbf{négatif} n'est pas une anomalie. C'est la \textbf{variation} du BFR qui touche la trésorerie : passer de 26 à $-14$ \emph{libère} 40, passer de $-14$ à 26 \emph{consomme} 40.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Étape 3a · Financement, analyse dynamique : le tableau de flux}
+\begin{formule}\small
+\begin{tabularx}{\linewidth}{@{}r@{\;\;}X@{}}
+& \textbf{CAF} = $RN$ + dotations aux amortissements + moins-values $-$ plus-values de cession d'actifs immobilisés\\
+$-$ & variation de BFR \hfill = \textbf{trésorerie provenant de l'exploitation}\\
+$-$ & investissements + désinvestissements \hfill = \textbf{flux de trésorerie disponible après frais financiers (FCF)}\\
+$+$ & augmentation de capital $-$ dividendes $-$ rachats d'actions \hfill = \textbf{diminution (augmentation) de l'endettement financier net}
+\end{tabularx}
+\end{formule}
+\begin{demo}[title={DÉMONSTRATION · POURQUOI LA DERNIÈRE LIGNE EST LA DETTE NETTE}]
+\hors{Hors cours} Bilan retraité : $\Delta D=\Delta\text{Immo}+\Delta\text{BFR}-\Delta CP$. Sans cession, provision ni impôt différé, $\Delta\text{Immo}=\text{CAPEX}-\text{Dot}$ et $\Delta CP=RN+AK-\text{Div}$ ($AK$ : capital levé). Donc $-\Delta D=\text{CAF}-\Delta\text{BFR}-\text{CAPEX}+AK-\text{Div}$.
+\end{demo}
+\begin{minipage}[c]{.5\linewidth}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrl@{}}
+\toprule \textbf{Exemple du cours} & Résultat & Cash & \textbf{Écart}\\ \midrule
+Produits & 100 & 80 & créances $+20$\\
+Matières premières & $-30$ & $-27$ & fournisseurs $+3$\\
+Autres frais & $-40$ & $-40$ & \\
+Amortissements & $-10$ & 0 & non décaissés\\
+Intérêts ; impôt au tiers & $-8$ ; $-4$ & $-8$ ; $-4$ & \\ \midrule
+\textbf{Total} & \textbf{8} & \textbf{1} & \\
+\bottomrule
+\end{tabularx}}
+\end{minipage}\hfill
+\begin{minipage}[c]{.48\linewidth}
+\textbf{Deux chemins, un résultat.} CAF $=8+10=18$ ; variation de BFR $=20-3=17$ ; trésorerie d'exploitation $=18-17=1$, comme la colonne «~Cash~». L'entreprise est bénéficiaire et n'encaisse presque rien.\\
+\textbf{À retenir :} le cash doit venir de l'exploitation. Si le tableau n'est pas retraité, la variation de BFR diffère, pas la conclusion. En évaluation, on prend le flux \emph{avant} frais financiers.
+\end{minipage}
+\begin{piege}
+«~Les dotations augmentent la CAF~» est \textbf{faux}, hors effet d'impôt : elles baissent le $RN$, puis on les réintègre. Avec $X$ le résultat avant dotations et impôt, CAF $=(X-\text{Dot})(1-T)+\text{Dot}=X(1-T)+T\,\text{Dot}$. Ci-dessus, une dotation de 16 au lieu de 10 donne $RN=4$ et CAF $=20$, soit $+\frac13\times6$.
+\end{piege}
+{\small\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Cas du cours & \textbf{Entreprise A} & \textbf{Entreprise B} & \textbf{Entreprise C}\\ \midrule
+CAF & positive, en hausse & positive, en hausse & positive, en très légère baisse\\
+BFR & quasi stable & consomme du cash chaque année & variation négligeable\\
+CAPEX net & fort effort, puis accalmie & 2 fois les dotations, \textbf{chaque année} & moitié des dotations\\
+FCF & très négatif, puis positif & négatif : pas d'autofinancement & positif, en léger recul\\
+Financement & capital levé \textbf{au début}, bien calibré ; puis dette remboursée & dette en hausse ; capital levé \textbf{à la fin}, pour désendetter, non pour investir & dividendes maintenus, rachats d'actions, puis désendettement\\
+\textcolor{bleu}{Verdict} & \textcolor{vert}{\textbf{très positif}} : effort daté, financé d'avance & \textcolor{rouge}{\textbf{alarmant}} : CAPEX non maîtrisé ; l'entreprise a ensuite fait faillite & \textbf{vache à lait} : optimiser les coûts ; pourrait distribuer plus\\
+\bottomrule
+\end{tabularx}}\par\smallskip
+\textbf{B, reconstitué} ($RN$ 30, dotations 81) : CAF $\approx111$, CAPEX net $\approx162$  : il manque déjà 51 avant la hausse du BFR.\\
+\textbf{Tricky} : CAF en forte croissance, mais la hausse du BFR rend la trésorerie d'exploitation \textbf{négative dès 2024}, et le CAPEX aggrave le trou. Le capital levé à l'introduction en bourse couvre moins de deux ans de besoins.
+
+%------------------------------------------------------------------
+\bloc{Étape 3b · Financement, analyse statique : combien de dette est trop ?}
+\idee{À partir de quel niveau risque-t-on la faillite, c'est-à-dire de ne plus pouvoir payer ses échéances de dette ?}
+{\small\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{\raggedright\arraybackslash}p{74mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Ratio & \textbf{Ce qu'il dit} & \textbf{Limite}\\ \midrule
+DFN/EBITDA & années d'EBITDA pour rembourser ; l'EBITDA est le solde le plus proche du cash. \textbf{3 : stress financier (pas encore la faillite) ; 6 : risque très élevé} & ignore BFR et CAPEX : lire aussi le tableau de flux. Seuils à nuancer selon le \textbf{cycle d'investissement}, peu selon le secteur\\
+DFN/FCF & le plus logique : on rembourse avec du cash & absurde l'année d'un gros CAPEX : avec DFN 300, si le FCF passe de 60 à $-115$, le ratio passe de 5 à $-2{,}6$\\
+DFN/CP, DFN/AE & structure du bilan ; si $x=\frac{DFN}{CP}$, $\frac{DFN}{AE}=\frac{x}{1+x}$ & compare à un patrimoine, pas à une capacité de paiement ; en faillite, on récupère environ 50\pc{} du bilan (cours)\\
+\bottomrule
+\end{tabularx}}
+\begin{piege}
+\textbf{Un bon ratio statique peut cacher une faillite proche.} Tricky affiche 0,96, mais le ratio monte et le BFR consomme plus que tout le cash généré : le risque de faillite est clair. La probabilité de faillite croît avec la dette.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Étape 4 · Rentabilité économique, rentabilité financière, effet de levier}
+\begin{formule}
+\[ ROCE=\frac{\text{NOPAT}}{AE}=\frac{REX(1-T)}{\text{Immo}+\text{BFR}},\qquad ROE=\frac{RN}{CP},\qquad ROE=ROCE+\underbrace{\big[ROCE-i(1-T)\big]\frac{D}{CP}}_{\text{effet de levier}} \]
+\end{formule}
+\begin{demo}
+(1) Compte de résultat : $RN=(REX-iD)(1-T)$, donc $ROE=\frac{REX(1-T)}{CP}-\frac{i(1-T)D}{CP}$.\\[2pt]
+(2) Bilan retraité, $AE=CP+D$ : $\frac{REX(1-T)}{CP}=\frac{REX(1-T)}{CP+D}\times\frac{CP+D}{CP}=ROCE\left(1+\frac{D}{CP}\right)$.\\[2pt]
+(3) On regroupe : $ROE=ROCE+ROCE\,\frac{D}{CP}-i(1-T)\frac{D}{CP}=ROCE+\big[ROCE-i(1-T)\big]\frac{D}{CP}$.
+\end{demo}
+\begin{minipage}[c]{.5\linewidth}
+{\small\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+\textbf{Exemple du cours}, $AE=100$ & A : 100\pc{} CP & B : 50/50\\ \midrule
+$REX$ & 16 & 16\\
+Intérêts ($i=4$\pc) & 0 & 2\\
+Impôt payé ($T=25$\pc) ; $RN$ & 4 ; 12 & 3,5 ; 10,5\\
+$ROCE$ (impôt \emph{théorique} : 4) & 12\pc & 12\pc\\
+$ROE$ & 12\pc & \textbf{21\pc}\\
+\bottomrule
+\end{tabularx}}\par{\sffamily\footnotesize\color{gris}$AE$, $i$ et $T$ sont déduits du tableau, non écrits dans les notes.}\par\smallskip
+\textbf{Contrôle} : $12+(12-3)\times\frac{50}{50}=21$\pc.\\
+\textbf{Bascule} : $ROCE=i(1-T)\iff REX=i\,AE=4$. En dessous, la dette \emph{coûte} à l'actionnaire : à $REX=2$, le $ROE$ vaut 1,5\pc{} pour A et 0\pc{} pour B.
+\end{minipage}\hfill
+\begin{minipage}[c]{.48\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=4.9cm,xmin=0,xmax=21,ymin=-4,ymax=30,xlabel={$REX$ (pour $AE=100$)},ylabel={$ROE$ (\pc)},xtick={0,4,8,12,16,20},ytick={0,10,20,30},legend style={at={(.02,1)},anchor=north west},axis x line=middle,xlabel style={at={(axis description cs:.5,-.02)},anchor=north}]
+\addplot[rouge,very thick,domain=0:20,samples=2]{1.5*(x-2)};\addlegendentry{B : $D/CP=1$}
+\addplot[bleu,very thick,dashed,domain=0:20,samples=2]{.75*x};\addlegendentry{A : sans dette}
+\fill[encre](axis cs:4,3)circle(2pt);\node[font=\sffamily\scriptsize,anchor=west] at (axis cs:4.9,2){bascule : $REX=4$};
+\draw[gris,dotted,thick](axis cs:16,0)--(axis cs:16,21);\fill[rouge](axis cs:16,21)circle(1.8pt);\fill[bleu](axis cs:16,12)circle(1.8pt);
+\node[font=\sffamily\scriptsize,anchor=south east] at (axis cs:15.8,21){21\pc};\node[font=\sffamily\scriptsize,anchor=north west] at (axis cs:16.2,12){12\pc};
+\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}La pente de B est double : gain et perte sont amplifiés}
+\end{minipage}
+\begin{validite}
+$D$ est la dette \textbf{nette} ; $CP>0$ ; $RN$ sans éléments exceptionnels ; $i$ indépendant de la dette. Ce dernier point est fragile : un prêteur inquiet relève $i$, et l'effet de levier se réduit ou s'inverse.
+\end{validite}
+\begin{demo}[title={POURQUOI CE N'EST PAS GRATUIT · LE RISQUE}]
+\hors{Hors cours} À $i$, $T$ et $D/CP$ fixés, $ROE=ROCE\left(1+\frac{D}{CP}\right)-\text{constante}$, donc $\sigma(ROE)=\left(1+\frac{D}{CP}\right)\sigma(ROCE)$ : risque doublé pour l'actionnaire de B. Même idée dans la formule d'Hamada, citée en cours : $\beta_{CP}=\beta_{AE}\left[1+(1-T)\frac{D}{CP}\right]$ (dette sans risque, valeurs de marché). Le $ROE$ supplémentaire paie ce risque.
+\end{demo}
+\begin{piege}
+\textbf{Changer la structure financière à actif économique constant}, c'est emprunter pour racheter des actions ou rembourser du capital. Emprunter 50 et les garder en caisse ne change \emph{rien} : même dette nette, même levier.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Conclure un cas : l'exemple de Tricky}
+\begin{minipage}[c]{.5\linewidth}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule & 2023 & 2024 & 2025\\ \midrule
+Rentabilité économique & 42,07\pc & 26,79\pc & 17,74\pc\\
+Rentabilité financière & 21,62\pc & 19,05\pc & 25,04\pc\\
+Effet de levier (points) & $-20{,}45$ & $-7{,}74$ & $+7{,}30$\\ \midrule
+$D/CP$ déduit & $\approx-0{,}5$ & $\approx-0{,}3$ & $\approx+0{,}5$\\
+\bottomrule
+\end{tabularx}}
+\end{minipage}\hfill
+\begin{minipage}[c]{.48\linewidth}
+\textbf{Niveau} : 17,74\pc{} est très bon (13 à 15\pc{} est déjà élevé, tous secteurs confondus). \textbf{Évolution} : très mauvaise, 24 points perdus en deux ans. Le $ROE$ remonte en 2025 par la seule hausse de la dette : \textbf{ce n'est pas un bon signal}.
+\end{minipage}\par\smallskip
+\textbf{Lire le signe du levier} (déduction de la fiche, absente des notes). En 2023, le $ROCE$ de 42\pc{} dépasse tout coût de dette plausible : un levier négatif impose $D<0$, une \emph{trésorerie nette}. La dernière ligne, calculée pour $i(1-T)$ entre 0 et 5\pc, sans résultat exceptionnel, montre que cette trésorerie a fondu en deux ans.
+\begin{exemple}[title={CONCLUSION TYPE}]
+\textbf{Forces} : croissance organique forte, marge élevée, CAF en hausse, CAPEX de croissance cohérent avec l'étape 1. \textbf{Faiblesse décisive} : le BFR, faute de pouvoir de négociation, aggravé par les en-cours ; il absorbe plus que le cash généré, et la dette monte. \textbf{Solutions testées} : changer de produit ou de marketing ne règle rien ; créer son circuit de distribution est trop compliqué ; acheter un concurrent est hors de portée (taille, temps) ; reste à se faire racheter. \textbf{Position} : positive sans le problème de BFR ; aucune solution simple n'apparaissant, le risque de faillite l'emporte et l'avis est négatif.
+\end{exemple}
+\textbf{Consignes données pour l'épreuve} (analyse financière de 2 h, calculatrice autorisée)
+\begin{multicols}{2}
+\begin{itemize}
+\item Écrire les \textbf{formules}, donner deux décimales.
+\item Expliquer \textbf{comment et pourquoi} on a retraité le bilan : question annoncée dans les notes.
+\item Soigner l'étape 1 ; aller vite sur le BFR et les flux s'ils n'ont rien de spécial.
+\item Pas de ratio inutilisé, ni d'indicateur mal maîtrisé.
+\item Séparer \textbf{faits} et \textbf{interprétation} ; exposer les arguments adverses comme le feraient leurs défenseurs.
+\item Le constat simple d'abord, la nuance ensuite.
+\item Explorer un \textbf{changement de structure financière}.
+\item Dire les informations manquantes et les hypothèses.
+\item \textbf{Prendre position}, quelle que soit la valorisation.
+\end{itemize}
+\end{multicols}
+
+%------------------------------------------------------------------
+\bloc{Le cadre, et les corrections à porter sur les notes}
+\cle{Fiabilité.} Des comptes certifiés peuvent tromper (affaire Enron). Indices : ratios inhabituels, choix comptables flatteurs (petits achats portés à l'actif), prêteurs qui se retirent. \cle{Gouvernance} : agit-on pour les actionnaires ? \cle{Éthique} : d'autres intérêts sont-ils à satisfaire ? \cle{Risque} : diversifier n'élimine que le risque spécifique, sans réduire la rentabilité attendue (fiches 11, 12). \cle{Efficience} (fiche 08) faible, semi-forte, forte : les prix reflètent les prix passés, toute l'information publique, ou même l'information privée. Si la semi-forte était exacte, analyser des comptes publics ne rapporterait rien.
+\begin{source}[attach title to upper={\par}]
+{\footnotesize\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{70mm}>{\raggedright\arraybackslash}X@{}}
+Page & \textbf{Écrit dans les notes} & \textbf{À lire}\\
+12, 13 & coût net de la dette $i(i-T)$ & $\boldsymbol{i(1-T)}$\\
+13 & formule du $ROE$ : rien après «~$\frac{REX(1-T)}{CP+D}\,*$~» & facteur manquant : $\frac{CP+D}{CP}$\\
+5 & BFR : «~dettes non financières (créances clients)~» & dettes \textbf{fournisseurs}\\
+9 & «~Charges : 100~» ; «~Î : 8~» & \textbf{Produits} : 100, seule lecture donnant $RN=8$ ; intérêts : 8\\
+13 & «~rentabilité en croissance~» & faux pour Tricky : son $ROCE$ \textbf{baisse}\\
+13 & «~le risque de faillite n'augmente pas~» & il croît avec la dette (p. 11), comme la volatilité du résultat\\
+10 & BFR en «~augmentation~» de 26 à $-14$ & c'est une baisse ; signe à vérifier dans le polycopié\\
+8 & «~surévaluation de la production~» (marchandises) & vise les produits finis : une marchandise n'est pas produite\\
+8 & solutions «~simples~» ou «~complexes~» & phrase contradictoire ; retenir : proposer une solution si le cas le permet
+\end{tabularx}}
+\end{source}
+
+%==================================================================
+\partie{QUESTIONS PROBABLES À L'EXAMEN · épreuve annoncée : une analyse financière de 2 h (données fictives)}
+
+\begin{examen}{Retraitez ce bilan (M€), en justifiant chaque choix, puis calculez DFN/EBITDA (EBITDA : 140).\\
+{\normalfont\small\begin{tabular}[t]{@{}l@{ }r@{\quad}l@{ }r@{\quad}l@{ }r@{\qquad}l@{ }r@{\quad}l@{ }r@{}}
+\textbf{Actif} : immobilisations & 640 & Stocks & 90 & Créances clients & 210 & \textbf{Passif} : $CP$ & 420 & Emprunts & 300\\
+Impôts différés actif & 15 & VMP & 60 & Disponibilités & 45 & Provisions risques & 25 & Retraites & 70\\
+&&&&&& Impôts différés passif & 35 & Fournisseurs, État & 210
+\end{tabular}}}
+BFR $=90+210-210=90$ : ces dettes ne portent pas intérêt. $CP=420+25+(35-15)=465$ : provisions proches de réserves, impôts différés compensés. DFN $=300+70-(60+45)=265$ : les retraites sont une dette quasi certaine. Contrôle : $640+90=465+265$.\\
+DFN/EBITDA $=1{,}89$, loin du seuil de 3. \textbf{Ce qui fait la différence :} dire que le ratio serait de 1,39 sans les retraites, et écrire l'hypothèse de trésorerie.
+\end{examen}
+\pagebreak
+\begin{examen}{Logiciels, coûts variables 20\pc{} du CA. La direction parle de «~croissance rentable~». Commentez.\\
+{\normalfont\small\begin{tabular}[t]{@{}l*{3}{r@{\quad}}@{\qquad}l*{3}{r@{\quad}}@{}}
+& N$-2$ & N$-1$ & N & \textcolor{gris}{\itshape résultats à trouver} & N$-2$ & N$-1$ & N\\
+Chiffre d'affaires & 200 & 260 & 338 & Marge d'exploitation & 30,00\pc & 26,15\pc & 22,01\pc\\
+Coûts fixes & 100 & 140 & 196 & Point mort & 125 & 175 & 245\\
+Résultat d'exploitation & 60 & 68 & 74,4 & Écart au point mort & 60,00\pc & 48,57\pc & 37,96\pc
+\end{tabular}}}
+\textbf{Statique} : 22\pc{} est un bon niveau. \textbf{Dynamique} : la marge perd 8 points en deux ans, alors qu'avec un CA à $+30$\pc{} par an et 80\pc{} de marge sur coûts variables elle devrait monter. Les coûts fixes croissent de 40\pc{} par an : \textbf{effet de ciseaux négatif}. Le résultat progresse ($+13$\pc, puis $+9$\pc), mais le point mort se rapproche : en N, un CA en baisse de 10\pc{} réduirait le résultat de 36\pc{} ($e=\frac{338}{93}=3{,}63$).\\
+\textbf{Position :} croissance bénéficiaire, mais de moins en moins. \textbf{À demander :} nature des coûts fixes (futurs produits ou dérive ?), parts du prix et du volume, comparaison au secteur.
+\end{examen}
+
+\begin{examen}{Distributeur, dette nette initiale 40, EBITDA de N : 140. «~DFN/EBITDA = 0,86, donc aucun risque~», écrit un analyste. Commentez le tableau de flux et répondez-lui.\\
+{\normalfont\small\begin{tabular}[t]{@{}l*{3}{r@{\quad}}@{\qquad}l*{3}{r@{\quad}}@{}}
+& N$-2$ & N$-1$ & N & & N$-2$ & N$-1$ & N\\
+CAF & 60 & 80 & 105 & Augmentation de capital & 120 & 0 & 0\\
+Hausse du BFR & 35 & 90 & 140 & Dividendes & 10 & 10 & 10\\
+CAPEX net & 40 & 50 & 60 & \textcolor{gris}{\itshape à trouver :} dette nette finale & $-55$ & 15 & 120
+\end{tabular}}}
+\textbf{Flux.} Trésorerie d'exploitation : $25$ ; $-10$ ; $-35$. FCF : $-15$ ; $-60$ ; $-95$. Sur trois ans, la CAF (245) ne couvre pas même la hausse du BFR (265). Avec 150 de CAPEX et 30 de dividendes, il manque 200, comblés par 120 de capital et 80 de dette nette.\\
+\textbf{Le ratio est juste ($120/140$), la conclusion est fausse.} L'EBITDA ignore le BFR, qui est ici le problème. La dette nette augmente de 105 en N ; à ce rythme et à EBITDA constant, le ratio vaut 1,61, puis 2,36, puis \textbf{3,11 dans trois ans} : seuil de stress franchi.\\
+\textbf{Position :} activité rentable mais non autofinancée ; avis négatif tant que les délais clients ne sont pas renégociés. \textbf{Nuance :} si l'EBITDA croît aussi, le franchissement est retardé, mais le besoin de cash demeure.
+\end{examen}
+
+\begin{examen}{Actif économique 200, $REX$ attendu 24 (6 en crise), dotations 16, $T=25$\pc, $i=5$\pc. Choisissez entre (S1) aucune dette et (S2) dette 100, capitaux propres 100. Une troisième voie est-elle préférable ?}
+$ROCE=\frac{24\times0{,}75}{200}=9$\pc{} ; coût net de la dette 3,75\pc{} ; S2 : $ROE=9+(9-3{,}75)\times\frac{100}{100}=14{,}25$\pc.\par\smallskip
+\begin{minipage}[c]{.45\linewidth}\small
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule Dette & 0 & 100 & 50\\ \midrule
+$ROE$, attendu & 9,00\pc & 14,25\pc & 10,75\pc\\
+$ROE$, crise & 2,25\pc & 0,75\pc & 1,75\pc\\
+DFN/EBITDA, attendu & 0 & 2,50 & 1,25\\
+DFN/EBITDA, crise & 0 & 4,55 & 2,27\\
+\bottomrule
+\end{tabularx}
+\end{minipage}\hfill
+\begin{minipage}[c]{.53\linewidth}
+\textbf{Bascule} : $REX=i\,AE=10$. La crise fait passer S2 sous la bascule \emph{et} au-dessus du seuil de 3.\\
+\textbf{Position :} une dette de 50 garde un levier positif et reste sous 3 en crise : c'est le choix à défendre, sauf activité très stable. \textbf{Réserve :} on suppose $i$ inchangé ; en S2, le prêteur demanderait sans doute plus de 5\pc.
+\end{minipage}
+\end{examen}
+
+\begin{examen}{«~En 2025, le $ROE$ de Tricky passe de 19,05\pc{} à 25,04\pc{} : la performance s'améliore.~» Critiquez.}
+On décompose : $\Delta ROE=\Delta ROCE+\Delta\text{levier}=(17{,}74-26{,}79)+(7{,}30+7{,}74)=-9{,}05+15{,}04=+5{,}99$ points. L'économique \textbf{recule de 9 points} ; tout le gain vient de la structure financière, au prix d'un risque accru.\\
+\textbf{Aller plus loin} \hors{Hors cours} : $ROCE=\frac{\text{NOPAT}}{CA}\times\frac{CA}{AE}$. La marge ne baissant que légèrement, la chute du $ROCE$ depuis 2023 (divisé par 2,4) vient surtout du second facteur : l'actif économique, gonflé par le BFR, a crû plus vite que le CA.\\
+\textbf{À citer aussi :} 17,74\pc{} reste très bon ; et suivre le $ROCE$ n'est pas négliger l'actionnaire, c'est ôter l'effet de la dette.
+\end{examen}
+
+\begin{examen}{X et Y ont le même CA (100) et le même $REX$ (10). Coûts fixes : 10 pour X, 50 pour Y. Laquelle préférez-vous avant une récession ? Et si chacune paie 4 d'intérêts ?}
+$m_X=\frac{10+10}{100}=20$\pc, $m_Y=\frac{10+50}{100}=60$\pc{} ; points morts $\frac{10}{0{,}2}=50$ et $\frac{50}{0{,}6}=83{,}3$. Si le CA baisse de 10\pc, $REX$ tombe à 8 pour X ($-20$\pc), à 4 pour Y ($-60$\pc) : \textbf{X résiste mieux}, à marge pourtant identique.\\
+Après 4 d'intérêts, le résultat avant impôt passe de 6 à 4 pour X ($-33$\pc), de 6 à \textbf{0} pour Y ($-100$\pc). Coûts fixes et dette se cumulent : proche de son point mort, on évite de s'endetter. \textbf{Symétrie :} en reprise, Y gagne le plus.
+\end{examen}
+
+\begin{controle}[title={AVANT DE RENDRE SA COPIE}]
+Immo + BFR = $CP$ + DFN \;·\; hypothèse de trésorerie écrite \;·\; dernière année d'abord, évolution ensuite \;·\; écarts de taux en \textbf{points} \;·\; hausse du BFR = cash en moins \;·\; $ROE=ROCE$ si $D=0$ \;·\; $i(1-T)$, pas $i$ \;·\; ratios tous commentés \;·\; informations manquantes citées \;·\; \textbf{position prise}.
+\end{controle}
+\end{document}

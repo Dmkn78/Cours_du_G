@@ -1,0 +1,342 @@
+\documentclass[10pt]{article}
+\usepackage{fiche}
+% \coupure : autorise un saut de page a l'interieur d'un bloc (memes ressorts que \needspace)
+\newcommand{\coupure}{\par\vskip 0pt plus 6\baselineskip\penalty-100\vskip 0pt plus -6\baselineskip}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\begin{document}
+\fiche{15}{Intérêts, emprunts, VAN et TRI}{Comparer des sommes à des dates différentes, construire un emprunt, choisir un projet}{Mathématiques financières}
+
+\begin{formule}[title={L'ESSENTIEL EN SIX LIGNES}]\aere
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries}l>{$\displaystyle}l<{$}L@{}}
+Intérêts simples & C\longrightarrow C(1+it) & durée $\le1$ an ; intérêt proportionnel au temps\\
+Intérêts composés & S_n=S_0(1+i)^n,\quad S_0\Big(1+\frac im\Big)^{mn},\quad S_0e^{in} & annuels ; $m$ fois par an ; en continu\\
+Annuité constante & A=C\,\frac{i}{1-(1+i)^{-n}} & emprunt $C$, taux $i$, $n$ années\\
+VAN & \sum_{m=1}^{n}F_m(1+i)^{-m}-I & valeur créée, en euros ; on accepte si $\mathit{VAN}\ge0$\\
+TRI & \sum_{m=1}^{n}F_m(1+\mathit{TRI})^{-m}=I & taux qui annule la VAN ; on accepte si $\mathit{TRI}\ge i$\\
+VAN globale & \frac{\sum_{m=1}^{n}F_m(1+y)^{n-m}}{(1+i)^{n}}-I & flux replacés au taux $y$ jusqu'à la fin
+\end{tabularx}
+\end{formule}
+
+%------------------------------------------------------------------
+\bloc{Intérêts simples : taux précompté ou postcompté}
+\idee{Précompté : les intérêts sont retenus dès le départ, on touche donc moins. À taux affiché égal, c'est plus cher pour l'emprunteur.}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lllL@{}}
+\toprule
+ & \textbf{L'emprunteur reçoit} & \textbf{Il rend à l'échéance $t$} & \textbf{Taux d'intérêt équivalent (TIE)}\\ \midrule
+Postcompté (terme échu) & $C$ & $C(1+it)$ & taux précompté équivalent : $i'=\dfrac{i}{1+it}$\\[8pt]
+Précompté (terme à échoir) & $C(1-it)$ & $C$ & taux postcompté équivalent : $i'=\dfrac{i}{1-it}$\\
+\bottomrule
+\end{tabularx}\end{center}
+\begin{demo}
+Taux précompté $i$ donné. On cherche $i'$ postcompté qui fait passer de la somme reçue à la somme rendue : $C(1-it)(1+i't)=C$, donc $1+i't=\frac{1}{1-it}$ et $i'=\frac{i}{1-it}>i$. On isole $i$ pour l'autre formule. \textbf{Décision :} l'emprunteur préfère un prêt postcompté dès que son taux est \emph{inférieur} au TIE du prêt précompté.
+\end{demo}
+\begin{exemple}
+Escompte de 10~M€ de traites à 70 jours. Banque A : 7\pc{} précompté. Banque B : 7,05\pc{} postcompté. Année de 360 jours.\\
+On convertit A : $i'=\frac{0{,}07}{1-0{,}07\times\frac{70}{360}}=7{,}10$\pc{} postcompté $>7{,}05$\pc. \textbf{B est moins chère}, malgré son taux affiché.\\
+Pour s'aligner tout en restant en précompté, A doit proposer $\frac{0{,}0705}{1+0{,}0705\times\frac{70}{360}}=6{,}95$\pc.
+\end{exemple}
+\begin{piege}
+Comparer 7\pc{} et 7,05\pc{} directement. Deux taux ne se comparent qu'après conversion au \textbf{même mode} de paiement. Et $t$ est une fraction d'année, comptée d'habitude sur 360 jours.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Intérêts composés : annuels, fractionnés, continus}
+\idee{Les intérêts produisent eux-mêmes des intérêts. Une seule équation, $S_n=S_0(1+i)^n$ ; on isole ce que l'on cherche.}
+\begin{formule}
+\[ S_0=\frac{S_n}{(1+i)^n}\qquad n=\frac{\ln(S_n/S_0)}{\ln(1+i)}\qquad i=\left(\frac{S_n}{S_0}\right)^{1/n}-1\qquad\text{Intérêts}=S_0\big((1+i)^n-1\big) \]
+\end{formule}
+{\small Passer de 1000 à 1250~€ : à 2\pc, $n=\frac{\ln1{,}25}{\ln1{,}02}=11{,}27$ ans ; en 2 ans, $i=\sqrt{1{,}25}-1=11{,}8$\pc.}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l*{7}{>{\centering\arraybackslash}X}@{}}
+\toprule
+\textbf{100~€, 1 an, 10\pc} & $m=1$ & $m=2$ & $m=4$ & $m=12$ & $m=52$ & $m=365$ & \textbf{continu}\\ \midrule
+Valeur acquise (€) & 110 & 110,25 & 110,38 & 110,47 & 110,51 & 110,52 & 110,52\\
+\bottomrule
+\end{tabularx}\end{center}
+Plus la capitalisation est fréquente, plus la valeur acquise augmente, mais de moins en moins vite : elle tend vers $100\,e^{0{,}1}$.
+\coupure
+\begin{demo}[title={DÉMONSTRATION · LE PASSAGE AU CONTINU}]
+Soit $a_m=\left(1+\frac im\right)^{mn}$. Alors $\ln a_m=mn\ln\left(1+\frac im\right)=in\cdot\dfrac{\ln\left(1+\frac im\right)-\ln1}{\frac im}$. Quand $m\to\infty$, $\frac im\to0$ et le quotient est le taux d'accroissement de $\ln$ en 1 : il tend vers la dérivée $\frac1x$ en $x=1$, soit 1. Donc $\ln a_m\to in$, et $a_m\to e^{in}$ par continuité de l'exponentielle.
+\end{demo}
+\begin{formule}[title={PASSER D'UN TAUX COMPOSÉ $m$ FOIS ($i_m$) AU TAUX CONTINU ($i_c$)}]
+\[ \Big(1+\frac{i_m}{m}\Big)^m=e^{i_c}\qquad\Longrightarrow\qquad i_c=m\ln\Big(1+\frac{i_m}{m}\Big)\qquad\qquad i_m=m\left(e^{i_c/m}-1\right) \]
+\end{formule}
+\begin{exemple}
+10\pc{} par an, composition semestrielle : $i_c=2\ln(1{,}05)=9{,}758$\pc{} en continu. Les deux placements donnent la même valeur acquise, 110,25 pour 100 au bout d'un an.
+\end{exemple}
+\begin{piege}
+« 10\pc{} par an, composition mensuelle » : le taux du mois est $\frac{10}{12}=0{,}833$\pc{} (taux \textbf{proportionnel}), et le rendement réel de l'année est $1{,}00833^{12}-1=10{,}47$\pc. Le taux mensuel \textbf{équivalent} à 10\pc{} de rendement annuel est $1{,}10^{1/12}-1=0{,}797$\pc. \hors{Vocabulaire usuel ; le cours emploie la méthode sans nommer ces deux taux}
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Placer une somme chaque année}
+\idee{Chaque versement capitalise pendant une durée différente : la somme est géométrique.}
+\begin{formule}
+\[ \text{Versement constant }A:\ V=\frac{A(1+i)}{i}\big((1+i)^n-1\big)\qquad\quad\text{Versement croissant de }r\text{ par an}:\ V_n=A(1+i)^n\,\frac{1-\left(\frac{1+r}{1+i}\right)^n}{1-\frac{1+r}{1+i}} \]
+\end{formule}
+\begin{demo}
+Versements en \textbf{début} d'année. Le premier reste $n$ ans, le dernier 1 an. Le $k$-ième vaut $A(1+r)^{k-1}$ et acquiert $A(1+r)^{k-1}(1+i)^{n-k+1}$ : c'est une suite géométrique de premier terme $A(1+i)^n$ et de raison $q=\frac{1+r}{1+i}$. Sa somme est $A(1+i)^n\frac{1-q^n}{1-q}$. Avec $r=0$, on retrouve la première formule.\\
+\textbf{Rappel} (à savoir refaire) : $S=u_1(1+q+\dots+q^{n-1})$, donc $S-qS=u_1(1-q^n)$ et $S=u_1\frac{1-q^n}{1-q}$ si $q\ne1$.
+\end{demo}
+\begin{exemple}
+1000~€ par an, 4 ans, 6\pc. Versement constant : $4637{,}09$~€. Versement augmenté de 2\pc{} par an : $4771{,}19$~€.
+\end{exemple}
+\begin{piege}
+Versements en \emph{fin} d'année : il faut retirer un facteur $(1+i)$, soit $\frac{A}{i}\big((1+i)^n-1\big)=4374{,}62$~€. Si $r=i$, la raison vaut 1 et la formule devient $\frac00$ : chaque terme vaut $A(1+i)^n$, donc $V_n=nA(1+i)^n$.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Emprunts : un tableau, six façons de rembourser}
+\idee{Deux règles suffisent à remplir n'importe quel tableau d'amortissement.}
+\begin{formule}
+\[ \text{Intérêts de l'année}=i\times\text{capital restant dû en début d'année}\qquad\qquad\text{Annuité}=\text{capital remboursé}+\text{intérêts} \]
+\end{formule}
+Exemple suivi dans tout le bloc : \textbf{5~M€, 5 ans, taux fixe de 8\pc.}
+\schema{Annuités en M€, années 1 à 5. Plein : capital remboursé ; hachuré : intérêts. In fine, année 5 : barre coupée (5,4~M€).}{%
+\begin{tikzpicture}[x=1mm,y=8.5mm]
+\newcommand{\barres}[3]{\begin{scope}[shift={(#1,0)}]
+ \draw[gris,line width=.5pt] (-1,0)--(28.5,0);
+ \node[font=\sffamily\bfseries\footnotesize] at (13.6,-.42){#2};
+ \foreach \c/\j [count=\k from 0] in {#3}{
+  \fill[bleu!80] (\k*5.6,0) rectangle ++(4.6,\c);
+  \path[draw=bleu,line width=.4pt,pattern=north east lines,pattern color=ocre] (\k*5.6,\c) rectangle ++(4.6,\j);}
+ \end{scope}}
+\barres{0}{Amort. constant}{1/.4,1/.32,1/.24,1/.16,1/.08}
+\barres{36}{Différé 2 ans}{0/.4,0/.4,1.6667/.4,1.6667/.2667,1.6667/.1333}
+\barres{72}{In fine}{0/.4,0/.4,0/.4,0/.4,1.9/.4}
+\draw[white,line width=2.4pt] (93.4,1.05)--(100,1.35);
+\node[font=\sffamily\scriptsize] at (96.7,2.5){5,4};
+\barres{108}{Annuité constante}{.8523/.4,.9205/.3318,.9941/.2582,1.0736/.1787,1.1595/.0928}
+\barres{144}{Géométrique 10\pc}{.6407/.4,.7961/.3487,.9742/.2851,1.1781/.2071,1.4109/.1129}
+\end{tikzpicture}}
+\coupure
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}llrL@{}}
+\toprule
+\textbf{Mode} & \textbf{Comment on remplit le tableau} & \textbf{Intérêts (€)} & \textbf{Atout / limite pour l'emprunteur}\\ \midrule
+(i) Amortissement constant & capital remboursé $=\frac Cn$ chaque année & 1\,200\,000 & peu d'intérêts / charges lourdes au début\\
+(ii) Différé de $d$ ans & 0 pendant $d$ ans, puis $\frac{C}{n-d}$ & 1\,600\,000 & laisse démarrer le projet / saut ensuite\\
+(iii) In fine & tout le capital la dernière année & 2\,000\,000 & charge légère au début / le plus d'intérêts\\
+(iv) Annuités constantes & $A=C\frac{i}{1-(1+i)^{-n}}=1\,252\,282$ & 1\,261\,410 & charge stable / parfois lourde au début\\
+(v) Annuités $\times(1+g)$ & $A_1=C\,\frac{i-g}{1-\left(\frac{1+g}{1+i}\right)^n}$ ; $g=10$\pc{} : $1\,040\,734$ & 1\,353\,784 & montée progressive, coût contenu\\
+(vi) Annuités $+B$ & $A,\ A+B,\dots$ ; $B=100\,000$ : $A=1\,067\,635$ & 1\,338\,176 & comme (v) ; formule de $A$ ci-dessous\\
+\bottomrule
+\end{tabularx}\end{center}
+\coupure
+\begin{minipage}[c]{.6\linewidth}\small
+\textbf{Tableau (iv), annuités constantes.} On remplit ligne par ligne : intérêts, puis capital $=A-{}$intérêts, puis nouveau capital dû.\par\smallskip
+\begin{tabularx}{\linewidth}{@{}c*{4}{>{\raggedleft\arraybackslash}X}@{}}
+\toprule
+An & Capital dû & Capital remb. & Intérêts & Annuité\\ \midrule
+1 & 5\,000\,000 & 852\,282 & 400\,000 & 1\,252\,282\\
+2 & 4\,147\,718 & 920\,465 & 331\,817 & 1\,252\,282\\
+3 & 3\,227\,253 & 994\,102 & 258\,180 & 1\,252\,282\\
+4 & 2\,233\,151 & 1\,073\,630 & 178\,652 & 1\,252\,282\\
+5 & 1\,159\,521 & 1\,159\,521 & 92\,761 & 1\,252\,282\\ \midrule
+Total & & 5\,000\,000 & 1\,261\,410 & 6\,261\,410\\
+\bottomrule
+\end{tabularx}
+\end{minipage}\hfill
+\begin{minipage}[c]{.37\linewidth}\small
+\textbf{Trois contrôles}
+\begin{itemize}
+\item La colonne « capital remboursé » totalise $C$.
+\item Le dernier capital dû égale le dernier capital remboursé.
+\item Annuités constantes : le capital remboursé augmente de $i$ chaque année ($852\,282\times1{,}08=920\,465$). \hors{Hors cours}
+\end{itemize}
+\smallskip
+\textbf{Raccourci :} total des intérêts $=i\times{}$somme des capitaux dus en début d'année.
+\end{minipage}
+\coupure
+\begin{demo}[title={DÉMONSTRATION · ANNUITÉS CONSTANTES, PUIS EN PROGRESSION GÉOMÉTRIQUE}]
+\textbf{Principe d'équivalence :} le capital prêté égale la valeur actuelle des annuités. L'annuité obtenue est dite \emph{actuariellement neutre} : aucune des deux parties n'est avantagée au départ.\\[2pt]
+La somme est géométrique, de premier terme $\frac{A_1}{1+i}$ et de raison $q=\frac{1+g}{1+i}$ ; de plus $(1+i)(1-q)=i-g$ :
+\[ C=\sum_{k=1}^{n}\frac{A_1(1+g)^{k-1}}{(1+i)^k}=\frac{A_1}{1+i}\cdot\frac{1-q^n}{1-q}=A_1\,\frac{1-q^n}{i-g}\qquad\Longrightarrow\qquad A_1=C\,\frac{i-g}{1-q^n}. \]
+Avec $g=0$ : $C=A\,\frac{1-(1+i)^{-n}}{i}$. Si $g=i$, chaque terme vaut $\frac{A_1}{1+i}$ et $A_1=\frac{C(1+i)}{n}$.
+\end{demo}
+\coupure
+\begin{demo}[title={DÉMONSTRATION · PROGRESSION ARITHMÉTIQUE}]
+Annuités $A,\ A+B,\dots,\ A+(n-1)B$. On sépare $C=P_1+P_2$ : la partie constante $P_1=A\,\frac{1-(1+i)^{-n}}{i}$ et la partie croissante
+\[ P_2=\sum_{k=2}^{n}\frac{(k-1)B}{(1+i)^k}=\frac{B}{(1+i)^2}\left(1+2x+3x^2+\dots+(n-1)x^{n-2}\right),\qquad x=\frac{1}{1+i}. \]
+La parenthèse est $f'(x)$ pour $f(x)=1+x+\dots+x^{n-1}=\frac{1-x^n}{1-x}$. Donc $f'(x)=\dfrac{1-x^n-nx^{n-1}(1-x)}{(1-x)^2}$.\\[3pt]
+Or $1-x=\frac{i}{1+i}$, donc $\frac{1}{(1+i)^2(1-x)^2}=\frac{1}{i^2}$ et $nx^{n-1}(1-x)=ni(1+i)^{-n}$. Il reste
+\[ P_2=B\,\frac{1-(1+i)^{-n}(1+ni)}{i^2}\qquad\Longrightarrow\qquad A=\frac{i}{1-(1+i)^{-n}}\left(C-B\,\frac{1-(1+i)^{-n}(1+ni)}{i^2}\right). \]
+\end{demo}
+\coupure
+\begin{piege}
+« L'emprunt in fine est le plus cher : 2~M€ d'intérêts contre 1,2~M€. » Ces totaux additionnent des euros de dates différentes. Actualisées à 8\pc, les annuités des \textbf{six} modes valent toutes exactement 5~M€ : le taux de revient est le même, 8\pc. On paie plus d'intérêts parce qu'on garde le capital \textbf{plus longtemps}.
+\end{piege}
+\begin{source}
+Séances 1 et 2, p. 12, tableau des annuités constantes : les totaux imprimés $1\,261\,140$ et $6\,261\,140$ contiennent une inversion de chiffres. Lire $\mathbf{1\,261\,410}$ et $\mathbf{6\,261\,410}$.
+\end{source}
+
+%------------------------------------------------------------------
+\bloc{Délai de récupération}
+\idee{En combien de temps les flux cumulés remboursent-ils la mise $I$ ? On accepte si ce délai est inférieur à la limite fixée par l'entreprise.}
+\begin{minipage}[c]{.58\linewidth}\small
+Projet : $I=500$, taux d'actualisation 7\pc.\par\smallskip
+\begin{tabularx}{\linewidth}{@{}l*{5}{>{\raggedleft\arraybackslash}X}@{}}
+\toprule
+Année & 1 & 2 & 3 & 4 & 5\\ \midrule
+Flux nets & 100 & 120 & 160 & 180 & 200\\
+Cumul & 100 & 220 & 380 & \textbf{560} & 760\\
+Flux actualisés & 93,46 & 104,81 & 130,61 & 137,32 & 142,60\\
+Cumul actualisé & 93,46 & 198,27 & 328,88 & 466,20 & \textbf{608,80}\\
+\bottomrule
+\end{tabularx}
+\end{minipage}\hfill
+\begin{minipage}[c]{.39\linewidth}\small
+\textbf{Délai simple :} entre 3 et 4 ans.
+\[ d=3+\frac{500-380}{560-380}=3{,}67\text{ ans} \]
+\textbf{Délai actualisé :} entre 4 et 5 ans.
+\[ d=4+\frac{500-466{,}20}{608{,}80-466{,}20}=4{,}24\text{ ans} \]
+\end{minipage}
+\coupure
+\begin{validite}
+L'interpolation suppose des flux \textbf{réguliers} pendant l'année. Le critère est sommaire : il ignore les flux postérieurs au délai, le seuil de rejet est arbitraire, et il décourage les projets longs ou innovants. On l'utilise en \emph{complément}.
+\end{validite}
+\begin{exemple}[title={QUESTION TYPE}]
+Limite : 3 ans. On peut augmenter le flux de l'année 2, en baissant d'autant celui de l'année 4. À partir de quel flux $x$ le projet passe-t-il ? $100+x+160\ge500\iff x\ge240$. Le flux de l'année 4 tombe alors à $180-120=60$ au plus.
+\end{exemple}
+
+%------------------------------------------------------------------
+\bloc{VAN : la valeur créée}
+\idee{On paie $I$ aujourd'hui ; la VAN dit combien on reçoit \textbf{en plus}, en euros d'aujourd'hui.}
+\begin{formule}
+\[ \mathit{VAN}=\sum_{m=1}^{n}F_m(1+i)^{-m}-I\qquad\qquad\text{Flux constant : }\mathit{VA}=F\,\frac{1-(1+i)^{-n}}{i}\qquad\text{Flux croissant de }g:\ \mathit{VA}=F\,\frac{1-\left(\frac{1+g}{1+i}\right)^n}{i-g} \]
+\end{formule}
+\begin{itemize}
+\item \cle{Décision.} Un projet : on accepte si $\mathit{VAN}\ge0$. Deux projets : on retient la VAN la plus élevée.
+\item \cle{Titre coté.} On remplace $I$ par la valeur de marché $V$. $\mathit{VAN}>0$ : titre sous-évalué, on achète ; $\mathit{VAN}<0$ : surévalué, on vend. Sur un marché efficient, la VAN d'un titre est nulle, aux écarts très temporaires près.
+\item \cle{Taux $i$.} C'est le coût moyen pondéré du capital : $\mathit{CMPC}=K_C\,\frac{CP}{CP+D}+K_D(1-\text{taux d'impôt})\,\frac{D}{CP+D}$, avec $K_C$ le rendement exigé par les actionnaires et $K_D$ le taux moyen de la dette (intérêts déductibles).
+\end{itemize}
+\coupure
+\begin{exemple}
+Projet du bloc 5 : $\mathit{VAN}=608{,}80-500=\mathbf{108{,}80}$. Le projet rembourse la mise, rémunère les fonds à 7\pc, et crée encore 108,80.\\
+CMPC avec 60\pc{} de fonds propres à 10\pc, 40\pc{} de dette à 5\pc, impôt 25\pc{} : $0{,}6\times10+0{,}4\times5\times0{,}75=7{,}5$\pc.
+\end{exemple}
+\begin{validite}
+Le CMPC ne convient que si le projet a le \textbf{même risque} que l'entreprise ; sinon, on ajoute une prime de risque. Selon le cours, plus de dette fait habituellement baisser le CMPC ; c'est à nuancer, car $K_C$ monte avec l'endettement. \hors{Nuance hors cours}
+\end{validite}
+\coupure
+\begin{source}
+Séances 1 et 2, p. 18 et 19 : les deux formules de $\mathit{VA}$ y gardent un facteur $\frac{1}{1+i}$ en trop dans leur dernière égalité ; celles du cadre ci-dessus sont justes (test $F=100$, 7\pc, 4 ans : 338,72, et non 316,56). P. 19 : dans la VAN chiffrée, lire $200(1{,}07)^{\mathbf{-5}}$ et non $200(1{,}07)^5$.
+\end{source}
+
+%------------------------------------------------------------------
+\bloc{TRI : le taux qui annule la VAN, et ses limites}
+\idee{Le TRI est le rendement moyen du projet. Il est commode pour accepter ou refuser \textbf{un} projet, trompeur pour en \textbf{classer} deux.}
+\begin{demo}[title={DÉMONSTRATION · UN SEUL TRI QUAND TOUS LES FLUX SONT POSITIFS}]
+Si les $F_m$ sont positifs et non tous nuls, chaque $F_m(1+i)^{-m}$ décroît avec $i$ : la VAN est \textbf{strictement décroissante}, de $\sum F_m-I$ (en $i=0$) vers $-I$ (quand $i\to\infty$). Si $\sum F_m>I$, elle s'annule donc une fois et une seule pour $i>0$, et $\mathit{VAN}(i)\ge0\iff i\le \mathit{TRI}$ : pour un projet \textbf{seul}, VAN et TRI donnent la même décision.
+\end{demo}
+\coupure
+\begin{minipage}[c]{.55\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=6cm,xmin=0,xmax=36,ymin=-1200,ymax=4000,xlabel={taux d'actualisation (\pc)},ylabel={VAN},xtick={0,5,...,35},ytick={-1000,0,...,4000},legend style={at={(.99,.99)},anchor=north east}]
+\addplot[rouge,very thick,dashed,domain=0:35,samples=70]{1100/(1+x/100)+1100/(1+x/100)^2+1100/(1+x/100)^3+1100/(1+x/100)^4+1100/(1+x/100)^5-3000};\addlegendentry{projet A}
+\addplot[vert,very thick,domain=0:35,samples=70]{300/(1+x/100)+500/(1+x/100)^2+800/(1+x/100)^3+2200/(1+x/100)^4+2800/(1+x/100)^5-3000};\addlegendentry{projet B}
+\draw[encre,line width=.6pt] (axis cs:0,0)--(axis cs:35,0);
+\draw[gris,densely dotted,line width=.8pt] (axis cs:18.585,-900)--(axis cs:18.585,1500);
+\fill[encre] (axis cs:18.585,394.8) circle (1.8pt);
+\node[font=\sffamily\scriptsize,anchor=south,align=center] at (axis cs:18.585,1500){$i^*=18{,}58$\pc};
+\node[font=\sffamily\scriptsize,text=vert,anchor=south] at (axis cs:7,-1000){on préfère B};
+\node[font=\sffamily\scriptsize,text=rouge,anchor=south] at (axis cs:28.5,350){on préfère A};
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.43\linewidth}\small
+\textbf{Conflit de critères.} Même mise : 3000.\par\smallskip
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}
+\toprule
+ & \textbf{A} & \textbf{B}\\ \midrule
+Flux 1 à 5 & $5\times1100$ & 300 ; 500 ; 800 ;\\
+ & & 2200 ; 2800\\
+VAN à 10\pc & 1169,9 & \textbf{1528,2}\\
+TRI & \textbf{24,32\pc} & 22,56\pc\\
+Délai simple & \textbf{2,73 ans} & 3,64 ans\\
+\bottomrule
+\end{tabularx}\par\smallskip
+La VAN choisit B, le TRI choisit A. \textbf{On suit la VAN}, car son hypothèse de réinvestissement est plus plausible.
+\end{minipage}
+\coupure
+\begin{itemize}
+\item \cle{Origine du conflit.} Multiplions $I=\sum F_m(1+\mathit{TRI})^{-m}$ par $(1+\mathit{TRI})^n$ : $I(1+\mathit{TRI})^n=\sum F_m(1+\mathit{TRI})^{n-m}$. Le TRI n'est le rendement effectif sur $n$ années que si les flux sont replacés \textbf{au TRI}, taux propre au projet et sans lien avec le marché. La VAN suppose un replacement au taux d'actualisation, un taux de marché.
+\item \cle{Taux d'indifférence $i^*$.} C'est le taux qui égalise les deux VAN, donc le TRI du projet « différence ». Flux B$-$A : $0$ ; $-800$ ; $-600$ ; $-300$ ; $+1100$ ; $+1700$, d'où $i^*=18{,}58$\pc. Si $i<i^*$, on préfère B ; si $i>i^*$, on préfère A.
+\item \cle{Calcul numérique.} \emph{Bisection} (projet B, $x=1+r$) : on cherche le zéro de $f(x)=3000x^5-300x^4-500x^3-800x^2-2200x-2800$ ; $f(1{,}175)=-1153<0$ et $f(1{,}2375)=308>0$, donc la racine est entre les deux ; on coupe l'intervalle en deux et on recommence, jusqu'à $x=1{,}2256$, soit 22,56\pc. \emph{Newton-Raphson} : $x_{k+1}=x_k-\frac{f(x_k)}{f'(x_k)}$, plus rapide ; pour A, $1{,}10\to1{,}319\to1{,}254\to1{,}243$, soit 24,32\pc.
+\end{itemize}
+\coupure
+\begin{piege}
+\textbf{TRI multiples ou absent.} Si la suite des flux change de signe plus d'une fois (coût de fermeture ou de dépollution en fin de vie), l'équation peut avoir plusieurs solutions, ou aucune : le critère devient inutilisable. Le nombre de changements de signe est un \textbf{maximum}, pas le nombre exact de TRI. On revient alors à la VAN.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{VAN globale et TRI global : dire à quel taux on réinvestit}
+\idee{Au lieu de laisser l'hypothèse de réinvestissement implicite, on la choisit : taux $y$.}
+\begin{formule}
+\[ \mathit{VANG}=\frac{\sum_{m=1}^{n}F_m(1+y)^{n-m}}{(1+i)^n}-I\qquad\qquad \mathit{TRIG}=\left(\frac{\sum_{m=1}^{n}F_m(1+y)^{n-m}}{I}\right)^{1/n}-1 \]
+\end{formule}
+\begin{demo}
+On capitalise chaque flux de $m$ à $n$ au taux $y$ ; la valeur acquise totale $\mathit{VF}$ est disponible en $n$, on l'actualise \textbf{sur $n$ années}. Le TRIG annule la VANG : $I(1+\mathit{TRIG})^n=\mathit{VF}$, d'où la formule, sans résolution numérique.\\
+\textbf{Comparaison avec la VAN} (flux intermédiaires positifs) : $\frac{(1+y)^{n-m}}{(1+i)^n}=(1+i)^{-m}\left(\frac{1+y}{1+i}\right)^{n-m}$. Donc $\mathit{VANG}=\mathit{VAN}$ si $y=i$, $\mathit{VANG}>\mathit{VAN}$ si $y>i$, $\mathit{VANG}<\mathit{VAN}$ si $y<i$.
+\end{demo}
+\begin{exemple}
+Projets A et B, $i=10$\pc, $y=12$\pc{} : $\mathit{VF}_A=6988{,}13$ et $\mathit{VF}_B=7442{,}04$. $\mathit{VANG}$ : 1339,1 pour A, \textbf{1620,9} pour B. $\mathit{TRIG}$ : 18,43\pc{} pour A, \textbf{19,93\pc} pour B. Les deux critères globaux désignent B : le conflit a disparu.
+\end{exemple}
+\begin{source}
+Séances 1 et 2, p. 24 et 25 : les formules de VANG et TRIG sont imprimées avec $(1+i)^{\mathbf{-m}}$. Il faut $(1+i)^{\mathbf{-n}}$. Avec $-m$, la propriété « $\mathit{VANG}=\mathit{VAN}$ si $y=i$ », énoncée p. 25, serait fausse. Le corrigé de l'examen 2026 (question I, fiche 16) utilise bien l'exposant de fin de projet. P. 24 : « autant de TRI différents qu'il y a de changements de signes » est un maximum, pas une égalité.
+\end{source}
+
+\coupure
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{\raggedright\arraybackslash}p{42mm}LL@{}}
+\toprule
+\textbf{Critère} & \textbf{On accepte si} & \textbf{Force} & \textbf{Limite}\\ \midrule
+Délai & délai $\le$ limite interne & simple, mesure la liquidité & ignore la suite du projet ; seuil arbitraire\\
+VAN & $\mathit{VAN}\ge0$ & valeur créée en euros ; classement à privilégier & dépend de $i$ ; réinvestissement implicite à $i$\\
+TRI & $\mathit{TRI}\ge i$ & un taux, facile à communiquer & réinvestissement implicite au TRI ; peut être multiple ou absent\\
+VANG, TRIG & $\mathit{VANG}\ge0$, $\mathit{TRIG}\ge i$ & réinvestissement explicite & il faut justifier $y$\\
+\bottomrule
+\end{tabularx}\end{center}
+
+%==================================================================
+\partie{QUESTIONS PROBABLES À L'EXAMEN · trois des cinq questions de janvier 2026 portaient sur ces notions (fiche 16)}
+
+\begin{examen}{Emprunt $C$, taux $i$, $n$ annuités constantes $A$. Démontrez que le capital restant dû juste après la $k$-ième annuité est $A\,\frac{1-(1+i)^{-(n-k)}}{i}$. Application : 5~M€, 8\pc, 5 ans, remboursement anticipé après 2 ans.}
+La dette capitalisée, moins les annuités déjà versées et capitalisées : $D_k=C(1+i)^k-A\,\frac{(1+i)^k-1}{i}$.\\
+Or $C=A\,\frac{1-(1+i)^{-n}}{i}$, donc $D_k=\frac Ai\left[(1+i)^k-(1+i)^{k-n}-(1+i)^k+1\right]=A\,\frac{1-(1+i)^{-(n-k)}}{i}$.\\
+\textbf{Lecture :} c'est la valeur actuelle des annuités \emph{restantes}. Application : $1\,252\,282\times\frac{1-1{,}08^{-3}}{0{,}08}=3\,227\,253$~€.
+\end{examen}
+\coupure
+\begin{examen}{Une entreprise compare un prêt in fine (2~M€ d'intérêts) et un amortissement constant (1,2~M€), au même taux de 8\pc. Le directeur financier conclut que le second coûte 40\pc{} de moins. Critiquez.}
+Les sommes comparées tombent à des dates différentes. À 8\pc, la valeur actuelle des deux séries d'annuités est \textbf{la même}, 5~M€ : le taux de revient est de 8\pc{} dans les deux cas. L'écart de 0,8~M€ rémunère un capital conservé plus longtemps : la somme des capitaux dus est de 25~M€ contre 15~M€, et $8\pc\times10=0{,}8$.\\
+\textbf{Le vrai critère :} que rapporte l'argent conservé ? Plus de 8\pc : l'in fine est préférable ; moins : l'amortissement constant. S'ajoute le risque de ne pas pouvoir rembourser 5~M€ d'un coup.
+\end{examen}
+\coupure
+\begin{examen}{Projets A et B du bloc 7. Le coût du capital est de 10\pc. Sans recalculer les VAN, justifiez le choix de B à partir du taux d'indifférence. Que devient ce choix à 20\pc{} ?}
+Passer de A à B revient à renoncer à 800, 600 et 300 (années 1 à 3) pour recevoir 1100 et 1700 (années 4 et 5). Ce projet « différence » rapporte 18,58\pc. Il coûte 10\pc : il crée de la valeur, donc \textbf{B}.\\
+À 20\pc{} $>18{,}58$\pc, la différence détruit de la valeur : on préfère \textbf{A}. Contrôle : $\mathit{VAN}_A=289{,}7>\mathit{VAN}_B=246{,}4$.\\
+\textbf{Ce qui fait la différence :} c'est le coût du capital qui décide ; le TRI, plus élevé pour A quel que soit $i$, ne le voit pas.
+\end{examen}
+\coupure
+\begin{examen}{Un projet a pour flux $-1000$ ; $+2300$ ; $-1320$ (démantèlement). Calculez son TRI et dites s'il faut l'accepter à 8\pc, puis à 15\pc.}
+Avec $x=1+r$ : $-1000x^2+2300x-1320=0$, discriminant $2300^2-4\times1000\times1320=10\,000$, donc $x=1{,}10$ ou $1{,}20$. \textbf{Deux TRI : 10\pc{} et 20\pc}, pour deux changements de signe. La règle « $\mathit{TRI}\ge i$ » n'a plus de sens.\\
+On utilise la VAN : à 8\pc, $\mathit{VAN}=-2{,}06$, on \textbf{refuse} ; à 15\pc, $\mathit{VAN}=+1{,}89$, on \textbf{accepte}. La VAN n'est positive qu'entre les deux TRI. C'est logique : un taux plus élevé allège le coût lointain du démantèlement.
+\end{examen}
+\coupure
+\begin{examen}{Démontrez que, pour deux projets de même mise $I$ et de même durée $n$, VAN globale et TRI global donnent toujours le même classement. À quelle condition ce classement change-t-il ?}
+À $y$ donné, $\frac{VF}{(1+i)^n}-I$ et $\left(\frac{VF}{I}\right)^{1/n}-1$ sont deux fonctions \textbf{croissantes de la même quantité} $\mathit{VF}=\sum F_m(1+y)^{n-m}$. Le meilleur $\mathit{VF}$ gagne sur les deux critères : pas de conflit.\\
+Le classement ne dépend pas de $i$, seulement de $y$. Pour A et B, il bascule à $y=18{,}58$\pc, le taux d'indifférence : B en dessous, A au-dessus. \textbf{Hypothèses à citer :} même mise, même durée ; sinon, le conflit peut réapparaître.
+\end{examen}
+\coupure
+\begin{examen}{Banque 1 : 10\pc{} l'an, composition semestrielle. Banque 2 : 9,8\pc{} l'an en continu. Où placer son argent pour 3 ans ? La réponse dépend-elle de la durée ?}
+On convertit : $i_c=2\ln(1{,}05)=9{,}758$\pc{} $<9{,}8$\pc. \textbf{Banque 2} (rendement annuel réel : 10,30\pc{} contre 10,25\pc).\\
+Sur 3 ans, 1000~€ deviennent $1000\times1{,}05^6=1340{,}10$ contre $1000\,e^{0{,}294}=1341{,}78$. Le classement ne dépend pas de la durée (en semestres entiers).
+\end{examen}
+\coupure
+\begin{examen}{Vrai ou faux, en justifiant : « Emprunter un an à 8\pc{} précompté ou postcompté, c'est équivalent. »}
+\textbf{Faux.} Précompté : l'emprunteur reçoit $0{,}92\,C$ et rend $C$. Taux postcompté équivalent : $\frac{0{,}08}{1-0{,}08}=8{,}70$\pc. L'écart $i'-i=\frac{i^2t}{1-it}$ est positif et croît avec $i$ et avec $t$ : négligeable sur quelques jours, sensible sur un an.
+\end{examen}
+
+\begin{controle}[title={AVANT DE RENDRE SA COPIE}]
+Taux et durée dans la \textbf{même unité} \;·\; versements en début ou en fin de période ? \;·\; capital remboursé total $=C$ \;·\; $\mathit{VAN}$ à $i=0$ : somme des flux, mise déduite \;·\; VAN positive $\iff i<\mathit{TRI}$ si un seul changement de signe \;·\; VANG : exposant $n$, une seule fois \;·\; conclure par une \textbf{décision}.
+\end{controle}
+\end{document}

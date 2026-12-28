@@ -1,0 +1,248 @@
+\documentclass[10pt]{article}
+\usepackage{fiche}
+\begin{document}
+\fiche{13}{APT : le modèle d'évaluation par arbitrage}{Plusieurs facteurs de risque, une seule exigence : pas d'arbitrage}{Marchés Financiers 1}
+
+\begin{formule}[title={L'ESSENTIEL EN QUATRE LIGNES}]
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries}l>{$\displaystyle}l<{$}X@{}}
+Moteur & R_{it}=\lambda_{0i}+\lambda_{i1}F_{1t}+\dots+\lambda_{ir}F_{rt}+\epsilon_{it} & $r$ facteurs communs, plus un risque propre au titre\\[3pt]
+Argument & \text{même risque}\Rightarrow\text{même rentabilité espérée} & sinon, arbitrage : gain sans mise ni risque\\[3pt]
+Résultat & E(R_i)=R_f+\sum_{j=1}^{r}\lambda_{ij}\,\big(E(F_j)-R_f\big) & une prime par facteur, proportionnelle à la sensibilité\\[-1pt]
+Limite & r=\,? \qquad F_j=\,? & la théorie ne donne ni le nombre ni l'identité des facteurs
+\end{tabularx}
+\end{formule}
+{\footnotesize\color{gris}\textbf{Notations.} $\lambda_{ij}$ : sensibilité de l'actif $i$ au facteur $j$. $\gamma_j$ : prime de risque du facteur $j$. $\gamma_0$ : rentabilité sans risque. AOA : absence d'opportunité d'arbitrage. APT : \emph{arbitrage pricing theory}, appelée aussi MEA. CAPM = MEDAF (fiche 12).}
+
+%------------------------------------------------------------------
+\bloc{Pourquoi un autre modèle, et sous quelles hypothèses}
+\idee{Le MEDAF exige un portefeuille de marché efficient. L'APT ne demande presque que l'absence d'arbitrage.}
+\begin{minipage}[t]{.42\linewidth}\vspace{0pt}
+\textbf{Ce que l'APT abandonne}
+\begin{itemize}
+\item Le portefeuille de marché est efficient au sens moyenne-variance.
+\item Les préférences sont quadratiques, ou les rentabilités sont normales.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{.55\linewidth}\vspace{0pt}
+\textbf{Ce que l'APT suppose}
+\begin{itemize}
+\item \cle{H1} Le nombre d'actifs $N$ est assez grand pour appliquer la loi des grands nombres.
+\item \cle{H2} Le marché ne permet \textbf{aucun arbitrage}.
+\item \cle{H3} Les rentabilités suivent une structure \textbf{factorielle linéaire} à $r$ facteurs.
+\end{itemize}
+\end{minipage}\par\smallskip
+\schema{À quoi sert chaque hypothèse : la chaîne logique du modèle}{%
+\begin{tikzpicture}[node distance=5.5mm]
+\node[etape,text width=36mm](a){\textbf{H3} · modèle factoriel\\ le risque se résume\\ aux sensibilités $\lambda_{ij}$};
+\node[etape,text width=36mm,right=of a](b){\textbf{H1} · beaucoup d'actifs\\ le risque propre $\epsilon$\\ s'élimine};
+\node[etape,text width=36mm,right=of b](c){\textbf{H2} · pas d'arbitrage\\ mêmes $\lambda$, donc même\\ rentabilité espérée};
+\node[verif,text width=36mm,right=of c](d){\textbf{Résultat}\\ $E(R_i)$ est linéaire\\ en $\lambda_{i1},\dots,\lambda_{ir}$};
+\draw[fleche](a)--(b);\draw[fleche](b)--(c);\draw[fleche](c)--(d);
+\end{tikzpicture}}
+
+%------------------------------------------------------------------
+\bloc{Le modèle factoriel : d'où viennent les rentabilités}
+\idee{Une rentabilité réalisée, c'est la rentabilité attendue, plus les surprises communes, plus une surprise propre au titre.}
+\begin{formule}
+\[ R_{it}=\lambda_{0i}+\sum_{j=1}^{r}\lambda_{ij}F_{jt}+\epsilon_{it}\qquad\Longleftrightarrow\qquad R_{it}=E(R_i)+\sum_{j=1}^{r}\lambda_{ij}\underbrace{\big(F_{jt}-E(F_j)\big)}_{\text{surprise sur }F_j}+\epsilon_{it} \]
+\end{formule}
+\begin{demo}
+On prend l'espérance de la première forme. Comme $E(\epsilon_{it})=0$ : $E(R_i)=\lambda_{0i}+\sum_j\lambda_{ij}E(F_j)$. On soustrait cette égalité de la première : $\lambda_{0i}$ disparaît, il reste la seconde forme.
+\end{demo}
+\begin{validite}
+$\epsilon_{it}$ est i.i.d., de moyenne nulle et de variance $\sigma^2_{\epsilon_i}$ ; $E(\epsilon_i\epsilon_h)=0$ pour $i\neq h$ (les risques propres ne sont pas liés entre eux) ; $E(\epsilon_iF_j)=0$ (ils ne sont pas liés aux facteurs).
+\end{validite}
+\begin{exemple}
+$E(R_i)=15$\pc, $\lambda_{i1}=1$, $\lambda_{i2}=0{,}6$. Le facteur 1 dépasse son espérance de 2 points, le facteur 2 lui est inférieur de 1 point, $\epsilon_{it}=0$. Rentabilité réalisée : $15+1\times2+0{,}6\times(-1)=16{,}4$\pc.
+\end{exemple}
+\begin{piege}
+Ne pas confondre les deux relations. Le \textbf{modèle générateur} décrit une rentabilité \emph{réalisée} (aléatoire). La \textbf{relation d'équilibre} porte sur une rentabilité \emph{espérée} (un nombre). La première est une hypothèse, la seconde un résultat.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{L'arbitrage sur un exemple : trois portefeuilles définissent un plan}
+\idee{Avec deux facteurs, trois portefeuilles bien diversifiés fixent le prix du risque. Tout autre portefeuille doit se trouver sur le même plan.}
+\begin{minipage}[c]{.47\linewidth}
+\begin{tabularx}{\linewidth}{@{}Xccc@{}}
+\toprule Portefeuille & $E(R_i)$ & $\lambda_{i1}$ & $\lambda_{i2}$\\ \midrule
+A & 15 & 1,0 & 0,6\\
+B & 14 & 0,5 & 1,0\\
+C & 10 & 0,3 & 0,2\\ \midrule
+\textbf{D} (observé) & \textbf{15} & 0,6 & 0,6\\
+\textbf{H} $=\frac13(A+B+C)$ & \textbf{13} & 0,6 & 0,6\\
+\bottomrule
+\end{tabularx}\par\smallskip
+On cherche $\gamma_0,\gamma_1,\gamma_2$ tels que $E(R_i)=\gamma_0+\gamma_1\lambda_{i1}+\gamma_2\lambda_{i2}$ :
+\[\begin{aligned}
+A-B&:\ 0{,}5\gamma_1-0{,}4\gamma_2=1\\
+A-C&:\ 0{,}7\gamma_1+0{,}4\gamma_2=5
+\end{aligned}\]
+Somme : $1{,}2\gamma_1=6$, donc $\gamma_1=5$, puis $\gamma_2=3{,}75$ et $\gamma_0=15-5-2{,}25=7{,}75$.
+\end{minipage}\hfill
+\begin{minipage}[c]{.5\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[width=\linewidth,height=7.2cm,view={-38}{16},xmin=0,xmax=1.2,ymin=0,ymax=1.2,zmin=6,zmax=18.5,
+  xlabel={$\lambda_1$},ylabel={$\lambda_2$},zlabel={$E(R)$ en \pc},xtick={0,.4,.8,1.2},ytick={0,.4,.8,1.2},ztick={6,10,14,18},
+  /pgf/number format/use comma,label style={font=\sffamily\footnotesize},tick label style={font=\sffamily\scriptsize},grid=major,grid style={gris!15},axis line style={gris}]
+\addplot3[surf,shader=flat,draw=bleu!45,fill=bleu!10,fill opacity=.75,samples=7,samples y=7,domain=0:1.2,y domain=0:1.2]{7.75+5*x+3.75*y};
+\addplot3[only marks,mark=*,mark size=1.8pt,color=bleu] coordinates{(1,.6,15)(.5,1,14)(.3,.2,10)};
+\addplot3[only marks,mark=square*,mark size=2pt,color=encre] coordinates{(.6,.6,13)};
+\addplot3[only marks,mark=triangle*,mark size=2.8pt,color=rouge] coordinates{(.6,.6,15)};
+\draw[rouge,-{Latex[length=1.6mm]},line width=.8pt] (axis cs:.6,.6,14.7)--(axis cs:.6,.6,13.25);
+\node[font=\sffamily\bfseries\scriptsize,bleu,anchor=south] at (axis cs:1,.6,15.1){A};
+\node[font=\sffamily\bfseries\scriptsize,bleu,anchor=south] at (axis cs:.5,1,14.1){B};
+\node[font=\sffamily\bfseries\scriptsize,bleu,anchor=north] at (axis cs:.3,.2,9.9){C};
+\node[font=\sffamily\bfseries\scriptsize,encre,anchor=north] at (axis cs:.6,.6,12.8){H};
+\node[font=\sffamily\bfseries\scriptsize,rouge,anchor=south] at (axis cs:.6,.6,15.2){D};
+\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Le plan $E(R)=7{,}75+5\lambda_1+3{,}75\lambda_2$ : D est au-dessus, H dessus}
+\end{minipage}
+\begin{formule}
+\[ E(R_i)=7{,}75+5\,\lambda_{i1}+3{,}75\,\lambda_{i2}\qquad\text{D devrait rapporter }7{,}75+5\times0{,}6+3{,}75\times0{,}6=13\pc,\text{ il rapporte }15\pc \]
+\end{formule}
+\textbf{L'arbitrage.} D et H ont le même risque, mais D rapporte plus : on \textbf{achète D} et on \textbf{vend H à découvert}.
+\begin{center}
+\begin{tabularx}{.94\linewidth}{@{}Xrrrr@{}}
+\toprule Position (pour 100~€) & Mise initiale & Gain espéré & Exposition à $F_1$ & Exposition à $F_2$\\ \midrule
+Achat de D & $-100$ & $+15$ & $+60$ & $+60$\\
+Vente de H & $+100$ & $-13$ & $-60$ & $-60$\\ \midrule
+\textbf{Total} & \textbf{0} & $\mathbf{+2}$ & \textbf{0} & \textbf{0}\\
+\bottomrule
+\end{tabularx}\end{center}
+Le gain de 2~€ ne dépend pas des facteurs. Il est \textbf{certain} parce que D et H sont bien diversifiés ($\epsilon\approx0$). Les achats font monter le prix de D, donc baisser sa rentabilité espérée ; les ventes ont l'effet inverse sur H. L'arbitrage s'arrête quand tous les portefeuilles sont sur un même plan.
+\begin{piege}
+« Au-dessus du plan » veut dire \textbf{rentabilité trop élevée}, donc prix \textbf{trop bas} : on achète. L'erreur classique est de vendre l'actif « trop haut ».
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Démonstration générale de la relation d'équilibre}
+\idee{On construit un portefeuille sans mise et sans risque. Son gain doit être nul. Donc $E(R_i)$ est linéaire en $\lambda$.}
+\begin{demo}[title={DÉMONSTRATION · CAS $r=2$}]
+\textbf{Étape 1, modèle.} Par H3 : $R_{it}=E(R_i)+\lambda_{i1}\big(F_{1t}-E(F_1)\big)+\lambda_{i2}\big(F_{2t}-E(F_2)\big)+\epsilon_{it}$.\\[2pt]
+\textbf{Étape 2, portefeuille Q.} $N$ étant grand (H1), on peut choisir des poids $w_i$, positifs ou négatifs, tels que :
+\[ \underbrace{\sum_iw_i=0}_{\text{mise nulle}},\qquad\underbrace{\sum_iw_i\lambda_{i1}=0,\quad\sum_iw_i\lambda_{i2}=0}_{\text{aucun risque de facteur}},\qquad\underbrace{\sum_iw_i\epsilon_i=0}_{\text{risque spécifique diversifié}} \]
+\textbf{Étape 3, gain de Q.} On multiplie l'étape 1 par $w_i$ et on somme : il reste $\sum_iw_iR_i=\sum_iw_iE(R_i)$, une quantité \textbf{certaine}.\\[2pt]
+\textbf{Étape 4, AOA.} Q ne coûte rien et ne risque rien. Par H2, son gain est nul : $\sum_iw_iE(R_i)=0$. (S'il était négatif, on prendrait la position opposée.)\\[2pt]
+\textbf{Étape 5, conclusion.} Tout jeu de poids qui annule $\sum w_i$, $\sum w_i\lambda_{i1}$ et $\sum w_i\lambda_{i2}$ annule donc aussi $\sum w_iE(R_i)$. C'est possible seulement si $E(R_i)$ est une combinaison linéaire de $1$, $\lambda_{i1}$ et $\lambda_{i2}$ :
+\[ E(R_i)=\gamma_0+\gamma_1\lambda_{i1}+\gamma_2\lambda_{i2} \]
+\end{demo}
+\begin{demo}[title={POURQUOI L'ÉTAPE 5 EST VRAIE · \normalfont\sffamily le cours l'admet}]
+On régresse les $E(R_i)$ sur une constante, $\lambda_{i1}$ et $\lambda_{i2}$ : $E(R_i)=\gamma_0+\gamma_1\lambda_{i1}+\gamma_2\lambda_{i2}+e_i$. Par construction des moindres carrés, $\sum e_i=\sum e_i\lambda_{i1}=\sum e_i\lambda_{i2}=0$. Prenons $w_i=e_i$ : l'étape 4 donne $0=\sum_ie_iE(R_i)=\sum_ie_i^2$. Donc tous les $e_i$ sont nuls. \hors{Hors cours}
+\end{demo}
+\begin{validite}
+La relation est \textbf{exacte} si le risque spécifique est entièrement diversifié. Pour un titre isolé, avec $N$ fini, elle n'est qu'\textbf{approchée} \hors{Hors cours : le cours l'énonce pour chaque actif $i$}.
+\end{validite}
+
+%------------------------------------------------------------------
+\bloc{Interpréter les $\gamma$ : rentabilité sans risque et primes de facteur}
+\idee{Chaque $\gamma_j$ est la rémunération d'une unité d'exposition au facteur $j$, et à lui seul.}
+\begin{formule}
+\[ \gamma_0=R_f,\qquad \gamma_j=E(F_j)-R_f\qquad\Longrightarrow\qquad E(R_i)=R_f+\lambda_{i1}\big(E(F_1)-R_f\big)+\dots+\lambda_{ir}\big(E(F_r)-R_f\big) \]
+\end{formule}
+\begin{demo}
+\textbf{$\gamma_0$.} Un portefeuille avec $\lambda_1=\lambda_2=0$ est sans risque : il rapporte $\gamma_0$. Par AOA, $\gamma_0=R_f$.\\
+\textbf{$\gamma_1$.} Un portefeuille avec $\lambda_1=1$ et $\lambda_2=0$ (parfaitement corrélé à $F_1$, non corrélé à $F_2$) rapporte $R_f+\gamma_1$. On note $E(F_1)$ sa rentabilité espérée : $\gamma_1=E(F_1)-R_f$. Même raisonnement pour $\gamma_2$.
+\end{demo}
+\begin{exemple}[title={EXEMPLE CHIFFRÉ · FABRIQUER CES PORTEFEUILLES AVEC A, B ET C}]\par\vspace{2pt}
+\begin{tabularx}{\linewidth}{@{}Xrrrccr@{}}
+\toprule Portefeuille & $w_A$ & $w_B$ & $w_C$ & $\lambda_1$ & $\lambda_2$ & $E(R)$\\ \midrule
+Sans risque & $-41{,}67$\pc & $-4{,}17$\pc & $145{,}83$\pc & 0 & 0 & $7{,}75$\pc\\
+Facteur 1 pur & $125{,}00$\pc & $-87{,}50$\pc & $62{,}50$\pc & 1 & 0 & $12{,}75$\pc\\
+Facteur 2 pur & $-83{,}33$\pc & $141{,}67$\pc & $41{,}67$\pc & 0 & 1 & $11{,}50$\pc\\
+\bottomrule
+\end{tabularx}\par\smallskip
+On retrouve $\gamma_1=12{,}75-7{,}75=5$ et $\gamma_2=11{,}50-7{,}75=3{,}75$. Ces portefeuilles exigent des ventes à découvert.
+\end{exemple}
+\begin{piege}
+Une prime $\gamma_j$ peut être \textbf{négative} : les investisseurs acceptent une rentabilité plus faible pour un actif qui les protège contre ce facteur \hors{Hors cours}. Et un facteur dont la prime est nulle peut faire bouger les cours sans être rémunéré.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{APT et MEDAF : opposés ou compatibles ?}
+\idee{Compatibles. Avec un seul facteur, le marché, les deux relations coïncident. Avec plusieurs facteurs, elles restent cohérentes si les facteurs sont eux-mêmes évalués par le MEDAF.}
+\begin{demo}[title={DÉMONSTRATION · UN FACTEUR}]
+Si $R_{it}=\lambda_{0i}+\lambda_{mi}R_{mt}+\epsilon_{it}$, l'APT donne $E(R_i)=R_f+\lambda_{mi}\big(E(R_m)-R_f\big)$. C'est la relation du MEDAF, avec $\lambda_{mi}=\beta_{mi}$.
+\end{demo}
+\begin{demo}[title={DÉMONSTRATION · DEUX FACTEURS}]
+L'APT donne $E(R_i)=R_f+\lambda_{i1}\big(E(F_1)-R_f\big)+\lambda_{i2}\big(E(F_2)-R_f\big)$. Si le MEDAF est valide, il s'applique aussi aux portefeuilles $F_1$ et $F_2$ : $E(F_j)-R_f=\beta_j\big(E(R_m)-R_f\big)$. On remplace :
+\[ E(R_i)=R_f+\underbrace{(\lambda_{i1}\beta_1+\lambda_{i2}\beta_2)}_{\beta_{im}}\big(E(R_m)-R_f\big) \]
+On retrouve le MEDAF : le portefeuille de marché peut être vu comme une combinaison des facteurs.
+\end{demo}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule & \textbf{MEDAF (CAPM)} & \textbf{APT}\\ \midrule
+Raisonnement & équilibre : tous les agents optimisent en espérance-variance & arbitrage : même risque, même rentabilité espérée\\
+Préférences, lois & utilité quadratique ou rentabilités normales & aucune hypothèse de ce type\\
+Facteurs & un seul, connu : le marché & $r$ facteurs, ni leur nombre ni leur nature ne sont donnés\\
+Géométrie & une \textbf{droite} (SML) & un \textbf{plan} si $r=2$, un hyperplan au-delà\\
+Portefeuille de marché & indispensable, et doit être efficient & inutile\\
+Test & bute sur l'inobservabilité du marché (critique de Roll) & possible sans portefeuille de marché, mais il faut choisir les facteurs\\
+\bottomrule
+\end{tabularx}\end{center}
+
+%------------------------------------------------------------------
+\bloc{Limites de l'APT}
+\begin{itemize}
+\item \cle{Nombre de facteurs inconnu.} La théorie ne dit rien sur $r$. Il faut l'estimer.
+\item \cle{Facteurs anonymes.} Elle ne dit rien sur l'identité des $F_j$. Ils peuvent être observables ou latents (extraits statistiquement des données), et leur interprétation économique est alors délicate.
+\item \cle{Diversification supposée parfaite.} Avec trop peu d'actifs, $\sum w_i\epsilon_i\neq0$ : l'arbitrage redevient risqué.
+\item \cle{Arbitrage sans friction.} La démonstration utilise des ventes à découvert libres et sans coût.
+\end{itemize}
+\begin{source}
+Diapo 180 : la variance du terme idiosyncrasique est écrite $\sigma_{\epsilon_i}$ ; il faut $\sigma^2_{\epsilon_i}$ ($\sigma_{\epsilon_i}$ est l'écart-type).\\
+Diapo 183 : la SML y est décrite avec « le bêta du portefeuille de marché ». C'est le bêta \textbf{de l'actif} ; celui du marché vaut toujours 1.\\
+Diapos 191-192 : les indices passent de $\lambda_{i1}$ à $\lambda_{1i}$, et de $\beta_{mi}$ à $\beta_{im}$. Ce sont les mêmes grandeurs.
+\end{source}
+
+%==================================================================
+\partie{QUESTIONS PROBABLES À L'EXAMEN · hypothèse : épreuve exigeante}
+
+\begin{examen}{Démontrez la relation d'équilibre de l'APT à deux facteurs. Indiquez à quelle étape chaque hypothèse est utilisée.}
+Plan de la réponse, détaillé au bloc 4 :
+\begin{enumerate}
+\item H3 : écrire $R_{it}$ sous la forme « espérance + surprises + $\epsilon_{it}$ ».
+\item H1 : $N$ grand permet un portefeuille Q de mise nulle, sans exposition aux facteurs, dont le risque spécifique est éliminé.
+\item Son gain $\sum w_iE(R_i)$ est alors certain.
+\item H2 : ce gain est nul, sinon il y aurait arbitrage.
+\item $E(R_i)$ est donc une combinaison linéaire de $1$, $\lambda_{i1}$, $\lambda_{i2}$. On identifie $\gamma_0=R_f$ et $\gamma_j=E(F_j)-R_f$.
+\end{enumerate}
+\textbf{Ce qui fait la différence :} rattacher chaque étape à son hypothèse, et dire que ni la normalité ni l'efficience du marché n'ont servi.
+\end{examen}
+
+\begin{examen}{Trois portefeuilles bien diversifiés : X (12,2\pc{} ; 1,2 ; 0,5), Y (10,6\pc{} ; 0,6 ; 1,5), Z (5,8\pc{} ; 0,2 ; 0,3), notés $(E(R);\lambda_1;\lambda_2)$. Un portefeuille K, bien diversifié, a pour sensibilités 0,8 et 0,9, et rapporte 9,6\pc. Y a-t-il arbitrage ? Construisez-le.}
+\textbf{Plan} : $X-Z$ : $\gamma_1+0{,}2\gamma_2=6{,}4$ ; $Y-Z$ : $0{,}4\gamma_1+1{,}2\gamma_2=4{,}8$. D'où $\gamma_1=6$, $\gamma_2=2$, $\gamma_0=5{,}8-1{,}2-0{,}6=4$.\\
+\textbf{K à l'équilibre} : $4+6\times0{,}8+2\times0{,}9=10{,}6\pc>9{,}6$\pc. K rapporte trop peu, il est \textbf{trop cher : on le vend}.\\
+\textbf{Réplique de K} : $1{,}2w_X+0{,}6w_Y+0{,}2w_Z=0{,}8$ ; $0{,}5w_X+1{,}5w_Y+0{,}3w_Z=0{,}9$ ; $w_X+w_Y+w_Z=1$. Solution : $w_X=w_Y=\frac37$, $w_Z=\frac17$.\\
+\textbf{Stratégie} : vendre 100~€ de K, acheter 42,86~€ de X, 42,86~€ de Y et 14,29~€ de Z. Mise nulle, expositions nulles, gain certain $10{,}6-9{,}6=1$~€.\\
+\textbf{Contrôle} : $\frac37\times12{,}2+\frac37\times10{,}6+\frac17\times5{,}8=10{,}6$.
+\end{examen}
+
+\begin{examen}{Avec les portefeuilles A, B et C du cours, une banque prête et emprunte à 6\pc. Que faites-vous ?}
+A, B et C permettent de fabriquer un actif sans risque : $w_A=-41{,}67$\pc, $w_B=-4{,}17$\pc, $w_C=145{,}83$\pc{} (somme 1, $\lambda_1=\lambda_2=0$). Il rapporte $\gamma_0=7{,}75$\pc. On \textbf{emprunte à 6\pc{} et on achète ce portefeuille} : gain certain de 1,75\pc{} de la somme empruntée, sans mise.\\
+\textbf{Conclusion :} en AOA, $\gamma_0=R_f$. Cette condition se vérifie même quand A, B et C sont cohérents entre eux.
+\end{examen}
+
+\begin{examen}{Un étudiant repère un \emph{titre} dont la rentabilité espérée dépasse de 2 points celle d'un portefeuille de mêmes sensibilités. Il annonce « un gain certain de 2\pc ». Critiquez.}
+Un titre isolé garde son risque spécifique. Si $\sigma_{\epsilon}=30$\pc, la position « achat du titre, vente du portefeuille » a un gain \emph{espéré} de 2\pc{} et un écart-type de 30\pc. Elle perd de l'argent dans environ 47\pc{} des cas \hors{Hors cours : si $\epsilon$ suit une loi normale}. Ce n'est \textbf{pas un arbitrage} : les facteurs sont couverts, $\epsilon$ ne l'est pas.\\
+Avec $N$ titres de ce type, équipondérés et de risques propres indépendants, l'écart-type devient $\frac{30}{\sqrt N}$ : 3\pc{} pour $N=100$, 0,3\pc{} pour $N=10\,000$. C'est le rôle exact de H1.
+\end{examen}
+
+\begin{examen}{Le plan du cours est $E(R)=7{,}75+5\lambda_1+3{,}75\lambda_2$. La prime de risque du marché est de 6,25\pc. Les bêtas des portefeuilles de facteur sont $\beta_1=0{,}8$ et $\beta_2=0{,}6$. APT et MEDAF sont-ils compatibles ? Même question si $\beta_2=0{,}9$.}
+MEDAF appliqué aux facteurs : $0{,}8\times6{,}25=5=\gamma_1$ et $0{,}6\times6{,}25=3{,}75=\gamma_2$. \textbf{Compatibles.} Le bêta de A vaut $1\times0{,}8+0{,}6\times0{,}6=1{,}16$, et $7{,}75+1{,}16\times6{,}25=15$\pc : même résultat que l'APT.\\
+Si $\beta_2=0{,}9$, le MEDAF exige $\gamma_2=5{,}625\neq3{,}75$ : \textbf{incompatibles}. L'APT peut rester vraie (il n'y a pas d'arbitrage), alors que le MEDAF est rejeté. Réciproquement, si le MEDAF est vrai dans un monde à facteurs, avec un marché bien diversifié, $\beta_i=\sum_j\lambda_{ij}\beta_j$ : la relation est linéaire en $\lambda$, donc l'APT est vraie aussi.
+\end{examen}
+
+\begin{examen}{Quand chaque facteur est la rentabilité d'un portefeuille, montrez que l'APT impose une valeur précise à la constante $\lambda_{0i}$. À quoi cela sert-il ?}
+Modèle générateur : $E(R_i)=\lambda_{0i}+\sum_j\lambda_{ij}E(F_j)$. APT : $E(R_i)=R_f\big(1-\sum_j\lambda_{ij}\big)+\sum_j\lambda_{ij}E(F_j)$. Par différence :
+\[ \lambda_{0i}=R_f\Big(1-\sum_{j=1}^r\lambda_{ij}\Big) \]
+C'est un \textbf{test} : on estime $\lambda_{0i}$ et on compare. Avec un seul facteur, on retrouve $\alpha_i=R_f(1-\beta_i)$ du modèle de marché (fiche 12). En travaillant sur les rentabilités en excès de $R_f$, la constante attendue devient 0.
+\end{examen}
+
+\begin{examen}{Vrai ou faux, en justifiant : (a) l'APT suppose des rentabilités normales ; (b) deux actifs de même variance ont la même rentabilité espérée selon l'APT ; (c) l'APT est moins restrictive que le MEDAF, donc plus facile à utiliser.}
+\textbf{(a) Faux.} Il faut une structure factorielle linéaire et des $\epsilon$ non corrélés, pas une loi particulière.\\
+\textbf{(b) Faux.} Seules les sensibilités $\lambda_{ij}$ comptent. À variance égale, un actif peut avoir surtout du risque spécifique (non rémunéré) et l'autre surtout du risque de facteur (rémunéré).\\
+\textbf{(c) Faux pour la conclusion.} Les hypothèses sont plus faibles, mais il faut choisir $r$ et les facteurs, ce que la théorie ne guide pas. Le MEDAF, lui, désigne son unique facteur.
+\end{examen}
+
+\begin{controle}[title={AVANT DE RENDRE SA COPIE}]
+$E(R)$ et $\lambda$ d'un portefeuille = moyennes pondérées \;·\; plan vérifié sur les trois portefeuilles de départ \;·\; au-dessus du plan : acheter \;·\; arbitrage complet : mise nulle, expositions nulles, gain chiffré \;·\; « bien diversifié » écrit avant « gain certain ».
+\end{controle}
+\end{document}

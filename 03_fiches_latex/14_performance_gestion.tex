@@ -1,0 +1,275 @@
+\documentclass[10pt]{article}
+\usepackage{fiche}
+\let\needspace\Needspace % évite les coupures de page prématurées de \needspace
+\begin{document}
+\fiche{14}{Mesures de performance et gestion de portefeuille}{Sharpe, Treynor, Jensen · gestion collective et OPC · bonus : gestion dynamique}{Marchés Financiers 1}
+
+\begin{formule}[title={L'ESSENTIEL : TROIS MESURES, DEUX RISQUES}]\aere
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries}l>{$\displaystyle}l<{$}lX@{}}
+Sharpe & SR_A=\frac{\overline R_A-R_F}{\sigma_A} & risque \textbf{total} & je place tout mon argent risqué dans ce seul fonds\\
+Treynor & T_A=\frac{\overline R_A-R_F}{\beta_A} & risque \textbf{non diversifiable} & ce fonds s'ajoute à un patrimoine déjà diversifié\\
+Jensen & J_A=\overline R_A-\big[R_F+\beta_A(\overline R_M-R_F)\big] & risque \textbf{non diversifiable} & combien de points le gérant ajoute-t-il ?
+\end{tabularx}
+\end{formule}
+{\footnotesize\color{gris}\textbf{Notations.} $\overline R$ : rentabilité moyenne, mesurée \emph{ex post}. $F$ : actif sans risque, de rentabilité $R_F$. $M$ : indice de marché, $\beta_M=1$. \textbf{Hors programme :} la gestion alternative (\emph{hedge funds}) est exclue des révisions, questions bonus comprises.}
+
+%------------------------------------------------------------------
+\bloc{Comparer ce qui est comparable}
+\idee{Une rentabilité seule ne dit rien. On la compare à celle d'un portefeuille de même risque et soumis aux mêmes contraintes de gestion.}
+\begin{itemize}
+\item \cle{Côté investisseur :} performance relative ; respect de la stratégie annoncée ; diversification ; qualité de la sélection des titres et du \emph{market timing} ; expositions aux risques.
+\item \cle{Côté institution financière :} risque réellement pris par les gérants ; coût des restrictions qu'on leur impose.
+\end{itemize}
+Un fonds limité aux obligations AAA ne se compare pas à un fonds obligataire sans contrainte.
+
+%------------------------------------------------------------------
+\bloc{Ratio de Sharpe : la prime par unité de risque total}
+\idee{C'est la pente de la droite qui relie l'actif sans risque au fonds. On choisit la droite la plus raide.}
+\begin{formule}
+\[ \overline R_Q=R_F+\underbrace{\frac{\overline R_A-R_F}{\sigma_A}}_{SR_A}\,\sigma_Q\qquad\text{pour toute combinaison }Q=wA+(1-w)F,\ w\ge0 \]
+\end{formule}
+\begin{validite}
+À utiliser quand l'investisseur répartit sa richesse entre $F$ et \textbf{un seul} fonds risqué. Il ne diversifie pas entre fonds, donc il supporte tout $\sigma_A$. Il choisit d'abord le fonds (pente maximale), puis règle son risque avec la part placée en $F$. Un fonds est intéressant s'il est \textbf{au-dessus} de la droite $F$--$M$.
+\end{validite}
+
+%------------------------------------------------------------------
+\bloc{Ratio de Treynor : la prime par unité de risque systématique}
+\idee{Même construction, mais dans le plan moyenne--bêta.}
+\begin{demo}
+$Q=wA+(1-w)F$, donc $\overline R_Q=R_F+w(\overline R_A-R_F)$. Comme $\beta_F=0$, $\beta_Q=w\beta_A$, soit $w=\frac{\beta_Q}{\beta_A}$. On remplace :
+\[ \overline R_Q=R_F+\underbrace{\frac{\overline R_A-R_F}{\beta_A}}_{T_A}\,\beta_Q\]
+Tous les mélanges de $A$ et de $F$ sont donc sur une droite de pente $T_A$. Celle du marché vaut $T_M=\overline R_M-R_F$.
+\end{demo}
+\begin{validite}
+À utiliser quand le fonds n'est qu'\textbf{une partie} d'un patrimoine bien diversifié : son risque spécifique disparaît dans l'ensemble. Suppose $\beta_A>0$.
+\end{validite}
+
+%------------------------------------------------------------------
+\bloc{Alpha de Jensen : l'écart avec un gérant passif de même bêta}
+\idee{On fabrique avec l'indice et l'actif sans risque un portefeuille « naïf » $A'$ de même bêta. $J_A$ est la distance verticale entre $A$ et $A'$.}
+\begin{formule}
+\[ J_A=\overline R_A-\overline R_{A'},\qquad \overline R_{A'}=R_F+(\overline R_M-R_F)\,\beta_A,\qquad \beta_{A'}=\beta_A \]
+\end{formule}
+\begin{demo}[title={DÉMONSTRATION · POURQUOI « ALPHA »}]
+On estime $R_{A,t}-R_F=\widehat\alpha_A+\widehat\beta_A(R_{M,t}-R_F)+\epsilon_{A,t}$. On prend la moyenne (celle des résidus est nulle) : $\overline R_A=\widehat\alpha_A+R_F+\widehat\beta_A(\overline R_M-R_F)=\widehat\alpha_A+\overline R_{A'}$. Donc $\widehat\alpha_A=J_A$. Et $\overline R_{A'}$ est la rentabilité prédite par le MEDAF.
+\end{demo}
+\begin{exemple}[title={EXEMPLE CHIFFRÉ DU COURS}]
+$R_F=5$\pc, $\overline R_M=10$\pc, $\overline R_A=10$\pc, $\beta_A=0{,}8$. Naïf : $\overline R_{A'}=5+(10-5)\times0{,}8=9$\pc. $J_A=10-9=+1$ point. Le gérant égale l'indice \emph{en prenant moins de risque systématique} : il a fait mieux que la gestion naïve.
+\end{exemple}
+
+%------------------------------------------------------------------
+\bloc{Les liens entre les trois, et pourquoi les classements divergent}
+\idee{Treynor et Jensen sont d'accord sur « mieux ou moins bien que le marché », pas forcément sur le classement. Sharpe peut contredire les deux, car il compte aussi le risque spécifique.}
+\begin{formule}
+\[ J_A=\beta_A\,(T_A-T_M)\qquad\qquad SR_A=\rho_{AM}\,SR_M+\frac{J_A}{\sigma_A} \]
+\end{formule}
+\begin{demo}
+\textbf{Première relation.} $J_A=(\overline R_A-R_F)-\beta_A(\overline R_M-R_F)=\beta_AT_A-\beta_AT_M$. Si $\beta_A>0$, $J_A>0\iff T_A>T_M$.\\
+\textbf{Seconde relation.} $\overline R_A-R_F=J_A+\beta_A(\overline R_M-R_F)$. On divise par $\sigma_A$, avec $\beta_A=\rho_{AM}\frac{\sigma_A}{\sigma_M}$. \hors{Relations hors diapos, déduites des définitions}
+\end{demo}
+\begin{exemple}[title={EXEMPLE CHIFFRÉ · TROIS FONDS, TROIS GAGNANTS DIFFÉRENTS}] $R_F=3$\pc, $\overline R_M=9$\pc, $\sigma_M=16$\pc.\par\vspace{2pt}
+\begin{tabularx}{\linewidth}{@{}Xrrrrrrr@{}}
+\toprule & $\overline R$ & $\sigma$ & $\beta$ & $\rho_{AM}$ & Sharpe & Treynor (points) & Jensen (points)\\ \midrule
+Fonds X & 11,0\pc & 25\pc & 1,1 & 0,70 & 0,320 & \textbf{7,27} & $+1{,}4$\\
+Fonds Y & 8,5\pc & 13\pc & 0,8 & 0,98 & \textbf{0,423} & 6,88 & $+0{,}7$\\
+Fonds Z & 13,5\pc & 26\pc & 1,5 & 0,92 & 0,404 & 7,00 & $\mathbf{+1{,}5}$\\
+Marché $M$ & 9,0\pc & 16\pc & 1,0 & 1,00 & 0,375 & 6,00 & $0{,}0$\\
+\bottomrule
+\end{tabularx}
+\end{exemple}
+\begin{minipage}[t]{.49\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=5cm,xmin=0,xmax=30,ymin=0,ymax=16,xlabel={écart-type $\sigma$ (\pc)},ylabel={$\overline R$ (\pc)},xtick={0,10,20,30},ytick={0,3,6,9,12,15}]
+\addplot[gris,very thick,domain=0:29]{3+.375*x};
+\addplot[bleu,dashed,domain=0:29,samples=2]{3+.423077*x};
+\addplot[only marks,mark=*,mark size=2pt,color=encre] coordinates{(16,9)} node[below right,font=\sffamily\scriptsize]{M};
+\addplot[only marks,mark=square*,mark size=2pt,color=rouge] coordinates{(25,11)} node[below left,font=\sffamily\scriptsize]{X};
+\addplot[only marks,mark=triangle*,mark size=2.6pt,color=bleu] coordinates{(13,8.5)} node[above left,font=\sffamily\scriptsize]{Y};
+\addplot[only marks,mark=diamond*,mark size=2.8pt,color=ocre] coordinates{(26,13.5)};
+\draw[ocre,thin] (axis cs:26.3,13)--(axis cs:27.6,11.2) node[below right,inner sep=1pt,font=\sffamily\scriptsize]{Z};
+\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Risque total : X est \textbf{sous} la droite $F$--$M$ (trait plein) ;\\ Y donne la pente la plus forte (tirets)}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=5cm,xmin=0,xmax=1.8,ymin=0,ymax=16,xlabel={bêta},ylabel={$\overline R$ (\pc)},xtick={0,.5,1,1.5},ytick={0,3,6,9,12,15}]
+\addplot[gris,very thick,domain=0:1.75]{3+6*x};
+\addplot[only marks,mark=*,mark size=2pt,color=encre] coordinates{(1,9)} node[below right,font=\sffamily\scriptsize]{M};
+\addplot[only marks,mark=square*,mark size=2pt,color=rouge] coordinates{(1.1,11)} node[above left,font=\sffamily\scriptsize]{X};
+\addplot[only marks,mark=triangle*,mark size=2.6pt,color=bleu] coordinates{(.8,8.5)} node[above left,font=\sffamily\scriptsize]{Y};
+\addplot[only marks,mark=diamond*,mark size=2.8pt,color=ocre] coordinates{(1.5,13.5)} node[above left,font=\sffamily\scriptsize]{Z};
+\draw[rouge,{Latex[length=1.3mm]}-{Latex[length=1.3mm]}] (axis cs:1.1,9.65)--(axis cs:1.1,10.75);
+\node[rouge,font=\sffamily\scriptsize,anchor=west] at (axis cs:1.17,8.9){$J_X=1{,}4$};
+\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Risque systématique : X, Y et Z sont tous \textbf{au-dessus}\\ de la droite $F$--$M$. L'écart vertical est $J$}
+\end{minipage}
+\begin{piege}
+\textbf{Jensen dépend du levier.} Pour $kA+(1-k)F$ avec $k>0$ : l'alpha devient $kJ_A$, tandis que $SR$ et $T$ ne changent pas. Un alpha plus grand peut donc venir d'un bêta plus grand, et non d'un meilleur gérant. Ici, X a un meilleur Treynor que Z mais un alpha plus petit.
+\end{piege}
+\begin{piege}
+Avec $\overline R_A<R_F$, le ratio de Sharpe est négatif et le classement devient trompeur : à perte égale, le fonds le plus risqué a le ratio le moins négatif. Un bêta négatif rend Treynor ininterprétable \hors{Hors cours}.
+\end{piege}
+\begin{source}
+Diapos 198 et 199 : la droite de pente $SR$ est placée dans « le plan moyenne-variance ». Il faut lire \textbf{moyenne--écart-type} : en fonction de $\sigma^2$, la relation n'est pas une droite. Diapo 204 : $R_f$ et $R_F$ désignent le même taux.
+\end{source}
+
+%------------------------------------------------------------------
+\bloc{Gestion pour compte de tiers : qui gère pour qui}
+\idee{L'investisseur délègue, soit par un contrat individuel (mandat), soit en achetant une part d'un fonds commun à tous (gestion collective).}
+\textbf{Pourquoi elle se développe :} coûts de transaction réduits, épargne retraite et salariale, produits plus complexes, essor des dérivés, diversification internationale facilitée, outils quantitatifs hors de portée des particuliers.
+\schema{Organisation de la gestion d'actifs. SGP : société de gestion de portefeuille. OPCVM : organisme de placement collectif en valeurs mobilières.}{%
+\begin{tikzpicture}
+\node[etape](a) at (0,0){\textbf{Gestion d'actifs}\\ (\emph{asset management})};
+\node[etape,anchor=west](b) at (2.9,.75){Pour \textbf{compte propre}\\ (banques, assurances)};
+\node[etape,anchor=west](c) at (2.9,-.75){Pour \textbf{compte de tiers}\\ frais et commissions};
+\node[etape,anchor=west](d) at (7.9,.35){\textbf{Sous mandat}, par une SGP\\ \emph{gestion discrétionnaire}};
+\node[etape,anchor=west](e) at (7.9,-1.35){\textbf{Collective}, par un OPCVM\\ \emph{SICAV ou FCP}};
+\node[etape,anchor=west](f) at (13.2,.9){Particuliers fortunés};
+\node[etape,anchor=west](g) at (13.2,-.1){Institutionnels};
+\draw[fleche](a.east)--(b.west);\draw[fleche](a.east)--(c.west);\draw[fleche](c.east)--(d.west);\draw[fleche](c.east)--(e.west);
+\draw[fleche](d.east)--(f.west);\draw[fleche](d.east)--(g.west);
+\end{tikzpicture}}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule & \textbf{Gestion sous mandat} & \textbf{Gestion collective}\\ \midrule
+Contrat & mandat signé entre mandant (investisseur) et mandataire (gérant) & la \textbf{souscription} vaut adhésion à la notice ou au règlement\\
+Portefeuille & propre au client & commun à tous les porteurs (OPCVM, fonds de pension)\\
+Clients types & particuliers fortunés, entreprises (trésorerie, épargne salariale), banques (fonds propres), assurances (réserves) & épargnants, même modestes\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Le mandat précise :} capacité du mandant, objectifs et \emph{benchmark}, rémunération, instruments autorisés (dérivés sur autorisation spécifique), \emph{reporting} au moins trimestriel, mesure de performance, droit applicable.\\
+\textbf{La SGP} respecte un minimum de fonds propres. Elle est agréée et contrôlée (AMF en France, SEC aux États-Unis) et adhère en général à une association professionnelle (AFG). Elle peut faire les deux types de gestion ; un OPCVM peut lui déléguer la sienne.
+
+%------------------------------------------------------------------
+\bloc{OPCVM : valeur liquidative, avantages, SICAV contre FCP}
+\idee{Un OPCVM est un fonds \textbf{ouvert} : il crée des parts quand on souscrit, il en annule quand on rachète.}
+\begin{formule}
+\[ V_t=\frac{AN_t}{N_t}=\frac{\text{actifs gérés}-\text{dettes}}{\text{nombre de parts}}\qquad\qquad V_t(c)\;<\;V_t\;<\;V_t(s) \]
+{\centering\footnotesize $V_t$ : valeur liquidative · $V_t(s)$ : prix de souscription (droits d'entrée) · $V_t(c)$ : prix de rachat (droits de sortie)\par}
+\end{formule}
+\begin{exemple}
+Portefeuille 120 M€, dettes 8 M€, 2 millions de parts : $V=\frac{120-8}{2}=56$~€. Droits d'entrée 2\pc, de sortie 1\pc{} : $V(s)=57{,}12$~€ et $V(c)=55{,}44$~€. Si $V$ passe à 60~€, le fonds a gagné $7{,}14$\pc, mais le porteur qui sort touche $59{,}40$~€ : il gagne $\frac{59{,}40}{57{,}12}-1=3{,}99$\pc.
+\end{exemple}
+\begin{minipage}[t]{.44\linewidth}\vspace{0pt}
+\textbf{Trois avantages}
+\begin{itemize}
+\item Diversifier avec une petite mise.
+\item Payer moins de frais de transaction : une part au lieu de tous les titres.
+\item Profiter d'une compétence professionnelle (capacité \emph{relative} à faire mieux).
+\end{itemize}
+\textbf{Fonds fermé :} capital fixé au départ, pas d'entrée ni de sortie à tout moment.\\
+\textbf{Actifs :} actions, obligations, monétaire ; sous conditions, dettes, positions courtes, dérivés.
+\end{minipage}\hfill
+\begin{minipage}[t]{.53\linewidth}\vspace{0pt}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{1.35cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule & \textbf{SICAV} & \textbf{FCP}\\ \midrule
+Nature & société d'investissement à capital variable & copropriété de titres\\
+Porteur & \textbf{actionnaire} (actions) & \textbf{copropriétaire} (parts)\\
+Types & monétaires, obligataires, actions, diversifiées & aussi FCPE (épargne salariale), FCPR (à risque, non coté), FCPI (innovation)\\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\begin{source}
+Diapo 206 : SICAV y est développé en « société à capital variable » ; le nom exact est société \textbf{d'investissement} à capital variable. Diapo 210 : les SGP y sont assimilées aux \emph{mutual funds}. C'est faux : un \emph{mutual fund} est l'équivalent d'un \textbf{OPCVM} (diapo 211), une SGP est une \emph{asset management company}. Diapo 206, encore : les \emph{mutual funds} sont des fonds \textbf{ouverts}, pas « ouverts ou fermés ».\\
+Diapo 215 : les quotas (50\pc{} de non coté pour un FCPR, 60\pc{} de sociétés innovantes pour un FCPI) sont ceux des diapos ; la réglementation a pu changer. Les statistiques de l'AMF (diapos 216 à 223) sont datées : inutile de les apprendre.
+\end{source}
+
+%==================================================================
+\partie{BONUS · GESTION DYNAMIQUE DE PORTEFEUILLES · en vert dans le programme : questions bonus seulement}
+
+\bloc{\textcolor{ocre}{BONUS ·} Passif ou actif, stratégique ou tactique}
+\idee{Markowitz suppose une stratégie statique (on achète et on garde jusqu'en $T$) et un choix moyenne-variance. Une gestion \textbf{dynamique} révise le portefeuille entre $0$ et $T$.}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{2.6cm}X@{}}
+\toprule
+Gestion passive & reproduire un indice\\
+Gestion active & s'écarter de l'indice pour le battre, en deux phases : stratégique, puis tactique\\ \midrule
+Allocation stratégique & répartition entre grandes classes (monétaire, obligations, actions), long terme. Trois règles : \textbf{profil de risque} (selon $T$, richesse, aversion au risque) ; \textbf{évolution dans le temps} (part risquée en baisse avec l'âge) ; \textbf{réaction au marché} (\emph{momentum} ou \emph{contrarian})\\
+Allocation tactique & écarts temporaires aux poids stratégiques et choix des titres, sur 3 à 6 mois : pari sur l'aptitude du gérant à repérer les titres mal évalués et les retournements\\
+\bottomrule
+\end{tabularx}
+
+\bloc{\textcolor{ocre}{BONUS ·} L'assurance de portefeuille}
+\begin{minipage}[c]{.56\linewidth}
+\idee{Un plancher en cas de baisse, une participation en cas de hausse. La garantie se paie.}
+\begin{formule}
+\[ \frac{V(T)}{V(0)}=f\!\left(\frac{S(T)}{S(0)}\right),\quad\text{par ex. } f(x)=\max(x,k) \]
+\[ \max(x,k)=\underbrace{k}_{\text{sans risque}}+\underbrace{\max(x-k,0)}_{\text{call de prix d'exercice }k} \]
+\end{formule}
+Profil \textbf{convexe}. \textbf{Qualités attendues :} plancher assuré ; probabilité de le crever nulle ou très faible ; participation \emph{prévisible} à la hausse.
+\end{minipage}\hfill
+\begin{minipage}[c]{.42\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=4.6cm,xmin=.6,xmax=1.45,ymin=.6,ymax=1.45,xlabel={$S(T)/S(0)$},ylabel={$V(T)/V(0)$},xtick={.6,.8,1,1.2,1.4},ytick={.6,.8,1,1.2,1.4},legend style={at={(.02,1.02)},anchor=north west}]
+\addplot[gris,dashed,thick,domain=.6:1.4,samples=2]{x};\addlegendentry{indice seul}
+\addplot[bleu,very thick,domain=.6:1.4,samples=161]{max(.94*x,.9)};\addlegendentry{portefeuille assuré}
+\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Illustration : plancher 90\pc, participation 94\pc}
+\end{minipage}
+\textbf{Trois techniques :} \emph{Stop Loss} (tout placer sans risque quand la valeur touche le plancher actualisé) ; \emph{OBPI}, à base d'options (indice + put, ou sans risque + call) ; \emph{CPPI}, méthode du coussin (exposition risquée = multiple $\times$ coussin, le coussin étant l'écart entre la valeur et le plancher actualisé). \hors{Définitions hors cours : les diapos ne donnent que les noms}
+\begin{piege}
+Diapo 227 : $\max(x,k)$ n'est pas « un call acheté », mais un call \textbf{plus} un placement sans risque valant $k$ en $T$. Et ce profil n'est pas gratuit : un portefeuille qui coûterait autant que l'indice et vaudrait toujours au moins autant, et parfois plus, serait un arbitrage. La participation à la hausse est donc réduite.
+\end{piege}
+
+\bloc{\textcolor{ocre}{BONUS ·} Gestion indicielle et \emph{tracking error}}
+\begin{formule}
+\[ \Delta_t=R_{X,t}-R_{B,t},\qquad TE=\sigma(\Delta_t),\qquad TE_s=\sqrt{\frac{1}{T-1}\sum_{t=1}^{T}(\Delta_t-\overline\Delta)^2},\qquad TE_a=TE_s\sqrt{52} \]
+\end{formule}
+\begin{exemple}
+Cinq écarts hebdomadaires (en \pc) : $0{,}10$ ; $-0{,}05$ ; $0{,}02$ ; $-0{,}08$ ; $0{,}06$. $\overline\Delta=0{,}01$ ; somme des carrés des écarts à la moyenne : $0{,}0224$. $TE_s=\sqrt{0{,}0224/4}=0{,}0748$\pc{} et $TE_a=0{,}0748\sqrt{52}=0{,}54$\pc{} $<1$\pc{} : compatible avec un fonds indiciel pur.
+\end{exemple}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{4.4cm}lX@{}}
+\toprule Catégorie & \textbf{$TE$ annualisé} & \textbf{But}\\ \midrule
+Indiciel pur (\emph{index fund}) & $<1$\pc & reproduire l'indice, minimiser le $TE$\\
+Indiciel étendu (\emph{enhanced}, \emph{tilted}) & jusqu'à 2\pc & battre l'indice de peu, $\beta$ proche de 1\\
+Actif à référence indicielle & plus élevé & battre l'indice ; $\beta$ peut s'écarter de 1 (\emph{stock picking}, \emph{market timing})\\
+Sans lien avec l'indice & sans objet & l'indice sert de comparaison ex post\\
+\bottomrule
+\end{tabularx}\par\smallskip
+\textbf{Dupliquer un indice :} \cle{exacte} (tous les titres, mêmes poids ; coûts à chaque changement de l'indice) ; \cle{synthétique} (futures sur indice + placement monétaire de même échéance ; liquide, peu coûteuse) ; \cle{statistique} (panier de $M$ titres : les plus lourds, un échantillon, ou celui qui minimise le $TE$).\\
+\textbf{ETF (\emph{trackers}) :} fonds indiciels \textbf{cotés en continu}, sans droits d'entrée ni de sortie (mais frais de gestion et de courtage), avec une mise initiale faible.
+\begin{piege}
+Le $TE$ mesure la \textbf{régularité} de l'écart, pas son niveau. Un fonds qui perd exactement 0,10\pc{} par semaine sur son indice a un $TE$ nul. Il faut lire $\overline\Delta$ \emph{et} $TE$ ensemble \hors{Hors cours : leur rapport $\overline\Delta/TE$ s'appelle ratio d'information}.
+\end{piege}
+\textbf{Programme du gérant actif :} $\max_x E(R_A)$ sous la contrainte $\sigma(R_A-R_B)\le k$, où $k$ est le $TE$ maximal autorisé (la diapo 238 écrit $=k$). Comme $R_B$ est donné, cela revient à maximiser $E(\Delta_A)$.\\
+\textbf{Gestion active et marchés efficients.} Soit on garde l'efficience : le portefeuille de marché est inobservable, le \emph{benchmark} n'en est qu'une approximation sans doute inefficiente, donc dominable. Soit on y renonce : investisseurs irrationnels, arbitrage imparfait.
+
+%==================================================================
+\partie{QUESTIONS PROBABLES À L'EXAMEN · hypothèse : épreuve exigeante}
+
+\begin{examen}{Avec les fonds X, Y, Z du bloc 5, conseillez (a) un épargnant qui n'aura qu'un seul fonds risqué, (b) une compagnie d'assurance déjà diversifiée qui veut en ajouter un. Pourquoi les réponses diffèrent-elles ?}
+\textbf{(a)} Il supporte le risque total : Sharpe. \textbf{Y} (0,423), devant Z (0,404), le marché (0,375) et X (0,320). S'il veut le risque de Z ($\sigma=26$\pc), il double sa mise dans Y en empruntant à 3\pc{} : $3+2\times5{,}5=14{,}0$\pc{} au lieu de $13{,}5$\pc.\\
+\textbf{(b)} Le risque spécifique se dilue : Treynor. \textbf{X} (7,27), devant Z (7,00) et Y (6,88).\\
+\textbf{Pourquoi.} X est peu corrélé au marché ($\rho=0{,}70$) : environ la moitié de sa variance est spécifique ($1-\rho^2=50$\pc). Elle pèse sur l'épargnant, pas sur l'assureur. Jensen désigne Z, mais en partie à cause de son bêta de 1,5.
+\end{examen}
+
+\begin{examen}{Un gérant obtient 10\pc, comme l'indice. Taux sans risque 5\pc, bêta 0,8, $\sigma_A=20$\pc, $\sigma_M=15$\pc. Un client conclut : « il n'a servi à rien ». A-t-il raison ?}
+$J_A=10-(5+0{,}8\times5)=+1$ point ; $T_A=\frac{5}{0{,}8}=6{,}25>T_M=5$. Sur le risque systématique, le gérant fait mieux que la gestion naïve.\\
+Mais $SR_A=\frac{5}{20}=0{,}25<SR_M=\frac5{15}=0{,}33$. Si ce fonds est le \emph{seul} placement risqué du client, l'indice était préférable.\\
+\textbf{Contrôle par le lien :} $\rho=\frac{0{,}8\times15}{20}=0{,}6$ et $0{,}6\times0{,}333+\frac{1}{20}=0{,}25$. Le client a donc tort ou raison \textbf{selon le reste de son patrimoine}.
+\end{examen}
+
+\begin{examen}{Démontrez que battre le marché selon Sharpe implique un alpha de Jensen positif, et que la réciproque est fausse. On suppose $SR_M>0$.}
+$SR_A=\rho_{AM}SR_M+\frac{J_A}{\sigma_A}$, donc $\frac{J_A}{\sigma_A}=SR_A-\rho_{AM}SR_M\ge SR_A-SR_M$, car $\rho_{AM}\le1$ et $SR_M>0$. Si $SR_A>SR_M$, alors $J_A>0$.\\
+\textbf{Contre-exemple pour la réciproque :} le fonds X a $J=+1{,}4$ point mais $SR=0{,}320<0{,}375$. Son alpha ne suffit pas à payer son risque spécifique.
+\end{examen}
+
+\begin{examen}{« Le fonds Z a le meilleur alpha, donc le meilleur gérant. » Critiquez, chiffres à l'appui.}
+\textbf{1. Le levier.} Un client qui porte Y au bêta de Z ($k=\frac{1{,}5}{0{,}8}=1{,}875$) obtient un alpha de $1{,}875\times0{,}7=1{,}31$ point : l'écart avec Z (1,5) fond presque entièrement. En appliquant le même bêta à X, l'alpha atteint $\frac{1{,}5}{1{,}1}\times1{,}4=1{,}91>1{,}5$.\\
+\textbf{2. Le modèle.} L'alpha suppose que le MEDAF est vrai et que l'indice représente bien le marché (critique de Roll, fiche 12). Un fonds exposé à la taille, au \emph{book-to-market} ou au \emph{momentum} peut avoir un alpha sans aucun talent.\\
+\textbf{3. L'estimation.} $\widehat\alpha$ est estimé sur un échantillon : il faut tester s'il est significativement différent de 0.
+\end{examen}
+
+\begin{examen}{Un OPCVM gère 250 M€ d'actifs, doit 10 M€ et a émis 4 millions de parts. Un investisseur souscrit pour 2,4 M€, hors droits. Calculez la valeur liquidative avant et après. Le nouvel entrant dilue-t-il les anciens porteurs ?}
+Avant : $V=\frac{250-10}{4}=60$~€. L'investisseur reçoit $\frac{2{,}4}{60}=0{,}04$ million de parts, soit 40\,000. Après : $\frac{252{,}4-10}{4{,}04}=60$~€. \textbf{Pas de dilution} : les parts sont créées à leur valeur liquidative. C'est la logique d'un fonds \emph{ouvert}.\\
+\textbf{Nuance :} investir les 2,4 M€ coûte des frais de transaction, supportés par tous. Les droits d'entrée servent notamment à couvrir les coûts.
+\end{examen}
+
+\begin{examen}{Vrai ou faux, en justifiant : (a) le porteur d'un FCP est actionnaire du fonds ; (b) Treynor et Jensen classent toujours les fonds dans le même ordre ; (c) en gestion sous mandat, l'investisseur achète des parts d'OPCVM.}
+\textbf{(a) Faux.} Il est copropriétaire du portefeuille. C'est la SICAV qui a des actionnaires.\\
+\textbf{(b) Faux.} $J=\beta(T-T_M)$ : ils s'accordent sur le \emph{signe} de l'écart avec le marché si $\beta>0$, pas sur l'ordre. X et Z en sont un exemple.\\
+\textbf{(c) Faux.} Il signe un contrat individuel avec une SGP, qui gère son propre portefeuille. L'achat de parts relève de la gestion collective.
+\end{examen}
+
+\begin{examen}{\textcolor{ocre}{BONUS ·} Un fonds indiciel a un \emph{tracking error} hebdomadaire de 0,466\pc. Peut-il se dire « indiciel pur » ? Peut-on lui reprocher de n'avoir pas battu l'indice ?}
+$TE_a=0{,}466\times\sqrt{52}=3{,}36$\pc, bien au-dessus de 1\pc, et même de 2\pc : c'est le profil d'une gestion \textbf{active}, pas d'une réplication. Pour un fonds pur, le seuil hebdomadaire est $\frac{1}{\sqrt{52}}=0{,}139$\pc.\\
+Un fonds indiciel n'a pas pour but de battre l'indice : le reproche pertinent est l'\emph{irrégularité} de l'écart. \textbf{Condition de calcul :} le facteur $\sqrt{52}$ suppose des écarts indépendants d'une semaine à l'autre.
+\end{examen}
+
+\begin{controle}[title={AVANT DE RENDRE SA COPIE}]
+Mesure choisie \textbf{justifiée} par la situation de l'investisseur \;·\; $\sigma$ pour Sharpe, $\beta$ pour Treynor et Jensen \;·\; marché : $T_M=\overline R_M-R_F$, $J_M=0$ \;·\; signe de $J$ = signe de $T_A-T_M$ si $\beta_A>0$ \;·\; $V_t(c)<V_t<V_t(s)$ \;·\; actif \textbf{net} des dettes.
+\end{controle}
+\end{document}
