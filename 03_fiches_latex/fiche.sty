@@ -1,0 +1,121 @@
+% fiche.sty : gabarit commun des fiches « militaires ». Compiler avec pdflatex (ou outils/compiler.sh).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{fiche}[2026/12/28 Gabarit des fiches de révision]
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[french]{babel}
+\frenchsetup{SmallCapsFigTabCaptions=false,StandardLists=true}
+\RequirePackage[a4paper,top=17mm,bottom=15mm,left=14mm,right=14mm,headheight=14pt,headsep=5mm,footskip=8mm]{geometry}
+\RequirePackage{amsmath,mathtools}
+\RequirePackage{XCharter}
+\RequirePackage[xcharter,vvarbb,scaled=1.04]{newtxmath}
+\RequirePackage[scale=.95]{sourcesanspro}
+\RequirePackage[protrusion=true,expansion=true]{microtype}
+\RequirePackage{array,booktabs,tabularx,multirow,multicol,enumitem,adjustbox,needspace,eurosym,xspace}
+\RequirePackage[dvipsnames,table]{xcolor}
+\RequirePackage{pgfplots}\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,shapes.misc,decorations.pathreplacing,patterns,fit}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{fancyhdr,lastpage}
+\RequirePackage[hidelinks]{hyperref}
+
+% ---------- Couleurs : une couleur = un rôle ----------
+\definecolor{encre}{HTML}{16222E}
+\definecolor{bleu}{HTML}{174A7C}     % formule, courbe principale
+\definecolor{rouge}{HTML}{B3261E}    % piège, erreur
+\definecolor{vert}{HTML}{1F6B4A}     % validité, contrôle
+\definecolor{ocre}{HTML}{9A5B00}     % examen
+\definecolor{gris}{HTML}{5B6670}     % démonstration, annotations
+\definecolor{fondgris}{HTML}{F3F5F7}
+\color{encre}
+
+% ---------- Mise en page ----------
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt plus 1pt}
+\setlist{nosep,leftmargin=1.25em,topsep=1pt}
+\setlist[itemize,1]{label=\textcolor{bleu}{\rule[.25ex]{.9ex}{.9ex}}}
+\setlist[itemize,2]{label=\textcolor{gris}{--}}
+\setlist[enumerate,1]{label=\textcolor{bleu}{\sffamily\bfseries\arabic*.},leftmargin=1.5em}
+\renewcommand{\arraystretch}{1.15}
+\AtBeginDocument{\abovedisplayskip=4pt plus 2pt\belowdisplayskip=4pt plus 2pt
+  \abovedisplayshortskip=2pt\belowdisplayshortskip=3pt}
+\allowdisplaybreaks[1]
+\emergencystretch=2em
+
+% ---------- Titre : \fiche{numéro}{titre}{sous-titre}{matière} ----------
+\newcommand{\fichenum}{}\newcommand{\fichetitre}{}
+\newcommand{\fiche}[4]{%
+  \renewcommand{\fichenum}{#1}\renewcommand{\fichetitre}{#2}%
+  \hypersetup{pdftitle={Fiche #1 - #2},pdfauthor={},pdflang={fr}}%
+  \pagestyle{fancy}\fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \fancyhead[L]{\sffamily\footnotesize\color{gris}Fiche #1 · #2}%
+  \fancyhead[R]{\sffamily\footnotesize\color{gris}#4}%
+  \fancyfoot[C]{\sffamily\footnotesize\color{gris}\thepage\,/\,\pageref*{LastPage}}%
+  \thispagestyle{fancy}\fancypagestyle{plain}{}%
+  \begin{tcolorbox}[enhanced,sharp corners,boxrule=0pt,colback=encre,coltext=white,
+      left=4mm,right=4mm,top=2.6mm,bottom=2.6mm,before skip=0pt,after skip=6pt]
+    \begin{minipage}[c]{16mm}\sffamily\bfseries\fontsize{30}{30}\selectfont #1\end{minipage}%
+    \begin{minipage}[c]{\dimexpr\linewidth-16mm}\raggedright
+      {\sffamily\bfseries\Large #2\par}\vspace{1pt}{\sffamily\small #3\par}\end{minipage}
+  \end{tcolorbox}}
+
+% ---------- Tableaux contenant des fractions : \aere{...} ou {\aere ...} ----------
+\newcommand{\aere}{\setlength{\extrarowheight}{3pt}\renewcommand{\arraystretch}{1.7}}
+
+% ---------- Blocs ----------
+\newcounter{bloc}
+% \bloc{titre} : ouvre un point clé numéroté
+\newcommand{\bloc}[1]{\par\needspace{6\baselineskip}\refstepcounter{bloc}\addvspace{7pt}%
+  {\color{bleu}\hrule height 1.1pt}\vspace{3pt}%
+  {\sffamily\bfseries\large\textcolor{bleu}{\thebloc}\hspace{.6em}#1\par}\nobreak\vspace{2pt}}
+\newcommand{\etiquette}[2]{{\sffamily\bfseries\footnotesize\textcolor{#1}{#2}}\hspace{.5em}}
+% \idee{une phrase}
+\newcommand{\idee}[1]{\etiquette{bleu}{IDÉE}#1\par}
+
+\tcbset{base/.style={enhanced,sharp corners,boxrule=0pt,frame hidden,
+    left=3mm,right=3mm,top=1.4mm,bottom=1.4mm,before skip=4pt,after skip=4pt,
+    fonttitle=\sffamily\bfseries\footnotesize,attach title to upper={\hspace{.6em}},
+    parbox=false}}
+% formule encadrée
+\newtcolorbox{formule}[1][]{enhanced,sharp corners,colback=bleu!5,colframe=bleu,boxrule=.9pt,
+  left=3mm,right=3mm,top=1mm,bottom=1mm,before skip=4pt,after skip=4pt,
+  fonttitle=\sffamily\bfseries\footnotesize,coltitle=bleu,
+  attach title to upper={\par},parbox=false,#1}
+\newtcolorbox{demo}[1][]{base,breakable,lines before break=3,title={DÉMONSTRATION},coltitle=gris,colback=fondgris,borderline west={2pt}{0pt}{gris},#1}
+\newtcolorbox{validite}[1][]{base,title={VALIDITÉ},coltitle=vert,colback=vert!6,borderline west={2pt}{0pt}{vert},#1}
+\newtcolorbox{piege}[1][]{base,title={PIÈGE},coltitle=rouge,colback=rouge!5,borderline west={2pt}{0pt}{rouge},#1}
+\newtcolorbox{exemple}[1][]{base,title={EXEMPLE CHIFFRÉ},coltitle=encre,colback=white,borderline={.5pt}{0pt}{gris!60},#1}
+\newtcolorbox{controle}[1][]{base,title={CONTRÔLE},coltitle=vert,colback=vert!6,borderline west={2pt}{0pt}{vert},#1}
+\newtcolorbox{source}[1][]{base,title={ATTENTION À LA SOURCE},coltitle=rouge,colback=white,borderline={.5pt}{0pt}{rouge!70},#1}
+% question d'examen : \begin{examen}{énoncé} réponse \end{examen}
+\newcounter{question}
+\newtcolorbox{examen}[2][]{base,colback=ocre!5,borderline west={2.6pt}{0pt}{ocre},
+  before upper={\stepcounter{question}\etiquette{ocre}{QUESTION \thequestion}{\bfseries #2\par}\vspace{2pt}{\color{ocre!60}\hrule height .4pt}\vspace{3pt}\etiquette{ocre}{RÉPONSE ATTENDUE}},#1}
+% grandes sections transversales
+\newcommand{\partie}[1]{\par\needspace{8\baselineskip}\addvspace{10pt}%
+  \begin{tcolorbox}[enhanced,sharp corners,boxrule=0pt,colback=ocre,coltext=white,left=3mm,right=3mm,
+    top=1mm,bottom=1mm,before skip=0pt,after skip=5pt]\sffamily\bfseries #1\end{tcolorbox}\nobreak}
+% schéma centré avec légende : \schema{légende}{contenu tikz}
+\newcommand{\schema}[2]{\par\begin{center}#2\par\vspace{1pt}{\sffamily\footnotesize\color{gris}#1}\end{center}}
+
+% ---------- Styles de schémas ----------
+\pgfplotsset{fiche/.style={width=.62\linewidth,height=5.2cm,axis lines=left,
+    axis line style={gris,-{Latex[length=2mm]}},tick style={gris},
+    label style={font=\sffamily\footnotesize},tick label style={font=\sffamily\scriptsize},
+    legend style={font=\sffamily\scriptsize,draw=none,fill=none,cells={anchor=west}},
+    grid=major,grid style={gris!15},clip=false,/pgf/number format/use comma,/pgf/number format/1000 sep={\,}}}
+\tikzset{etape/.style={draw=bleu,line width=.8pt,fill=bleu!5,align=center,font=\sffamily\footnotesize,inner sep=4pt},
+  choix/.style={draw=ocre,line width=.8pt,fill=ocre!6,align=center,font=\sffamily\footnotesize,inner sep=4pt,rounded corners=6pt},
+  alerte/.style={draw=rouge,line width=.8pt,fill=rouge!5,align=center,font=\sffamily\footnotesize,inner sep=4pt},
+  verif/.style={draw=vert,line width=.8pt,fill=vert!6,align=center,font=\sffamily\footnotesize,inner sep=4pt},
+  fleche/.style={-{Latex[length=2mm]},line width=.7pt,color=gris}}
+
+% ---------- Raccourcis ----------
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\DeclareRobustCommand{\pc}{\ifmmode\,\%\else\,\%\xspace\fi}
+\newcommand{\cle}[1]{\textbf{\textcolor{bleu}{#1}}}
+\newcommand{\hors}[1]{{\sffamily\footnotesize\textcolor{gris}{[#1]}}}

@@ -1,0 +1,155 @@
+\documentclass[10pt]{article}
+\usepackage{fiche}
+\begin{document}
+\fiche{03}{Taux à terme implicites}{Ce que la courbe d'aujourd'hui dit des taux de demain, et ce qu'elle ne dit pas}{Marchés Financiers 1 · Maths financières}
+
+\begin{formule}[title={L'ESSENTIEL EN QUATRE LIGNES}]\aere
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries}l>{$\displaystyle}l<{$}X@{}}
+Taux annuels & (1+f)^{T_2-T_1}=\frac{(1+r_2)^{T_2}}{(1+r_1)^{T_1}} & $f$ : taux fixé aujourd'hui pour emprunter ou prêter de $T_1$ à $T_2$\\
+Taux continus & f=\frac{T_2\,r_2-T_1\,r_1}{T_2-T_1} & moyenne pondérée, sans puissance\\
+Position & f=r_2+\frac{T_1}{T_2-T_1}\,(r_2-r_1) & courbe croissante : $f>r_2$ ; décroissante : $f<r_2$\\
+Prix & \frac{b_{T_1}}{b_{T_2}}=(1+f)^{T_2-T_1} & le rapport de deux facteurs d'actualisation
+\end{tabularx}
+\end{formule}
+{\footnotesize\color{gris}\textbf{Notations.} $r_1,r_2$ : taux zéro-coupon au comptant pour les durées $T_1<T_2$ ; $d=T_2-T_1$. Le cours de MF1 note le taux à terme $f_2(1)$, celui de maths fi $f_{a,b}$, avec $i_a,i_b$ pour les taux au comptant. La ligne « Position » est exacte en taux continus ; en taux annuels, le \emph{sens} reste vrai.}
+
+%------------------------------------------------------------------
+\bloc{Définition}
+\idee{Un taux au comptant s'applique dès aujourd'hui ; un taux à terme se fixe aujourd'hui pour une opération qui commencera plus tard.}
+\schema{Placer deux ans d'un coup, ou un an puis un an à terme : même résultat, sinon arbitrage.}{%
+\begin{tikzpicture}[x=4.2cm,y=1cm]
+\draw[fleche](-.05,0)--(2.35,0) node[right,font=\sffamily\scriptsize]{temps};
+\foreach \x/\l in {0/0,1/$T_1$,2/$T_2$}{\draw(\x,.08)--(\x,-.08);\node[below,font=\sffamily\footnotesize] at (\x,-.08){\l};}
+\draw[bleu,very thick,-{Latex}](0,.18) to[bend left=24] node[above,font=\sffamily\footnotesize]{taux au comptant $r_2$, durée $T_2$} (2,.18);
+\draw[encre,very thick,-{Latex}](0,-.55)--node[below,font=\sffamily\footnotesize]{comptant $r_1$, durée $T_1$}(.98,-.55);
+\draw[rouge,very thick,-{Latex}](1.02,-.55)--node[below,font=\sffamily\footnotesize]{à terme $f$, durée $d$}(2,-.55);
+\end{tikzpicture}}
+
+%------------------------------------------------------------------
+\bloc{La relation d'arbitrage}
+\begin{formule}
+\[ (1+f)^{d}=\frac{(1+r_2)^{T_2}}{(1+r_1)^{T_1}},\qquad d=T_2-T_1 \]
+\end{formule}
+\begin{demo}[title={DÉMONSTRATION · LE PRÊT À TERME SYNTHÉTIQUE}]\par\vspace{2pt}
+\begin{tabularx}{\linewidth}{@{}Xccc@{}}
+\toprule \textbf{Opération décidée aujourd'hui} & \textbf{0} & $\boldsymbol{T_1}$ & $\boldsymbol{T_2}$\\ \midrule
+Prêter 1~€ sur $T_2$ périodes & $-1$ & 0 & $+(1+r_2)^{T_2}$\\
+Emprunter 1~€ sur $T_1$ périodes & $+1$ & $-(1+r_1)^{T_1}$ & 0\\ \midrule
+\textbf{Flux net $=$ prêt à terme} & \textbf{0} & $\boldsymbol{-(1+r_1)^{T_1}}$ & $\boldsymbol{+(1+r_2)^{T_2}}$\\
+\bottomrule
+\end{tabularx}\par\smallskip
+Tout se passe comme si l'on prêtait $(1+r_1)^{T_1}$ en $T_1$ pour recevoir $(1+r_2)^{T_2}$ en $T_2$. Le taux de ce prêt est donc connu dès aujourd'hui. Si le marché cotait un autre taux, on gagnerait sans risque. L'\textbf{emprunt à terme} synthétique s'obtient en inversant les deux opérations.
+\end{demo}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}lX>{\raggedright\arraybackslash}X@{}}
+\toprule Convention & \textbf{Relation} & \textbf{Taux à terme}\\ \midrule
+\rule{0pt}{15pt}Taux annuels composés & $(1+f)^d=\dfrac{(1+r_2)^{T_2}}{(1+r_1)^{T_1}}$ & $f=\left[\dfrac{(1+r_2)^{T_2}}{(1+r_1)^{T_1}}\right]^{1/d}-1$\\[11pt]
+Taux continus & $e^{fd}=\dfrac{e^{r_2T_2}}{e^{r_1T_1}}$ & $f=\dfrac{r_2T_2-r_1T_1}{d}$\\[11pt]
+Proportionnels (moins d'un an) & $1+fd=\dfrac{1+r_2T_2}{1+r_1T_1}$ & $f=\dfrac1d\left[\dfrac{1+r_2T_2}{1+r_1T_1}-1\right]$\\[8pt]
+\bottomrule
+\end{tabularx}
+\begin{exemple}
+Courbe ZC de la fiche 02 : $r_1=5$\pc{} ; $r_2=5{,}514$\pc{} ; $r_3=6{,}041$\pc.\\
+$f_{1\to2}=\frac{1{,}05514^2}{1{,}05}-1=6{,}03$\pc ; $f_{2\to3}=\frac{1{,}06041^3}{1{,}05514^2}-1=7{,}10$\pc ; $f_{1\to3}=\left[\frac{1{,}06041^3}{1{,}05}\right]^{1/2}-1=6{,}57$\pc{} par an.
+\end{exemple}
+\begin{piege}
+\textbf{La racine.} Si $d\ne1$, il faut élever à la puissance $1/d$ : $\frac{1{,}06041^3}{1{,}05}-1=13{,}56$\pc{} est un rendement sur \emph{deux} ans, pas un taux annuel. \textbf{Les données.} $r_1,r_2$ sont des taux \textbf{zéro-coupon}, jamais des taux actuariels d'obligations à coupons.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Comptant et terme : qui est au-dessus de qui ?}
+\idee{Le taux à terme est au taux au comptant ce qu'un coût marginal est à un coût moyen : quand la moyenne monte, le marginal est au-dessus.}
+\begin{minipage}[c]{.5\linewidth}
+\begin{formule}
+\[ f_{a,b}=i_b+\frac{a}{b-a}\,(i_b-i_a)\quad\text{(continu)} \]
+\end{formule}
+\begin{itemize}
+\item $i_b>i_a$ (courbe croissante) $\Rightarrow f_{a,b}>i_b$.
+\item $i_b<i_a$ (courbe décroissante) $\Rightarrow f_{a,b}<i_b$.
+\item $i_b=i_a$ (courbe plate) $\Rightarrow f_{a,b}=i_b$.
+\end{itemize}\smallskip
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule Année $n$ & 1 & 2 & 3 & 4 & 5\\ \midrule
+Comptant (\%) & 5,0 & 5,3 & 5,7 & 6,2 & 6,5\\
+\textcolor{rouge}{Terme $n{-}1\to n$ (\%)} & & 5,6 & 6,5 & 7,7 & 7,7\\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{.47\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=5.2cm,xmin=0,xmax=5.6,ymin=4.5,ymax=8.3,xlabel={échéance (années)},ylabel={taux (\%)},legend pos=north west,xtick={1,2,3,4,5},ytick={5,6,7,8}]
+\addplot[rouge,very thick] coordinates{(0,5)(1,5)(1,5.6)(2,5.6)(2,6.5)(3,6.5)(3,7.7)(5,7.7)};\addlegendentry{taux à terme sur l'année}
+\addplot[bleu,very thick,mark=*,mark size=1.6pt] coordinates{(1,5)(2,5.3)(3,5.7)(4,6.2)(5,6.5)};\addlegendentry{taux au comptant}
+\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Exemple de la séance 3 de maths fi (taux continus)}
+\end{minipage}
+\begin{demo}
+$f_{a,b}=\dfrac{b\,i_b-a\,i_a}{b-a}=\dfrac{(b-a)\,i_b+a\,i_b-a\,i_a}{b-a}=i_b+\dfrac{a}{b-a}(i_b-i_a)$.
+\end{demo}
+\begin{piege}
+Entre 4 et 5 ans, le taux au comptant monte encore (6,2 à 6,5\pc) alors que le taux à terme reste à 7,7\pc. Une courbe au comptant croissante garantit $f_{a,b}>i_b$, \textbf{pas} que les taux à terme soient eux-mêmes croissants.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Le taux au comptant est une moyenne de taux à terme}
+\begin{formule}
+\[ (1+r_T)^T=(1+f_{0\to1})(1+f_{1\to2})\cdots(1+f_{T-1\to T}),\qquad f_{0\to1}=r_1 \]
+\end{formule}
+\textbf{Conséquence pratique :} actualiser un flux en $T$ revient à le diviser par le produit des $(1+f)$ année par année. C'est exactement le mécanisme de l'exercice d'obligation de l'examen de maths fi 2026, où un taux est donné pour \emph{chaque année future}.
+\begin{exemple}
+Taux annuels futurs 4\pc{} ; 5\pc{} ; 6,5\pc{} ; 5,5\pc{} ; 4,5\pc{} ; 3\pc. Taux ZC à 3 ans : $(1{,}04\times1{,}05\times1{,}065)^{1/3}-1=5{,}16$\pc. Obligation 6 ans, nominal 1000, coupon 60 : prix en 0 de $1062{,}58$, contre $1050{,}76$ si tous les taux valent 5\pc.
+\end{exemple}
+\begin{piege}
+La moyenne est \textbf{géométrique} en taux annuels. Elle n'est arithmétique qu'en taux continus : $T\,r_T=\sum f$. Avec des taux annuels, additionner donne une valeur approchée seulement.
+\end{piege}
+
+%------------------------------------------------------------------
+\bloc{Interpréter un taux à terme}
+\begin{itemize}
+\item \textbf{Ce qui est certain :} c'est le taux que l'on peut \textbf{verrouiller} aujourd'hui, sans mise de fonds, pour une opération future. Il sert à valoriser les instruments de couverture à terme (FRA, swaps).
+\item \textbf{Ce qui est une hypothèse :} dire que $f$ est le taux \textbf{anticipé} par le marché. C'est vrai seulement si les investisseurs n'exigent aucune prime pour prêter plus long. \hors{Hors cours : théorie des anticipations}
+\end{itemize}
+\begin{piege}
+« La courbe est croissante, donc les taux vont monter. » Conclusion abusive : une courbe croissante s'explique aussi par une \textbf{prime de terme} exigée par ceux qui prêtent à long terme, même si le marché attend des taux stables. \hors{Hors cours}
+\end{piege}
+\begin{validite}
+Pas de coûts de transaction, mêmes taux pour prêter et emprunter, même risque de crédit sur les deux échéances. Un taux à terme négatif correspond à $b_{T_2}>b_{T_1}$ : cela arrive quand la courbe est très inversée.
+\end{validite}
+
+%==================================================================
+\partie{QUESTIONS PROBABLES À L'EXAMEN · hypothèse : épreuve exigeante, centrée sur les obligations}
+
+\begin{examen}{Établissez, sans formule toute faite, la relation entre taux à terme et taux au comptant. Précisez les hypothèses.}
+Tableau de flux du bloc 2 : prêter sur $T_2$, emprunter le même montant sur $T_1$. Flux nul en 0, $-(1+r_1)^{T_1}$ en $T_1$, $+(1+r_2)^{T_2}$ en $T_2$. Le rendement de cette position sur $d$ périodes vaut $\frac{(1+r_2)^{T_2}}{(1+r_1)^{T_1}}$ ; par absence d'arbitrage, il égale $(1+f)^d$. Hypothèses : absence d'arbitrage, taux prêteur $=$ taux emprunteur, pas de défaut, taux zéro-coupon.
+\end{examen}
+
+\begin{examen}{Les taux ZC à 1 et 2 ans sont 5\pc{} et 5,514\pc. Une banque vous propose de prêter ou d'emprunter dans un an, pour un an, à 5,5\pc. Montrez comment gagner sans risque sur 1 million d'euros.}
+Taux implicite : $6{,}03$\pc{} $>5{,}5$\pc. Le taux de la banque est trop bas : on lui \textbf{emprunte} à terme et on \textbf{prête} à terme synthétiquement.\par\smallskip
+\begin{tabular}{@{}lrrr@{}}
+\toprule & 0 & 1 an & 2 ans\\ \midrule
+Prêter 1 M€ sur 2 ans à 5,514\pc & $-1\,000\,000$ & & $+1\,113\,317$\\
+Emprunter 1 M€ sur 1 an à 5\pc & $+1\,000\,000$ & $-1\,050\,000$ &\\
+Emprunter à terme à 5,5\pc & & $+1\,050\,000$ & $-1\,107\,750$\\ \midrule
+\textbf{Total} & 0 & 0 & \textbf{$+5\,567$}\\ \bottomrule
+\end{tabular}\par\smallskip
+\textbf{Ce qui fait la différence :} emprunter 1\,050\,000~€ à terme, et non 1\,000\,000~€, pour annuler le flux de l'année 1.
+\end{examen}
+
+\begin{examen}{Taux continus au comptant : 5,3\pc{} à 2 ans et 6,5\pc{} à 5 ans. Calculez le taux à terme entre 2 et 5 ans. Vérifiez avec les taux à terme annuels 6,5 ; 7,7 ; 7,7\pc.}
+$f=\frac{5\times6{,}5-2\times5{,}3}{3}=\frac{32{,}5-10{,}6}{3}=7{,}3$\pc. Contrôle : $\frac{6{,}5+7{,}7+7{,}7}{3}=7{,}3$\pc. La moyenne arithmétique est exacte parce que les taux sont continus.
+\end{examen}
+
+\begin{examen}{Taux monétaires proportionnels : 3,0\pc{} à 3 mois et 3,4\pc{} à 9 mois. Quel est le taux à terme à 6 mois dans 3 mois ? Pourquoi n'est-ce pas 3,6\pc ?}
+$f=\frac{1}{0{,}5}\left[\frac{1+0{,}034\times0{,}75}{1+0{,}030\times0{,}25}-1\right]=3{,}573$\pc.\\
+$3{,}6$\pc{} vient de la formule en taux continus, $\frac{0{,}75\times3{,}4-0{,}25\times3{,}0}{0{,}5}$. En taux proportionnels, les intérêts du premier trimestre sont eux-mêmes placés à terme, ce qui réduit le taux nécessaire.
+\end{examen}
+
+\begin{examen}{Le taux à 1 an est de 5\pc. Jusqu'où le taux ZC à 2 ans peut-il descendre sans que le taux à terme devienne négatif ? Que signifierait un taux à terme négatif ?}
+$f\ge0\iff(1+r_2)^2\ge1{,}05\iff r_2\ge\sqrt{1{,}05}-1=2{,}47$\pc. En dessous, $b_2>b_1$ : 1~€ dans deux ans vaudrait plus cher que 1~€ dans un an. Si l'on peut garder la monnaie sans coût, c'est un arbitrage : on finance 1~€ en 1 et on le conserve jusqu'en 2.
+\end{examen}
+
+\begin{examen}{Vrai ou faux : si la courbe des taux au comptant est croissante, la courbe des taux à terme l'est aussi.}
+\textbf{Faux.} Croissance au comptant $\Rightarrow$ taux à terme \emph{au-dessus} du comptant, rien de plus. Contre-exemple continu : $r=(5\,;6\,;6{,}5)$ \pc{} donne $f_{1\to2}=2\times6-5=7$\pc{} et $f_{2\to3}=3\times6{,}5-2\times6=7{,}5$\pc, croissant ; mais $r=(5\,;6\,;6{,}2)$ \pc{} donne $f_{2\to3}=18{,}6-12=6{,}6$\pc{} $<7$\pc.
+\end{examen}
+
+\begin{controle}[title={AVANT DE RENDRE SA COPIE}]
+Taux ZC et non actuariels \;·\; puissance $1/d$ \;·\; $r_2$ compris entre $r_1$ et $f$ \;·\; convention écrite (annuel, continu, proportionnel) \;·\; recomposer : $(1+r_1)^{T_1}(1+f)^d=(1+r_2)^{T_2}$.
+\end{controle}
+\end{document}

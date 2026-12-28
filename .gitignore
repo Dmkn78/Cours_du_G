@@ -1,0 +1,18 @@
+# --- LaTeX ---
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+03_fiches_latex/build/
+__pycache__/
+
+# --- Contenu NON publié tant que le dépôt GitHub est PUBLIC ---
+# (documents des enseignants, transcriptions quasi intégrales, demande originale)
+# Si le dépôt passe en privé : supprimer ce bloc puis committer ces dossiers.
+00_pdfs_source/*.pdf
+01_transcriptions_md/
+02_verifications/
+user_request.md
