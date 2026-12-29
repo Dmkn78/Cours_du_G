@@ -13,6 +13,7 @@ Le dossier `_technique` ne sert pas à réviser : il contient les outils et le s
 ## Comment s'y retrouver
 
 - **« Fiche … »** : une fiche de révision. Le numéro sert de repère, car les fiches se renvoient les unes aux autres (« voir fiche 04 »).
+- **« Exercices inédits »** : dans chaque matière, un livret d'énoncés sans aucun indice et un livret de correction. Ils sont très difficiles : à faire après les fiches.
 - **« Cours … », « TD … », « Examen … »** : les documents d'origine. Ils n'apparaissent pas sur GitHub tant que ce dépôt est public, car ils appartiennent aux enseignants.
 - Les fiches 01 à 05 (obligations) servent à deux matières : elles sont dans les deux dossiers. La fiche 18 (méthode) aussi.
 
@@ -33,5 +34,5 @@ Le dossier `_technique` ne sert pas à réviser : il contient les outils et le s
 ## À savoir
 
 - **Il manque les TD de Marchés Financiers.** Le programme demande de les réviser, mais ils ne figuraient pas dans les documents de départ.
-- Les « questions probables », les prédictions et les sujets blancs ont été construits pour ces fiches : ce ne sont pas des sujets officiels.
+- Les « questions probables », les prédictions, les sujets blancs et les exercices inédits ont été construits pour ces fiches : ce ne sont pas des sujets officiels.
 - Chaque fiche a été relue et recalculée par deux contrôles indépendants (un seul pour la fiche 19). Une erreur reste possible : en cas de doute, le cours fait foi.

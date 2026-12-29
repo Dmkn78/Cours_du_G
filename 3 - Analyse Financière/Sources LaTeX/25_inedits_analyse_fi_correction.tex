@@ -1,0 +1,324 @@
+\documentclass[10pt]{article}
+\usepackage{exos}
+\pgfplotsset{fiche/.append style={width=\linewidth,height=4.9cm}}
+% tableau centré, solidaire de la ligne qui l'annonce
+\newenvironment{tabl}{\par\nobreak\vspace{4pt}\begingroup\centering\small}{\par\endgroup\vspace{4pt}}
+\begin{document}
+\livret{C}{Exercices inédits : correction}{Indices d'abord, puis solutions complètes, contrôles et erreurs tentantes}{Analyse financière}
+
+\partie{INDICES · à lire seulement si vous êtes bloqué}
+\begin{indices}
+\indice{1}{Deux années au même niveau de coûts fixes : de combien le résultat peut-il varier quand le chiffre d'affaires monte de 10 ?}{Commencez par repérer les couples d'années qui ne peuvent \emph{pas} être au même niveau.}
+\indice{2}{Quelles grandeurs avez-vous supposées positives sans que l'énoncé le dise ?}{Écrivez les deux ratios comme deux équations, avec les capitaux propres pour seule inconnue restante.}
+\indice{3}{Un bilan décrit un jour. Que décrit une charge d'intérêts ?}{Divisez les charges financières par le taux. Demandez-vous ensuite sous quelle hypothèse du cours ce calcul a un sens.}
+\indice{4}{Si V gagne vraiment plus, où est passé l'argent ?}{Recalculez, année par année, ce que chaque entreprise a dépensé en investissements.}
+\indice{5}{Dans un bilan retraité, si deux des quatre masses ne bougent plus, que dit une variation de la troisième ?}{Regardez ce qu'un euro de vente en plus ajoute à la dette, puis à l'EBITDA. Pour la suite, évitez de diviser par une quantité dont le signe est inconnu.}
+\indice{6}{Quelles lignes du bilan savez-vous expliquer entièrement, d'une clôture à la suivante, avec les documents fournis ?}{Essayez avec les immobilisations, puis avec la dette nette. La note 1 permet de compter des pièces sans connaître leur nombre.}
+\end{indices}
+{\footnotesize\color{gris}Après une correction lue, passez à la question «~pour vérifier que c'est acquis~» : elle a une autre structure que l'exercice. Une réussite avec indice ne vaut pas une réussite seul.}
+
+\clearpage
+\partie{CORRECTION}
+
+%==================================================================
+\begin{corrige}{Le registre sans dates}
+\avoir C'est d'abord un problème de tri. À niveau de coûts fixes égal, $REX=m\,CA-F$ : quand le chiffre d'affaires monte, le résultat monte, et \textbf{moins vite} que lui, car $0<m<1$. Deux années qui violent cette règle ne sont pas au même niveau. Avec deux niveaux seulement, chaque exclusion classe une année.
+
+\solution \textbf{(a)} De 105 à 110, le résultat baisse ; de 105 à 125 aussi ; de 105 à 160, il ne bouge pas. Donc 110, 125 et 160 ne sont pas au niveau de 105 : ils forment tous trois l'autre niveau. De 110 à 120, le résultat gagne 26 pour 10 de ventes : 120 n'est pas au niveau de 110, il rejoint 105. De 90 à 110, le résultat baisse : 90 rejoint 105. La répartition est forcée :
+\begin{align*}
+\text{niveau de 90, 105, 120 :}\quad & m=\tfrac{12-6}{105-90}=\tfrac{18-12}{120-105}=0{,}4, && F=0{,}4\times90-6=30\,;\\
+\text{niveau de 110, 125, 160 :}\quad & m=\tfrac{-2-(-8)}{125-110}=\tfrac{12-(-2)}{160-125}=0{,}4, && F=0{,}4\times110-(-8)=52.
+\end{align*}
+\textbf{$m=0{,}40$, $F_1=30$, $F_2=52$ ; reconstitution unique.}
+Ce que l'on sait de l'ordre : 90, 105 et 120 viennent avant 110, 125 et 160. L'année à 120 est restée au premier niveau, donc $K\ge120$. La première année du second niveau a dépassé $K$ : c'est donc 125 ou 160, jamais 110. Il reste $6\times4=24$ ordres possibles. Pour la capacité : \textbf{$120\le K<160$}, et $K<125$ si l'année à 125 a été la première. On ne peut pas aller plus loin.
+
+\textbf{(b)} Il y a \textbf{deux points morts} : $\frac{30}{0{,}4}=75$ avant le passage de palier, $\frac{52}{0{,}4}=130$ après. L'année à 110 est postérieure au palier : elle est 15{,}38\pc{} \emph{sous} son point mort, et $REX=0{,}4\times(110-130)=-8$. Le comptable a raison. Un point mort appartient à un palier de coûts fixes, pas à une entreprise.
+
+\textbf{(c)} Posons $\delta=\frac{F_2-F_1}{m}$ (ici 55) : c'est le chiffre d'affaires supplémentaire qui paie le palier. Posons $y=\max(c_2-K\,;0)$. Par rapport à «~ne jamais dépasser $K$~», le gain total de $REX$ est :
+\[ \text{passer en année 2 seulement : } m\,(y-\delta)\,;\qquad \text{passer dès l'année 1 : } m\,\big[(c_1-K)+y-2\delta\big]. \]
+Passer dès l'année 1 est le meilleur choix si ce second gain est positif \emph{et} dépasse le premier : $c_1-K\ge2\delta-y$ et $c_1-K\ge\delta$. D'où
+\begin{formule}\centering $\displaystyle c_1^*=K+\max\big(\delta\,;\,2\delta-y\big)=K+2\delta-\min\big(\delta\,;\,\max(c_2-K\,;0)\big),\qquad \delta=\frac{F_2-F_1}{m}$\end{formule}
+$c_2=100$ : \textbf{230}. \quad $c_2=150$ : $120+110-30=$ \textbf{200}. \quad $c_2=300$ : \textbf{175}.
+La bonne deuxième année aide la première, mais son aide est \textbf{plafonnée} à $\delta$ : au-delà, l'atelier pourrait attendre l'année 2 pour changer de palier. La première année doit donc toujours payer au moins son propre surcoût.
+
+\begin{minipage}[t]{.49\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}\begin{axis}[fiche,xmin=70,xmax=172,ymin=-14,ymax=24,xtick={75,90,105,130,160},ytick={-8,0,6,12,18},xlabel={chiffre d'affaires},ylabel={$REX$},axis x line=middle,xlabel style={at={(axis description cs:.5,-.02)},anchor=north,font=\sffamily\footnotesize}]
+\addplot[bleu,very thick,domain=72:128,samples=2]{.4*x-30};\addplot[rouge,very thick,dashed,domain=98:168,samples=2]{.4*x-52};
+\addplot[only marks,mark=*,mark size=2pt,encre] coordinates{(90,6)(105,12)(120,18)(110,-8)(125,-2)(160,12)};
+\node[font=\sffamily\scriptsize,bleu,anchor=south east] at (axis cs:112,16){niveau $F_1=30$};\node[font=\sffamily\scriptsize,rouge,anchor=north west] at (axis cs:133,-4){niveau $F_2=52$};
+\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Six points, deux droites parallèles}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}\begin{axis}[fiche,xmin=90,xmax=260,ymin=140,ymax=250,xtick={120,150,175,220},ytick={175,200,230},xlabel={demande de l'année 2 : $c_2$},ylabel={demande $c_1$},]
+\addplot[bleu,very thick] coordinates{(90,230)(120,230)(175,175)(255,175)};
+\fill[encre](axis cs:150,200)circle(2pt);
+\node[font=\sffamily\scriptsize,anchor=west] at (axis cs:178,215){passer dès l'année 1};\node[font=\sffamily\scriptsize,anchor=west,gris] at (axis cs:95,160){ne pas passer en année 1};
+\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Le seuil $c_1^*$ baisse, puis ne baisse plus}
+\end{minipage}
+
+\verifier $c_2=150$, $c_1=200$. Jamais : $18+18=36$. En année 2 seulement : $18+8=26$. Dès l'année 1 : $28+8=36$. Égalité : c'est bien le seuil.
+\erreur «~Dépassons $K$ dès que l'atelier agrandi est au-dessus de son point mort, 130.~» À 150, l'atelier agrandi gagne 8, mais l'atelier d'origine, en refusant des commandes, gagnait 18. On compare à ce que l'on gagnait, pas à zéro.
+\limite Rien ne date les années à l'intérieur d'un niveau. La formule suppose une demande connue et un palier irréversible.
+\transfert \emph{Et si l'atelier pouvait revenir gratuitement au niveau $F_1$ à la fin de l'année 1 ?} Chaque année se déciderait seule : seuil $K+\delta=175$, quel que soit $c_2$. C'est l'irréversibilité qui relie les deux dates.
+\end{corrige}
+
+%==================================================================
+\begin{corrige}{Le tableau du fonds}
+\avoir Un ratio perd le signe de ses deux termes. Or $AE=CP+\text{DFN}$ peut être négatif, et $CP$ aussi. On remonte donc aux montants avant d'interpréter.
+
+\solution \textbf{(a)} Le premier ratio donne $0{,}75\,REX=-0{,}1875\,(CP+\text{DFN})$, soit $REX=-0{,}25\,(CP+\text{DFN})$. Le second donne $0{,}75\,(REX-0{,}05\,\text{DFN})=0{,}15\,CP$, soit $REX-0{,}05\,\text{DFN}=0{,}20\,CP$. On remplace : $-0{,}30\,\text{DFN}=0{,}45\,CP$. Donc
+\[ \text{DFN}=-1{,}5\,CP,\qquad AE=-0{,}5\,CP,\qquad REX=0{,}125\,CP,\qquad RN=0{,}15\,CP. \]
+Le tableau est possible. Il fixe les proportions entre ces grandeurs, mais ni la taille, \textbf{ni le signe de $CP$}. Il y a exactement deux familles, images l'une de l'autre par changement de tous les signes :
+\begin{tabl}\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule & $CP$ & DFN & $AE$ & $REX$ & Intérêts & Avant impôt & Impôt & $RN$\\ \midrule
+\textbf{Type 1} ($CP>0$) & 200 & $-300$ & $-100$ & 25 & $-15$ (reçus) & 40 & 10 & 30\\
+\textbf{Type 2} ($CP<0$) & $-200$ & 300 & 100 & $-25$ & 15 (payés) & $-40$ & $-10$ & $-30$\\ \bottomrule
+\end{tabular}\end{tabl}
+Type 1 : activité rentable, 300 de trésorerie nette, BFR très négatif (par exemple immobilisations 150 et BFR $-250$ : les clients paient longtemps avant les fournisseurs). Type 2 : activité déficitaire et endettée, dont les pertes passées ont absorbé plus que le capital. \textbf{Mêmes ratios, situations opposées.}
+
+\textbf{(b)} \emph{Première affirmation : «~l'exploitation perd de l'argent~»}, examinée en cinq temps.
+\begin{itemize}
+\item[] \textbf{Proposition.} L'exploitation perd de l'argent. \quad \textbf{Raison avancée.} Le $ROCE$ est négatif.
+\item[] \textbf{Règle générale.} $REX(1-T)=ROCE\times AE$ : le $ROCE$ a le signe du $REX$ \emph{à condition que} $AE>0$.
+\item[] \textbf{Application.} Ici $AE=-0{,}5\,CP$ : la condition n'est remplie que pour le type 2. Le type 1 est un contre-exemple : $REX=+25$.
+\item[] \textbf{Conclusion autorisée.} $REX$ et $AE$ sont de signes contraires, rien de plus. L'affirmation est vraie pour le type 2, fausse pour le type 1.
+\end{itemize}
+\emph{Seconde affirmation : «~la dette enrichit l'actionnaire~».} Elle est \textbf{fausse dans les deux cas}, pour deux raisons différentes. Type 1 : il n'y a pas de dette nette ; ce sont les placements qui ajoutent $15\times0{,}75=11{,}25$ aux 18{,}75 de l'exploitation. Type 2 : sans dette, la perte serait de 18{,}75 ; les intérêts la portent à 30. L'arithmétique du levier est juste, $[-18{,}75-3{,}75]\times(-1{,}5)=+33{,}75$ points, mais c'est le produit de deux nombres négatifs. La règle «~la dette aide si $ROCE>i(1-T)$~» suppose $CP>0$ et DFN $>0$. On conclut donc sur ce point \emph{sans savoir} de quel type il s'agit.
+
+\textbf{(c)} $\text{EBITDA}=REX+\text{dotations}$, avec des dotations $A\ge0$. Donc $\dfrac{\text{DFN}}{\text{EBITDA}}=\dfrac{-1{,}5\,CP}{0{,}125\,CP+A}$.
+\begin{itemize}
+\item Type 1 : le quotient est toujours compris entre $-12$ (inclus, si $A=0$) et $0$ (exclu).
+\item Type 2, avec $|CP|=-CP$ : $\frac{1{,}5\,|CP|}{A-0{,}125\,|CP|}$ est positif si les dotations dépassent la perte d'exploitation ; sinon il est \textbf{inférieur ou égal à $-12$}.
+\end{itemize}
+\textbf{$-8$ : type 1, l'entreprise saine} (dotations 12{,}5 pour $CP=200$). \textbf{$-15$ : type 2, l'entreprise en détresse}, dont l'EBITDA est négatif (dotations 5, EBITDA $-20$, pour $CP=-200$). Le seul cas indécis serait $-12$ exactement, sans aucune dotation.
+
+\textbf{(d)} Restent muets tous les quotients de deux grandeurs qui changent de signe ensemble : $ROCE$, $ROE$, effet de levier, DFN/$CP$ ($-1{,}5$ partout) et DFN/$AE$ ($3$ partout). Tranche tout ratio qui rapporte une grandeur au signe inconnu à une grandeur toujours positive. Le premier de l'analyse suffit : \textbf{le taux de marge d'exploitation $REX/CA$}. DFN/EBITDA tranche aussi, sauf à $-12$. Voilà pourquoi l'étape 1 précède l'étape 4.
+
+\erreur Lire $-15$ comme «~encore plus de trésorerie nette que $-8$~», donc «~encore mieux~». C'est l'inverse : au-delà de $-12$, c'est le dénominateur qui est négatif.
+\limite Le type 2 n'est pas forcément en faillite : la faillite, c'est ne pas pouvoir payer ses échéances, et aucun de ces ratios ne contient une échéance.
+\transfert \emph{Existe-t-il un couple ($ROCE$, $ROE$) qui exclut à lui seul le type 2 ?} Non : en changeant tous les signes d'une entreprise, on garde tous ces ratios. Même un $ROCE$ de 12\pc{} avec un $ROE$ de 21\pc{} demande de vérifier que $CP>0$.
+\end{corrige}
+
+%==================================================================
+\clearpage
+\begin{corrige}{Deux clients de la même banque}
+\avoir Le bilan est une photo du 31 décembre. Les charges financières sont un film : elles additionnent la dette de chaque jour. Mais ce film ne montre la dette \emph{nette} que si la trésorerie rapporte le taux de la dette, l'hypothèse même du retraitement en dette nette.
+
+\solution \textbf{(a)} Une DFN constante de 120, avec une trésorerie au taux de la dette, coûterait $5\pc\times120=6$. On a payé 12{,}75. Deux explications donnent exactement les chiffres publiés :
+\begin{tabl}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule & \textbf{Le banquier a raison} & \textbf{Le banquier a tort}\\ \midrule
+Construction & dette brute 255 et trésorerie 135, toute l'année, trésorerie placée à 0\pc & trésorerie placée à 5\pc ; DFN de 120 aux clôtures, mais de 390 pendant la moitié de l'année\\
+Charges financières & $5\pc\times255=12{,}75$ & $5\pc\times(0{,}5\times120+0{,}5\times390)=5\pc\times255=12{,}75$\\
+DFN la plus haute & 120, soit 1{,}2 fois l'EBITDA & 390, soit \textbf{3{,}9 fois}\\
+Nature du mal & problème de \emph{gestion} de trésorerie & problème de trésorerie, sans doute un BFR saisonnier\\
+Remède & rembourser 135 de dette avec la trésorerie : 6{,}75 d'intérêts en moins par an, ratio inchangé & négocier les délais, réduire les stocks, prévoir un financement de saison\\ \bottomrule
+\end{tabularx}\end{tabl}
+Ce ne sont pas les seules constructions possibles. Avec une trésorerie placée à 1\pc, le premier cas marche aussi : dette brute 288{,}75 et trésorerie 168{,}75. \textbf{À demander d'abord :} la dette brute et la trésorerie, séparées, \textbf{mois par mois}. Celles de clôture sont au bilan comptable, mais ne suffisent pas : une dette brute de 130 au 31 décembre exclut une dette constante de 255, pas une dette remboursée avec la trésorerie juste avant la clôture.
+
+\textbf{(b)} La dette moyenne vaut $\frac{12{,}75}{5\pc}=255$. Sur la montée comme sur la descente, la moyenne d'une ligne droite est $\frac{120+P}{2}$. La moyenne de l'année est donc $\frac{120+P}{2}$, \textbf{quelle que soit la date de la pointe} : $P=2\times255-120=$ \textbf{390}, soit 3{,}9 fois l'EBITDA. La limite est $S=300$. Sur chaque segment, la part du temps passée au-dessus est $\frac{390-300}{390-120}=\frac13$. La DFN a dépassé 300 pendant \textbf{4 mois}, là encore quelle que soit la date.
+
+\textbf{(c)} Le contrôle de décembre est toujours passé, puisque $D<S$. Au 30 juin, si $\tau\ge\frac12$, on est sur la montée : $D+(P-D)\frac{1/2}{\tau}$. Si $\tau\le\frac12$, on est sur la descente : $D+(P-D)\frac{1/2}{1-\tau}$. Une seule écriture couvre les deux cas, et la condition cherchée est :
+\begin{formule}\centering DFN au 30 juin $\displaystyle =D+\frac{P-D}{2\max(\tau\,;1-\tau)}\le S\iff P\le D+2\,(S-D)\max(\tau\,;1-\tau)$\end{formule}
+Comme $\max(\tau;1-\tau)$ s'approche de 1 sans l'atteindre, \textbf{toute pointe d'au moins $2S-D$ est détectée, quelle que soit sa date} : ici 480, soit 4{,}8 fois l'EBITDA. Toute pointe plus basse peut échapper aux deux contrôles, si elle est assez proche d'une clôture. Pour Sarcelle : $\max(\tau;1-\tau)\ge\frac{270}{360}=\frac34$. \textbf{La pointe échappe aux deux contrôles si elle a lieu avant fin mars ou après fin septembre} ; sinon le contrôle de juin la révèle.
+
+\begin{minipage}[c]{.50\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[fiche,height=3.8cm,xmin=0,xmax=12.4,ymin=0,ymax=430,xtick={0,3,6,9,12},xticklabels={déc.,mars,juin,sept.,déc.},ytick={120,255,300,390},ylabel={DFN}]
+\addplot[bleu,very thick] coordinates{(0,120)(3,390)(12,120)};\addplot[ocre,very thick,dashed] coordinates{(0,120)(6,390)(12,120)};
+\addplot[rouge,thick] coordinates{(0,300)(12,300)};\addplot[gris,thick,dotted] coordinates{(0,255)(12,255)};
+\draw[gris,densely dotted](axis cs:6,0)--(axis cs:6,390);\fill[bleu](axis cs:6,300)circle(2.2pt);\fill[ocre](axis cs:6,390)circle(2.2pt);
+\node[font=\sffamily\scriptsize,rouge,anchor=south east] at (axis cs:12.3,300){limite 300};\node[font=\sffamily\scriptsize,gris,anchor=north west] at (axis cs:3.2,250){moyenne 255};
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.48\linewidth}
+\textbf{Lecture.} Deux calendriers, même pointe, même moyenne, même charge d'intérêts. Pointe fin mars (trait plein) : 300 au 30 juin, juste à la limite, contrôle passé. Pointe fin juin (tirets) : 390, contrôle échoué. Le compte de résultat, lui, donne la même alerte dans les deux cas.
+\end{minipage}
+
+\textbf{(d)} Sans hypothèse de forme, il reste une seule certitude : un maximum n'est jamais inférieur à une moyenne. La pointe dépasse \textbf{255}, soit 2{,}55 fois l'EBITDA : \textbf{aucun dépassement n'est prouvé}. Une dette de 255 presque toute l'année, ramenée à 120 pour la clôture, donnerait les mêmes chiffres. Le dépassement serait certain si la moyenne elle-même atteignait 300, donc \textbf{à partir de} $5\pc\times300=$ \textbf{15} de charges financières : à 15 aussi, car la DFN vaut 120 aux clôtures et doit donc passer au-dessus de 300 à d'autres moments.
+
+\verifier Avec les lignes droites, il y a dépassement dès que la charge excède $5\pc\times\frac{300+120}{2}=10{,}50$. Entre 10{,}50 et 15, la conclusion dépend de la forme : 12{,}75 est dans cette zone.
+\erreur Diviser 12{,}75 par la dette de clôture : 10{,}63\pc, puis conclure que la banque fait payer cher. Le taux est connu ; c'est la dette de clôture qui n'est pas représentative.
+\limite «~La DFN de Sarcelle a dépassé 300~» repose sur la forme en ligne droite \emph{et} sur le placement de la trésorerie à 5\pc. Aucune des deux ne se lit dans les comptes. Et ce dépassement ne rompt pas le contrat, qui ne regarde que les jours de contrôle.
+\transfert \emph{Même charge de 12{,}75, mêmes lignes droites, mais une DFN de 80 à l'ouverture et de 160 à la clôture. La date de la pointe compte-t-elle ?} Oui : $\tau\frac{80+P}{2}+(1-\tau)\frac{P+160}{2}=255$ donne $P=350+80\tau$, entre 350 et 430. La hauteur dépend de la date, mais le dépassement de 300 est certain.
+\end{corrige}
+
+%==================================================================
+\begin{corrige}{U et V}
+\avoir Les deux DFN sont égales chaque année, avec les mêmes dividendes, le même BFR et les mêmes intérêts. Donc U et V dégagent \textbf{le même argent}. Il faut chercher où passent les 40 d'EBITDA supplémentaires de V.
+
+\solution \textbf{(a)} Investissements $=$ variation des immobilisations nettes $+$ dotations, et dotations $=\text{EBITDA}-REX$.
+\begin{tabl}\begin{tabular}{@{}l*{4}{r@{\hspace{1.1em}}}@{\hspace{2.2em}}*{4}{r@{\hspace{1.1em}}}@{}}
+\toprule & \multicolumn{4}{c}{\textbf{U}} & \multicolumn{4}{c}{\textbf{V}}\\
+\textbf{Année} & 1 & 2 & 3 & 4 & 1 & 2 & 3 & 4\\ \midrule
+Dotations & 10 & 10 & 10 & 10 & 20 & 30 & 40 & 50\\
+Variation des immobilisations nettes & 0 & 0 & 0 & 0 & 30 & 20 & 10 & 0\\
+Investissements & 10 & 10 & 10 & 10 & 50 & 50 & 50 & 50\\
+\textbf{EBITDA $-$ investissements} & \textbf{40} & \textbf{40} & \textbf{40} & \textbf{40} & \textbf{40} & \textbf{40} & \textbf{40} & \textbf{40}\\ \bottomrule
+\end{tabular}\end{tabl}
+\textbf{Les deux analystes ont tort.} Analyste 1 : les 40 d'EBITDA en plus sont dépensés chaque année en investissements ; l'EBITDA ignore cette dépense, donc DFN/EBITDA flatte V. Analyste 2 : l'EBITDA de V est stable ; seules ses dotations montent, le temps de rattraper des investissements commencés en année 1. Son activité ne s'effondre pas.
+
+\textbf{(b)} L'écart d'investissement est de 40 chaque année. L'écart de dotations est de 10, 20, 30, puis 40 : chaque tranche de 40 est \textbf{amortie en parts égales sur 4 ans, dès l'année de la dépense}. Explication la plus simple : une même dépense annuelle de 40 (du développement, par exemple) est passée en charges par U, et inscrite à l'actif par V.
+Les chiffres ne prouvent pas que c'est une question de présentation. V pourrait gagner réellement 40 de plus et devoir racheter réellement 40 de matériel par an. Il faut connaître la nature de la dépense et la règle comptable de V. Mais la conclusion utile \textbf{ne dépend pas de la réponse} : les deux entreprises rapportent le même argent.
+
+\textbf{(c)} Notons $X_t$ la dépense annuelle (40 en (b)) et $n\ge2$ la durée d'amortissement (4 en (b)). En année $t$, U supporte $X_t$ ; V supporte un $n$-ième de chacune des $n$ dernières dépenses. Comme $X_{t-k}=X_t(1+g)^{-k}$ :
+\begin{formule}\centering $\displaystyle REX_V-REX_U=X_t\left[1-\frac1n\sum_{k=0}^{n-1}(1+g)^{-k}\right]\qquad\text{positif si }g>0,\ \text{nul si }g=0,\ \text{négatif si }g<0$\end{formule}
+Les termes de la somme sont inférieurs, égaux ou supérieurs à 1 selon le signe de $g$ : d'où le signe. Pour $g=20\pc$ et $n=4$, l'écart vaut 22{,}34\pc{} de $X_t$. Le \emph{signe} de l'écart ne dépend que de la croissance de la dépense ; sa taille, elle, est proportionnelle à $X_t$.\\
+Pour $g=0$ : $REX$ égaux, mais EBITDA de V supérieur de $X$ \textbf{pour toujours}, et actif de V supérieur de $\frac{n-1}{2}X$ (ici 60). Résultat : \textbf{DFN/EBITDA donne l'avantage à V (1{,}78 contre 3{,}20) et le $ROCE$ le donne à U (11{,}43\pc{} contre 9{,}76\pc)}. Le repère de 3 du cours classerait U «~en stress~» et V hors de danger, pour le même argent.
+
+\textbf{(d)} U : 80 dès l'année 5. V : dotations de 40, 30, 20 puis 10, donc $REX=50$, 60, 70, 80. V paraît maintenant \emph{moins} bonne que U et «~se redresse~» chaque année, sans rien faire. Son EBITDA reste à 90 : \textbf{il ne montre pas que la dépense a cessé}. Le chiffre qui la montre de la même façon chez les deux est le \textbf{flux de trésorerie disponible} : $+40$ dès l'année 5, hors économies d'intérêts (par l'EBITDA chez U, par les investissements chez V), donc aussi la baisse de la DFN.
+
+\verifier Le cumul des écarts de $REX$ égale à tout moment l'écart d'immobilisations : 30, 50, 60, 60, puis 30, 10, 0, 0. Le résultat «~en trop~» de V dort à l'actif, puis disparaît. Sur les huit ans, l'écart total est nul.
+\erreur Corriger le seul EBITDA de V et garder son $REX$, ses immobilisations et ses capitaux propres. Un choix comptable se corrige partout ou nulle part.
+\limite On a supposé l'impôt nul. Si l'impôt dépendait de la présentation choisie, l'argent dégagé différerait aussi.
+\transfert \emph{En année 5, V continue la dépense, mais la passe désormais en charges. Que montrent ses comptes ?} EBITDA de 50 au lieu de 90, $REX$ de 10, puis 20, 30, 40. Les comptes s'effondrent, et pas un euro de trésorerie n'a changé.
+\end{corrige}
+
+%==================================================================
+\clearpage
+\begin{corrige}{Les jumelles}
+\avoir Les capitaux propres ne bougent pas (tout le résultat est prélevé) et les immobilisations non plus. Dans immobilisations $+$ BFR $=CP+\text{DFN}$, toute variation du BFR se retrouve donc, à l'euro près, dans la dette nette.
+
+\solution \textbf{(a)} Taux de marge sur coûts variables : $m=\frac{1000-900}{1000}=0{,}10$. Pour un chiffre d'affaires $c$ :
+\[ \text{EBITDA}=0{,}1\,c-50\ \text{(les deux)},\qquad \text{DFN}_{\text{Alba}}=100+0{,}4\,(c-1000),\qquad \text{DFN}_{\text{Brune}}=100-0{,}4\,(c-1000). \]
+Les ratios sont égaux aujourd'hui (DFN/EBITDA $=2$) et divergent dès que $c$ bouge. En général, notons $\beta=\frac{\text{BFR}}{CA}$. Un euro de vente en plus ajoute $\beta$ de dette et $m$ d'EBITDA. Avec $x>0$ de ventes en plus et un EBITDA positif :
+\[ \frac{\text{DFN}+\beta x}{\text{EBITDA}+mx}>\frac{\text{DFN}}{\text{EBITDA}}\iff\beta\,\text{EBITDA}>m\,\text{DFN}. \]
+\begin{formule}\centering La croissance dégrade DFN/EBITDA $\displaystyle\iff\frac{\text{BFR}/CA}{m}>\frac{\text{DFN}}{\text{EBITDA}}$ d'aujourd'hui.\end{formule}
+Alba : $\frac{0{,}4}{0{,}1}=4>2$, la croissance l'abîme, et son ratio tend vers 4. Brune : $-4<2$, la croissance l'améliore, et c'est la \textbf{baisse} des ventes qui la met en danger.
+
+\textbf{(b)} On garde la condition sous la forme $\text{DFN}\le3\times\text{EBITDA}$, sans diviser. Alba : $D+b(c-C)\le3(mc-F)$, soit $(b-3m)\,c\le bC-D-3F$ ; comme $b>3m$, on divise sans changer le sens. Brune : $D-b(c-C)\le3(mc-F)$.
+\begin{formule}\centering Alba : $\displaystyle\max(c_1;c_2)\le\frac{bC-D-3F}{b-3m}=1500\qquad\qquad$ Brune : $\displaystyle\min(c_1;c_2)\ge\frac{bC+D+3F}{b+3m}=928{,}57$\end{formule}
+Alba craint la meilleure des deux années, Brune la pire. À $(1600\,;900)$ : Alba échoue en N$+1$ (DFN 340, EBITDA 110, ratio 3{,}09), puis passe en N$+2$ ($60/40=1{,}50$). Brune passe en N$+1$ (140 de trésorerie nette), puis échoue en N$+2$ ($140/40=3{,}50$).
+
+\begin{minipage}[c]{.52\linewidth}
+\textbf{(c)} En additionnant, les BFR s'annulent : $2D\le6(mc-F)$.
+\begin{formule}\centering Ensemble : $\displaystyle\min(c_1;c_2)\ge\frac{D+3F}{3m}=833{,}33$\end{formule}
+Plus aucune limite haute. À $(1600\,;900)$, l'ensemble passe deux fois : ratios de 0{,}91 et 2{,}50. \textbf{Chaque jumelle échoue une fois, leur total jamais.}
+\emph{Jamais plus sévère :} si DFN$_A\le3\,$EBITDA$_A$ et DFN$_B\le3\,$EBITDA$_B$, on additionne les deux inégalités et l'on obtient celle du total. \emph{Pas équivalent :} $(1600\,;900)$ satisfait la condition commune et aucune des deux autres. Le prêteur qui accepte renonce donc à de l'information, et n'est protégé que si chaque jumelle garantit la dette de l'autre.
+\end{minipage}\hfill
+\begin{minipage}[c]{.46\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[fiche,height=5.3cm,xmin=750,xmax=1850,ymin=-2,ymax=5.2,xtick={833,1000,1500},xticklabels={833,1000,1500},ytick={-1,0,1,2,3,4,5},xlabel={chiffre d'affaires},ylabel={DFN/EBITDA},axis x line=middle,xlabel style={at={(axis description cs:.5,-.02)},anchor=north,font=\sffamily\footnotesize},legend style={at={(1,1.02)},anchor=north east}]
+\addplot[bleu,very thick,domain=770:1800,samples=60]{(.4*x-300)/(.1*x-50)};\addlegendentry{Alba}
+\addplot[ocre,very thick,dashed,domain=836:1800,samples=60]{(500-.4*x)/(.1*x-50)};\addlegendentry{Brune}
+\addplot[vert,thick,dashdotted,domain=790:1800,samples=60]{100/(.1*x-50)};\addlegendentry{ensemble}
+\draw[rouge,thick](axis cs:750,3)--(axis cs:1800,3);
+\end{axis}\end{tikzpicture}\par{\sffamily\footnotesize\color{gris}Trois courbes qui se croisent à 1000 ; limite à 3}
+\end{minipage}
+
+\textbf{(d)} C'est le \textbf{prélèvement de tout le résultat net}, qui garde $CP$ constant (avec des immobilisations fixes et un BFR qui suit les ventes de l'année). Si le résultat restait dans l'entreprise, la DFN de N$+2$ serait diminuée de $RN_{N+1}+RN_{N+2}$. Or $RN_{N+1}$ dépend de $c_1$ : le chemin compterait.
+
+\verifier Flux d'Alba en N$+1$, pour $c_1=1600$ : la CAF vaut $RN+10$, la hausse du BFR 240, les investissements 10, le prélèvement $RN$. La dette monte de 240 : $100+240=340$, comme la formule.
+\erreur «~Un BFR négatif est toujours une bonne nouvelle.~» Il finance la croissance, et il se rembourse quand les ventes baissent, au moment où l'EBITDA chute aussi.
+\limite Un BFR exactement proportionnel aux ventes est une hypothèse forte : en période de crise, les fournisseurs peuvent raccourcir leurs délais. Et ces contrôles ne voient que les clôtures.
+\transfert \emph{Une troisième sœur a un BFR de 15\pc{} du CA, des immobilisations de 350, et les mêmes autres chiffres. Que fait la croissance ?} $\frac{0{,}15}{0{,}10}=1{,}5<2$ : sa dette \emph{augmente} et son ratio \emph{s'améliore}. Et comme $b<3m$, la croissance ne lui fait jamais dépasser 3.
+\end{corrige}
+
+%==================================================================
+\clearpage
+\begin{corrige}{Le cas Valdour}
+\avoir Tous les indicateurs publiés s'améliorent. Il faut les confronter aux deux égalités qui ne mentent jamais : la variation des immobilisations et celle de la dette nette. \textbf{Découpage conseillé :} retraitement 15 min, étape 1 35 min, étape 2 10 min, étape 3 20 min, étape 4 et financement 20 min, rédaction 20 min.
+
+\cletape{ocre}{1 · BILAN RETRAITÉ}
+\begin{tabl}\begin{tabular}{@{}lrrr@{\hspace{2.5em}}lrrr@{}}
+\toprule & N$-$2 & N$-$1 & N & & N$-$2 & N$-$1 & N\\ \midrule
+Immobilisations nettes & 300{,}0 & 292{,}0 & 298{,}0 & Capitaux propres & 130{,}0 & 134{,}5 & 134{,}0\\
+BFR & 60{,}0 & 54{,}0 & 38{,}0 & Dette financière nette & 230{,}0 & 211{,}5 & 202{,}0\\ \midrule
+\textbf{Actif économique} & \textbf{360{,}0} & \textbf{346{,}0} & \textbf{336{,}0} & \textbf{Total} & \textbf{360{,}0} & \textbf{346{,}0} & \textbf{336{,}0}\\ \bottomrule
+\end{tabular}\end{tabl}
+Pour N : BFR $=21+92+75-104-46=38$ ; $CP=60+28{,}5+31{,}5+10+(9-5)=134$ ; DFN $=200+54-32-20=202$.
+\begin{itemize}
+\item \textbf{Dettes fournisseurs, fiscales et sociales} : passées à gauche, en négatif, pour isoler ce qui porte intérêt. On en a le droit : elles n'ont pas de taux d'intérêt et suivent le cycle d'exploitation.
+\item \textbf{Trésorerie} : déduite des dettes, pour voir la charge de dette réelle. On en a le droit \emph{si} l'entreprise n'a pas de problème de gestion de trésorerie, donc si ses placements rapportent à peu près le taux de sa dette. C'est une hypothèse, à écrire.
+\item \textbf{Provisions pour risques} : en $CP$, car la sortie d'argent est incertaine et elles ressemblent à des réserves. \textbf{Retraites} : en dette, car la sortie est quasi certaine et le montant est actualisé. \textbf{Impôts différés} : compensés, solde en $CP$, pour ne pas polluer le BFR.
+\end{itemize}
+
+\cletape{ocre}{2 · DEUX ÉGALITÉS QUI NE SE VÉRIFIENT PAS}
+\textbf{Immobilisations.} En N, elles montent de 6, alors que les investissements nets (4) sont inférieurs aux dotations (28) : elles auraient dû baisser de 24. Une vente d'actif retire du bilan sa \emph{valeur nette comptable}, alors que l'argent encaissé est le \emph{prix}, qui vaut cette valeur plus la plus-value. Donc :
+\begin{formule}\centering plus-value de cession $=$ variation des immobilisations nettes $-$ investissements nets $+$ dotations\\[2pt]
+N$-1$ : $-8-14+30=$ \textbf{8} \qquad\qquad N : $+6-4+28=$ \textbf{30}\end{formule}
+Les «~autres produits~» confirment : $12-8=4$ et $34-30=4$, comme les 4 de N$-2$. Le $REX$ publié contient donc des gains qui ne se répètent pas. On appelle ici \textbf{$REX$ récurrent} le $REX$ hors plus-values : $38$ ; $34$ ; $22$. Pour N, \textbf{22 est un maximum} : si les 8 de provisions disparus ont été annulés sans dépense, ils ont gonflé le $REX$ d'autant, et il reste 14. Nous gardons 22, l'hypothèse la plus favorable à Valdour : un avis négatif obtenu ainsi vaut aussi pour 14.\\
+\textbf{Dette nette.} Avec la CAF du président, le tableau de flux de N ne tombe pas juste : $59{,}5+16-4-24=+47{,}5$, alors que la DFN n'a baissé que de 9{,}5. L'écart de 38 a deux causes : 30 de plus-values, et 8 de provisions qui ont quitté le bilan sans apporter d'argent (dépensées, ou simplement annulées).
+
+\cletape{ocre}{3 · ÉTAPE 1, LA RICHESSE CRÉÉE}
+Le coût d'achat par pièce est fixe : les achats comptent les pièces. Ils baissent de 6{,}00\pc, puis de 6{,}38\pc{} : \textbf{les volumes reculent de 12\pc{} en deux ans}. Le prix moyen a donc monté de $\frac{1{,}0340}{0{,}94}-1=10\pc$ par an. Comme le coût par pièce n'a pas bougé, rien n'indique un changement de gamme : c'est le même produit vendu plus cher. La note 3 exclut une croissance externe.
+\begin{tabl}\begin{tabular}{@{}lrrr@{\hspace{2em}}lrrr@{}}
+\toprule & N$-$2 & N$-$1 & N & & N$-$2 & N$-$1 & N\\ \midrule
+Croissance du CA & & $3{,}40\pc$ & $2{,}98\pc$ & $REX$ publié & 38{,}0 & 42{,}0 & 52{,}0\\
+Volumes (N$-2=100$) & 100 & 94 & 88 & Marge publiée & $7{,}60\pc$ & $8{,}12\pc$ & $9{,}77\pc$\\
+Prix (N$-2=100$) & 100 & 110 & 121 & $REX$ récurrent & 38{,}0 & 34{,}0 & 22{,}0\\
+Marge sur coûts variables & 250{,}0 & 282{,}0 & 312{,}4 & \textbf{Marge récurrente} & $\mathbf{7{,}60\pc}$ & $\mathbf{6{,}58\pc}$ & $\mathbf{4{,}13\pc}$\\
+\quad en \pc{} du CA & $50{,}00\pc$ & $54{,}55\pc$ & $58{,}68\pc$ & Point mort & 424{,}0 & 454{,}7 & 494{,}9\\
+Charges fixes et dotations & 216{,}0 & 252{,}0 & 294{,}4 & \textbf{Écart au point mort} & $\mathbf{17{,}92\pc}$ & $\mathbf{13{,}71\pc}$ & $\mathbf{7{,}58\pc}$\\ \bottomrule
+\end{tabular}\end{tabl}
+{\footnotesize\color{gris}Point mort récurrent : (charges fixes et dotations $-$ 4 d'autres produits) / taux de marge sur coûts variables. En N : $290{,}4/0{,}5868$.\par}
+\textbf{Statique :} 4{,}13\pc{} au plus, moitié moins que le secteur (8\pc). \textbf{Dynamique :} baisse d'au moins 3{,}47 points en deux ans, pendant que la marge publiée en gagne 2{,}17. L'effet prix est propre à l'entreprise : ni l'inflation (2\pc) ni le secteur (3\pc) ne l'expliquent. Il rapporte : la marge sur coûts variables gagne 62{,}4. Mais les charges fixes gagnent 78{,}4, dont 67{,}4 de publicité et boutiques, qui ont doublé : \textbf{effet de ciseaux négatif}, caché par les plus-values. À prix et coûts inchangés, une nouvelle baisse de 6 points de volume laisserait au plus 0{,}70 de $REX$ récurrent.
+
+\cletape{ocre}{4 · ÉTAPE 2, LE BFR ET LES INVESTISSEMENTS}
+Le BFR recule de 60 à 38 : cela apporte 22 d'argent, mais pas pour de bonnes raisons. Les stocks de produits finis montent de 44\pc{} pendant que les volumes baissent de 12\pc{} : ils représentent 5{,}0 mois d'achats, contre 3{,}1. Obsolescence, demande mal anticipée ? Ce sont les \textbf{fournisseurs} qui financent : leur dette monte de 49\pc. Au rythme de N$-2$, elle serait plus basse de \textbf{25{,}7} (rapportée aux achats et à la publicité) à \textbf{42{,}4} (rapportée aux seuls achats). Ce crédit peut se retourner. Les créances clients baissent : c'est un vrai point positif.\\
+Côté investissements, le prix de vente des actifs en N est d'au moins 30, donc l'investissement brut d'au moins 34 : au-dessus des dotations. L'outil n'est pas laissé à l'abandon.
+
+\cletape{ocre}{5 · ÉTAPE 3, LE FINANCEMENT}
+\begin{tabl}\begin{tabular}{@{}lrr@{\hspace{2em}}lrrr@{}}
+\toprule \textbf{Flux} & N$-$1 & N & \textbf{Dette nette / EBITDA} & N$-$2 & N$-$1 & N\\ \midrule
+Résultat net $+$ dotations & 52{,}5 & 59{,}5 & Calcul du président (dette bancaire) & 2{,}79 & 2{,}30 & 1{,}85\\
+$-$ Plus-values de cession & $-8{,}0$ & $-30{,}0$ & Avec les retraites : DFN & 3{,}38 & 2{,}94 & 2{,}53\\
+\textbf{CAF} & \textbf{44{,}5} & \textbf{29{,}5} & \textbf{DFN, EBITDA récurrent} & \textbf{3{,}38} & \textbf{3{,}30} & \textbf{4{,}04}\\
+Variation des provisions & 0{,}0 & $-8{,}0$ & \dots et fournisseurs au rythme de N$-2$ & & & 4{,}55 à 4{,}89\\
+$-$ Variation du BFR & $+6{,}0$ & $+16{,}0$ & & & & \\
+$-$ Investissements nets & $-14{,}0$ & $-4{,}0$ & EBITDA publié & 68{,}0 & 72{,}0 & 80{,}0\\
+\textbf{Flux disponible (FCF)} & \textbf{36{,}5} & \textbf{33{,}5} & EBITDA récurrent & 68{,}0 & 64{,}0 & 50{,}0\\
+$-$ Dividendes & $-18{,}0$ & $-24{,}0$ & & & & \\
+\textbf{Baisse de la DFN} & \textbf{18{,}5} & \textbf{9{,}5} & & & & \\ \bottomrule
+\end{tabular}\end{tabl}
+Le tableau tombe juste : $230-18{,}5=211{,}5$, puis $211{,}5-9{,}5=202$. \textbf{Dynamique :} la CAF recule de 34\pc{} en N. La dette a baissé de 28 en deux ans grâce à des cessions (au moins 38, ou 28{,}5 après 25\pc{} d'impôt sur les plus-values) et au crédit fournisseurs (au moins 25{,}7). Sans ces deux apports, \textbf{elle aurait augmenté d'au moins 26}. \textbf{Statique :} au moins 4{,}04 fois l'EBITDA récurrent, au-dessus du repère de stress (3) et sous celui du risque très élevé (6).
+Surtout, une échéance de 120 tombe le 30 juin pour une trésorerie de 52 et une CAF annuelle de 29{,}5 : \textbf{si ni la banque ni vous n'apportez l'argent, Valdour ne peut pas payer}. C'est ainsi que le cours définit la faillite.
+
+\cletape{ocre}{6 · ÉTAPE 4, LES RENTABILITÉS}
+\begin{tabl}\begin{tabular}{@{}lrrr@{\hspace{2.5em}}lrrr@{}}
+\toprule \textbf{Publié} & N$-$2 & N$-$1 & N & \textbf{Récurrent} & N$-$2 & N$-$1 & N\\ \midrule
+$ROCE$ & $7{,}92\pc$ & $9{,}10\pc$ & $11{,}61\pc$ & $ROCE$ & $7{,}92\pc$ & $7{,}37\pc$ & $\mathbf{4{,}91\pc}$\\
+Effet de levier (points) & $7{,}08$ & $7{,}62$ & $11{,}90$ & Effet de levier (points) & $7{,}08$ & $4{,}90$ & $1{,}81$\\
+$ROE$ & $15{,}00\pc$ & $16{,}73\pc$ & $23{,}51\pc$ & $ROE$ & $15{,}00\pc$ & $12{,}27\pc$ & $\mathbf{6{,}72\pc}$\\ \bottomrule
+\end{tabular}\end{tabl}
+{\footnotesize\color{gris}En N : $ROCE=52\times0{,}75/336$ ou $22\times0{,}75/336$. Coût net moyen de la dette : $\frac{10}{202}\times0{,}75=3{,}71\pc$. Résultat net récurrent : $(22-10)\times0{,}75=9$. Ces rentabilités récurrentes de N sont des maximums.\par}
+Le secteur est à 9\pc. La rentabilité économique publiée le dépasse ; la récurrente en fait à peine plus de la moitié, et elle baisse.
+
+\cletape{ocre}{7 · RÉPONSE AU PRÉSIDENT}
+\begin{tabl}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.1cm}l>{\raggedright\arraybackslash}X@{}}
+\toprule \textbf{Ce qu'il dit} & \textbf{Exact ?} & \textbf{Ce que cela prouve}\\ \midrule
+Le CA progresse, le marché «~plébiscite~» & oui ; non & Les ventes montent de 3\pc{} parce que les prix montent de 10\pc. Les clients achètent 12\pc{} de pièces en moins : le mot «~plébiscite~» est contredit.\\
+Marge de 9{,}77\pc & oui & Elle contient 30 de plus-values. Marge récurrente : 4{,}13\pc{} au plus.\\
+CAF de 49{,}5 à 59{,}5 & calcul juste, définition incomplète & Il oublie de retirer les plus-values. CAF : 29{,}5 en N, contre 49{,}5 en N$-2$ (sans plus-value connue).\\
+Dette bancaire nette $-22\pc$ & oui & Il laisse de côté les retraites (40 à 54). DFN : $-12{,}17\pc$, grâce aux cessions et aux fournisseurs.\\
+1{,}85 fois l'EBITDA & oui & Numérateur sans retraites, dénominateur avec plus-values. Corrigé des deux : 4{,}04 au moins.\\
+$ROE$ de 21{,}46\pc{} ou 14{,}16\pc & oui & Ce sont les $ROE$ de R et de C pour un $REX$ de 52, pas celui de N (23{,}51\pc). Hors plus-values, l'ordre s'inverse : voir 8.\\ \bottomrule
+\end{tabularx}\end{tabl}
+\textbf{Aucun calcul n'est faux.} C'est leur choix et leur présentation qui racontent une autre histoire.
+
+\cletape{ocre}{8 · REFINANCER OU AUGMENTER LE CAPITAL}
+\interlinepenalty=10000 Année pleine. Les 82 de dettes nettes restantes coûtent $82\times\frac{10}{202}=4{,}06$ ; le prêt à 8\pc{} coûte 9{,}60.\par\interlinepenalty=0
+\begin{tabl}\begin{tabular}{@{}lrr@{\hspace{2.5em}}rr@{}}
+\toprule & \multicolumn{2}{c}{\textbf{$REX$ publié : 52}} & \multicolumn{2}{c}{\textbf{$REX$ récurrent : 22 au plus}}\\
+& R (banque) & C (capital) & R (banque) & C (capital)\\ \midrule
+Résultat net & 28{,}76 & 35{,}96 & 6{,}26 & 13{,}46\\
+Capitaux propres & 134 & 254 & 134 & 254\\
+$ROE$ & $21{,}46\pc$ & $14{,}16\pc$ & $\mathbf{4{,}67\pc}$ & $\mathbf{5{,}30\pc}$\\
+Effet de levier (points) & $+9{,}85$ & $+2{,}55$ & $-0{,}24$ & $+0{,}39$\\
+DFN/EBITDA & 2{,}53 & 1{,}03 & 4{,}04 & 1{,}64\\ \bottomrule
+\end{tabular}\end{tabl}
+Les chiffres du président sont exacts, mais \textbf{son classement s'inverse} dès qu'on retire les plus-values. Raison : chaque euro de capital économise $8\pc\times0{,}75=6$ centimes d'intérêts nets. Il relève donc le $ROE$ si, et seulement si, le $ROE$ de la solution R est inférieur à 6\pc, c'est-à-dire si le $REX$ est inférieur à \textbf{24{,}38}. Avec 52, non ; avec 22, oui ; avec 14, encore plus nettement. La règle du cours s'applique : on ne conseille de se désendetter que si la rentabilité économique est mauvaise. Ici, 4{,}91\pc{} est sous le coût net du nouveau prêt.\\
+\textbf{Mais ce qui est bon pour Valdour ne l'est pas forcément pour vous.} La banque demande 8\pc{} pour être remboursée avant vous. Vous toucheriez au plus 5{,}30\pc{} (sur la valeur comptable) pour passer après elle. Plus de risque et moins de rentabilité : le prix d'entrée devrait le compenser.
+
+\cletape{ocre}{9 · LA DÉFENSE LA PLUS SOLIDE DE VALDOUR}
+«~Nous construisons une marque, et cela marche. En deux ans, les prix ont pris 21\pc{} et n'ont coûté que 12\pc{} de volume. Chaque hausse a payé : 62{,}4 de marge sur coûts variables en plus. La publicité n'est pas une dérive : la comptabilité la passe en charges, mais c'est un investissement. Avec le budget de N$-2$, notre $REX$ récurrent serait de 89{,}4. Une année de plus comme les précédentes, à charges stabilisées, et il atteint 50. Vendre des actifs inutiles pour financer ce virage, c'est de la bonne gestion.~»\\
+Cette lecture est défendable. \textbf{Ce qui la départage de la nôtre :} les prix tiennent-ils sans publicité supplémentaire ? Si oui, 50{,}31 de $REX$ l'an prochain (prix $+10\pc$, 82 de volume, charges gelées). Si les prix plafonnent et que les volumes perdent encore 6 points, 0{,}70. \textbf{Tout le dossier tient entre ces deux chiffres}, calculés à partir de 22. Un indice contre la défense : en N$-1$, 30 de publicité en plus ont accompagné 32 de marge sur coûts variables en plus ; en N, 37{,}4 n'en ont accompagné que 30{,}4.
+
+\textbf{Informations à demander.} (1) Quels actifs ont été vendus, à qui, à quel prix, et Valdour en est-elle devenue locataire ? (2) La provision de 8 a-t-elle été dépensée, ou annulée sans dépense ? Dans le second cas, $REX$ récurrent de 14, marge de 2{,}63\pc, DFN/EBITDA de 4{,}81, $ROCE$ de 3{,}13\pc{} et effet de levier négatif ($-0{,}89$ point) ; $ROE$ de 0{,}19\pc{} avec R et de 2{,}94\pc{} avec C : même avis, plus net. (3) Volumes par client, carnet de commandes, volumes du secteur. (4) Âge des stocks et des dettes fournisseurs. (5) Plan de publicité. (6) Échéancier des autres dettes. (7) Prix de souscription.
+
+\cletape{ocre}{10 · CONCLUSION TYPE}
+\textbf{Faits établis.} Valdour est bénéficiaire, ses prix montent, ses créances sont tenues et elle investit encore. Mais les volumes baissent de 12\pc, la marge récurrente passe de 7{,}60\pc{} à 4{,}13\pc{} au plus, la CAF de N est de 29{,}5 et non de 59{,}5, et l'échéance de 120 ne peut pas être payée sans financement nouveau. \textbf{Interprétation.} Nous pensons que les cessions et le crédit fournisseurs ont masqué une activité qui s'affaiblit ; nous ne savons pas si la publicité achète une marque ou du temps. \textbf{Position : nous ne souscrivons pas aux 120 dans l'état actuel du dossier}, quel que soit le discours sur le $ROE$. L'apport servirait à rembourser une banque, pas à redresser l'activité, et rapporterait au plus 5{,}30\pc{} avec un risque supérieur à celui du prêteur. \textbf{Ce qui nous ferait changer d'avis :} des volumes stabilisés à budget de publicité constant, et un effort préalable. Suspendre le dividende (24) et ramener les stocks de produits finis au rythme de N$-2$ (35{,}7) apporterait près de 60, la moitié de l'échéance. Nous étudierions alors un apport de 60, à côté d'un refinancement de 60.
+
+\verifier $ROE=ROCE+[ROCE-i(1-T)]\frac{\text{DFN}}{CP}$ en récurrent, pour 22 : $4{,}91+(4{,}91-3{,}71)\times1{,}507=6{,}72\pc$ (calcul sans arrondi). Capitaux propres : $134{,}5+31{,}5-24-8=134$.
+\erreur Se féliciter de la baisse du BFR et du CAPEX net. L'une vient des fournisseurs, l'autre est l'écart entre un investissement et le prix d'un actif vendu.
+\limite Les plus-values sont déduites, non déclarées. La note 3 ferme les autres pistes : un bien fabriqué par Valdour pour elle-même serait compté dans les investissements, et aucune valeur d'actif n'a été relevée. Le prix de cession et l'investissement brut restent inconnus. Rien ne prouve une intention de tromper. Pour N$-2$, l'absence de plus-value est une hypothèse, appuyée sur la stabilité des 4 d'autres produits.
+\transfert \emph{Vous apprenez que les 8 de provisions ont été réellement dépensés en N. Quelles lignes de votre copie changent ?} Aucun montant. La charge et l'annulation de la provision se compensent dans le $REX$, et le tableau de flux contenait déjà ces 8. Mais 22 n'est plus un maximum : c'est le $REX$ récurrent établi. Dans l'autre cas, il tomberait à 14, et les flux ne changeraient pas non plus.
+\end{corrige}
+\end{document}

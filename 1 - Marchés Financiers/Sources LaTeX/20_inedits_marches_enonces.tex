@@ -1,0 +1,157 @@
+\documentclass[10pt]{article}
+\usepackage{exos}
+\begin{document}
+\livret{E}{Exercices inédits}{Huit problèmes à résoudre sans modèle : arbitrage, information, portefeuilles, taux et crédit}{Marchés Financiers 1}
+
+\begin{validite}[title={MODE D'EMPLOI}]
+Essayez chaque exercice \textbf{seul, sans fiche}, pendant la durée indiquée. Les indices et la correction sont dans l'autre livret. Une calculatrice scientifique suffit. L'ordre ne suit pas les chapitres ; le dernier exercice est le plus dur. Partout : pas de frais, ventes à découvert permises. Ces exercices sont construits pour l'entraînement ; ce ne sont pas des sujets officiels.
+\end{validite}
+
+%------------------------------------------------------------------ 1
+\begin{exo}{Une nuit, une journée}{30 min}
+Une société a émis deux rentes perpétuelles de nominal 100~€. Elles versent un coupon par an ; le prochain tombe dans exactement un an.\par\smallskip
+\begin{minipage}[c]{.58\linewidth}
+\begin{itemize}
+\item Le titre \textbf{F} verse 5~€ chaque année.
+\item Le titre \textbf{V} verse, à chaque date $t$, $100\times(1\pc+r_t)$, où $r_t$ est le taux sans risque annuel en vigueur à la date $t$. La marge de 1\pc{} a été fixée à l'émission.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{.39\linewidth}\raggedleft
+\begin{tabular}{@{}lccc@{}}\toprule
+Prix (en €) & hier soir & ce matin & ce soir\\ \midrule
+Titre F & 100 & 100 & 80\\
+Titre V & 100 & 80 & 84\\ \bottomrule
+\end{tabular}
+\end{minipage}\par\smallskip
+Le marché actualise les coupons promis au taux annuel $r+s$ : $r$ est le taux sans risque du moment, $s$ le spread de la société. À chaque instant, tout le monde raisonne comme si $r$ et $s$ devaient garder pour toujours leur niveau du moment. On néglige les quelques heures qui séparent les trois cotations.
+\begin{questions}
+\item Ce matin, un commentateur écrit : « F n'a pas bougé : il ne s'est donc rien passé cette nuit. La chute de V est une anomalie, il faut en acheter. » Reconstituez $r$ et $s$ aux trois instants, puis répondez-lui.
+\item Un collègue ne suit que des titres à taux fixe de cette société, autant qu'il veut et de toutes durées. Que peut-il savoir de la nuit ? De la journée ? Quelle cotation supplémentaire, prise hors de cette société, lui suffirait ?
+\item Ce matin, un gérant achète des F et des V. Il veut que la valeur de l'ensemble ne dépende plus de $r$, \emph{quelle que soit l'ampleur} de la variation, tant que $s$ reste à son niveau de ce matin. Combien de V pour un F ? Peut-il, en achetant les deux titres, se protéger de la même façon contre $s$ ?
+\item Ce soir, la société émet un titre \textbf{W} : une rente perpétuelle, payée aux mêmes dates, qui verse $100\times(3\pc+r_t)$. En cas de défaut, les trois titres perdraient la même fraction de chaque coupon promis. Quel doit être le prix de W ? Lesquelles des hypothèses faites plus haut sur $r$ et $s$ cette réponse utilise-t-elle ? On vous vend W à 114~€ : que faites-vous ?
+\end{questions}
+\end{exo}
+
+%------------------------------------------------------------------ 2
+\begin{exo}{Le butin de l'analyste}{35 min}
+Trois fonds, A, B et C, détiennent chacun plusieurs centaines de titres. Le taux sans risque est $R_f=2\pc$ et la rentabilité espérée du marché 7\pc. Pour chaque fonds $i$, on a mesuré
+\[ R_i-R_f=\alpha_i+\beta_i\,(R_M-R_f)+e_i ,\]
+où le résidu $e_i$ est d'espérance nulle et non corrélé avec le marché. Le marché, les résidus et toutes leurs combinaisons suivent des lois normales. On peut acheter ou vendre les trois fonds, le marché et l'actif sans risque.
+\begin{center}\begin{tabular}{@{}lccc@{}}\toprule
+ & A & B & C\\ \midrule
+Rentabilité espérée & 9,2\pc & 4,4\pc & 7,5\pc\\
+Bêta & 1,2 & 0,6 & 1,0\\
+Écart-type du résidu & 4\pc & 2\pc & 3\pc\\ \bottomrule
+\end{tabular}\qquad
+\begin{tabular}{@{}lc@{}}\toprule
+\multicolumn{2}{c}{Corrélation entre résidus}\\ \midrule
+$e_A$ et $e_B$ & $-1$\\ $e_A$ et $e_C$ & $+1$\\ $e_B$ et $e_C$ & $-1$\\ \bottomrule
+\end{tabular}\end{center}
+Un analyste écrit : « Aucun alpha n'est nul : les trois fonds sont mal évalués. J'achète 100~€ de A et 100~€ de C, dont les alphas sont positifs ; je vends 100~€ de B, dont l'alpha est négatif ; j'annule le bêta avec le marché. Les fonds sont très diversifiés, il ne reste donc aucun risque : c'est un arbitrage. »
+\begin{questions}
+\item Cette position est-elle un arbitrage ? Chiffrez ce qu'elle gagne en moyenne et le risque qu'elle garde. Quelle est l'erreur décisive du raisonnement ?
+\item Existe-t-il un véritable arbitrage entre A, B, C, le marché et l'actif sans risque ? Entre A, B, le marché et l'actif sans risque seulement ? Si oui, donnez un montage chiffré et son gain.
+\item Lequel, ou lesquels, des trois fonds sont mal évalués ? Dites exactement ce que les données permettent d'affirmer.
+\item Une mesure plus précise donne une corrélation de $0{,}98$ entre $e_A$ et $e_C$, et donc de $-0{,}98$ entre $e_B$ et $e_C$ ; le reste est inchangé. Que devient votre réponse à la question (b) ?
+\end{questions}
+\end{exo}
+
+%------------------------------------------------------------------ 3
+\clearpage
+\begin{exo}{L'agence a changé}{40 min}
+Une société émet aujourd'hui (date 0) une dette sans coupon. À la date 2, dans deux ans, chaque titre paie 100~€, ou rien si la société fait défaut. La probabilité de défaut est de 10\pc. Le taux sans risque est de 4\pc{} par an et les investisseurs sont neutres au risque. À la date 1, une agence publie une note, Vert ou Rouge : c'est la seule information nouvelle avant la date 2. Le titre existe en trois versions.
+\begin{itemize}
+\item \textbf{N} : aucune clause.
+\item \textbf{P} : à la date 1, juste après la note, le \emph{porteur} peut échanger son titre contre 75~€ payés aussitôt.
+\item \textbf{C} : à la date 1, juste après la note, la \emph{société} peut éteindre sa dette en payant aussitôt 90~€.
+\end{itemize}
+À la date 1, la société a toujours de quoi payer, et elle n'en sait pas plus que le marché. On note $d$ la probabilité d'une note Rouge lorsque la société fera défaut, et $f$ la probabilité d'une note Rouge lorsqu'elle ne fera pas défaut. L'ancienne agence a $d=50\pc$ et $f=20\pc$ ; la nouvelle a $d=80\pc$ et $f=10\pc$.
+\begin{questions}
+\item Avec l'ancienne agence, N, P et C ont exactement le même prix aujourd'hui. Montrez-le. Sa note est-elle donc sans information ?
+\item La société annonce, juste après l'émission, qu'elle sera notée par la nouvelle agence. Calculez les trois nouveaux prix. Qui gagne et qui perd ?
+\item Notez $p$ la probabilité de défaut, $r$ le taux sans risque et $K$ le montant que le porteur de P peut exiger, avec $0<K\le100\,(1-p)/(1+r)$ et $d\ge f>0$. Donnez le prix de P en lettres. À quelle condition sur $d/f$ une note, même informative, ne vaut-elle rien pour le porteur de P ?
+\item « Une meilleure agence rend la dette plus sûre, donc les prix montent. » Que faut-il garder de cette phrase ?
+\end{questions}
+\end{exo}
+
+%------------------------------------------------------------------ 4
+\begin{exo}{Le secret partagé}{40 min}
+Un titre versera $X+x$ euros dans un an, puis plus rien. Tout le monde connaît $X$. La valeur de $x$, aléatoire, d'espérance nulle et d'écart-type $\sigma$, n'est connue aujourd'hui que de $n$ initiés. Tout le monde prête et emprunte au taux $r$. Les initiés passent leurs ordres en même temps. Si $Q$ est la quantité totale qu'ils achètent (négative s'ils vendent), tous leurs ordres sont exécutés au prix
+\[ P=\frac{X+\lambda Q}{1+r},\qquad \lambda>0\text{ constante.} \]
+Chaque initié choisit sa quantité pour maximiser son propre gain, compté dans un an (date 1). Il tient compte de l'effet de son ordre sur le prix, et prend comme données les quantités des autres, qu'il prévoit correctement.
+\begin{questions}
+\item Quelle fraction de $x$ le prix incorpore-t-il ? Commentez les cas $n=1$ et $n$ très grand, puis le rôle de $\lambda$.
+\item Un non-initié rationnel connaît $X$, $r$, $n$ et tout ce qui précède, sauf $x$. Une fois les ordres exécutés, il observe $P$. Que sait-il de $x$ ? Le prix $P$ peut-il durer ?
+\item L'information coûte $c$ euros par initié, payés à la date 1 ; on décide de l'acheter ou non \emph{avant} de connaître $x$. N'importe qui peut le faire, sans aversion au risque. Combien y aura-t-il d'initiés (traitez $n$ comme un nombre réel), et quelle fraction de $x$ le prix incorporera-t-il ? Application : $\sigma=8$, $\lambda=0{,}002$, $c=1280$ ; puis $\lambda$ quatre fois plus petit.
+\item Les $n$ initiés peuvent désormais s'entendre. Que font-ils ? Qu'en concluez-vous sur ce qui rend un prix informatif ?
+\end{questions}
+\end{exo}
+
+%------------------------------------------------------------------ 5
+\clearpage
+\begin{exo}{Quand le marché s'emballe}{55 min}
+Dans un an, l'économie sera dans l'un de ces trois états. Le taux sans risque est $R_f=2{,}8\pc$.
+\begin{center}\begin{tabular}{@{}lccc@{}}\toprule
+État & crise & calme & emballement\\ \midrule
+Probabilité & 20\pc & 75\pc & 5\pc\\
+Rentabilité du portefeuille de marché & $-10\pc$ & $+10\pc$ & $+50\pc$\\ \bottomrule
+\end{tabular}\end{center}
+On suppose que \emph{tous} les titres, y compris ceux que l'on créerait demain, sont évalués exactement par le MEDAF.
+\begin{questions}
+\item Quel est le prix du titre E, qui paie 100~€ en cas d'emballement et rien dans les deux autres états ?
+\item Un investisseur a placé 100~€ dans le portefeuille de marché. Construisez un portefeuille de même coût qui vaut strictement plus dans chacun des trois états. Le portefeuille de marché est pourtant efficient au sens espérance-variance : vérifiez-le en comparant votre construction à un portefeuille de même écart-type, puis expliquez.
+\item On passe à un nombre fini quelconque d'états, tous de probabilité non nulle, avec $\mu_M>R_f$. À quelle condition, portant sur la plus forte rentabilité possible du marché, le MEDAF est-il compatible avec l'absence d'opportunité d'arbitrage ? Que devient cette condition quand il n'y a que deux états ?
+\item Dans l'économie du tableau, un investisseur d'utilité $U(W)=W-\alpha W^2$ possède 1~€. Entre l'actif sans risque et le portefeuille de marché, son choix optimal est de tout placer dans le marché. Calculez $\frac{1}{2\alpha}$ et reliez ce nombre à la question (c). Quelle hypothèse cède ici ?
+\end{questions}
+\end{exo}
+
+%------------------------------------------------------------------ 6
+\begin{exo}{Trois signatures}{45 min}
+Trois sociétés, 1, 2 et 3, ont chacune émis un titre qui paie dans un an 100~€ si la société n'a pas fait défaut, et 0 sinon. Chacun de ces trois titres cote 90~€. Il existe aussi trois « titres de couple » : celui du couple $(i,j)$ paie 100~€ si \emph{ni} $i$ \emph{ni} $j$ n'a fait défaut, et 0 sinon. Chacun cote 83~€. Le taux sans risque est nul. Les huit combinaisons possibles de défauts ont toutes une probabilité non nulle.
+\begin{questions}
+\item Pour cette question et pour la question (d), les investisseurs sont neutres au risque. Un fonds détient un titre de chacune des trois sociétés. Calculez l'écart-type de sa valeur dans un an. Avec $N$ sociétés toutes semblables (mêmes prix de 90 et de 83), jusqu'où peut descendre l'écart-type de la valeur \emph{moyenne par titre} ?
+\item Une banque propose, à l'achat comme à la vente, un titre T qui paie 100~€ si \emph{aucune} des trois sociétés n'a fait défaut, et 0 sinon. Elle le cote $72{,}90$~€, « car $0{,}9^3=0{,}729$ ». Trouvez son erreur, puis gagnez de l'argent sans aucun risque.
+\item Quels sont tous les prix de T compatibles avec les six autres cotations ?
+\item « La variance de la valeur du fonds est connue exactement, donc son risque est connu. » Discutez, à l'aide d'un exemple chiffré. On cote l'actif sans risque, tous les titres simples et tous les titres de couple de $N$ sociétés, dont toutes les combinaisons de défauts sont possibles. Combien de titres bien choisis faut-il encore coter pour que tout titre qui ne dépend que des défauts ait un prix unique ?
+\end{questions}
+\end{exo}
+
+%------------------------------------------------------------------ 7
+\clearpage
+\begin{exo}{Deux têtus}{45 min}
+Chaque année est bonne ou mauvaise. Au début de chaque année, on émet un titre \textbf{B}, qui paie 1~€ à la fin de l'année si elle est bonne et 0 sinon, et un titre \textbf{M}, qui paie 1~€ si elle est mauvaise et 0 sinon. Il existe une seule unité de chacun, divisible à volonté.
+
+Deux investisseurs compétitifs, Ada et Boris, possèdent à eux deux 1~€, dont une part $a_0$ pour Ada ($0<a_0<1$). Ada est certaine que chaque année est bonne avec la probabilité $p$, indépendamment des autres années. Boris pense la même chose avec la probabilité $q$, et $0<q<p<1$. Rien ne les fera changer d'avis. Au début de chaque année, chacun répartit \emph{toute} sa richesse entre B et M, de façon à maximiser l'espérance, calculée avec ses propres probabilités, du logarithme de sa richesse de fin d'année. Les prix équilibrent les deux marchés.
+\begin{questions}
+\item Montrez que la part de sa richesse que chacun place en B ne dépend pas des prix. Déduisez-en le prix $\pi_0$ de B au début de la première année, puis le taux d'intérêt sans risque.
+\item La première année est bonne. Donnez la nouvelle part $a_1$ d'Ada et le nouveau prix $\pi_1$ de B. Un observateur rationnel aurait attribué au départ la probabilité $a_0$ à « Ada a raison » et $1-a_0$ à « Boris a raison ». Quelle probabilité donne-t-il, après cette première année, à une deuxième année bonne ? Qui, dans cette économie, a appris quelque chose ?
+\item On prend $p=0{,}8$, $q=0{,}4$, $a_0=\frac12$. En réalité, la proportion d'années bonnes tend vers 60\pc{} quand le temps passe. Comparez le premier prix de B avec cette proportion. Vers quoi tendent ensuite la richesse d'Ada et le prix de B ?
+\item « Les investisseurs qui se trompent finissent ruinés, donc le prix finit par être juste. » Le prix \emph{finit par être juste} s'il tend vers la proportion d'années bonnes observée à long terme, supposée exister. Donnez une condition nécessaire et suffisante pour que ce soit le cas ici, et démontrez-la.
+\end{questions}
+\end{exo}
+
+%------------------------------------------------------------------ 8
+\begin{exo}{Deux horloges}{65 min}
+Deux actions, A et B, ne versent aucun dividende. On note $A_t$ et $B_t$ leurs cours à la date $t$, tous positifs. On peut échanger aux dates 0, 1 et 2. Le taux sans risque est $r$ par an, le même pour les deux années. Pendant la deuxième année, le cours de B sera multiplié soit par $h$, soit par $b$, avec $0<b<1+r<h$. De la première année, on ne sait rien, sauf ceci :
+\[ \textbf{(H)}\qquad b\,B_1\le A_1\le h\,B_1\quad\text{dans tous les cas.} \]
+\begin{center}
+\begin{tikzpicture}[x=33mm,y=9mm]
+\draw[fleche](-.15,0)--(2.35,0);
+\foreach \x/\t in {0/{date 0},1/{date 1},2/{date 2}}{\draw[encre,line width=.8pt](\x,.12)--(\x,-.12);\node[font=\sffamily\footnotesize,above=2pt] at (\x,.1){\t};}
+\node[font=\sffamily\footnotesize,below=3pt,align=center] at (0,-.1){$A_0$ et $B_0$ connus};
+\node[font=\sffamily\footnotesize,below=3pt,align=center] at (1,-.1){on relève $A_1$};
+\node[font=\sffamily\footnotesize,below=3pt,align=center] at (2,-.1){on relève $B_2$, puis X paie};
+\node[font=\sffamily\scriptsize\color{gris},above=1pt] at (.5,0){seule certitude : (H)};
+\node[font=\sffamily\scriptsize\color{gris},above=1pt] at (1.5,0){$B$ : $\times h$ ou $\times b$};
+\end{tikzpicture}
+\end{center}
+Le titre \textbf{X} paie, à la date 2, la plus grande des deux valeurs $A_1$ et $B_2$ : le cours de A à la date 1 et le cours de B à la date 2.
+\begin{questions}
+\item Donnez une formule fermée du prix de X à la date 0, en absence d'opportunité d'arbitrage, et les opérations à faire aux dates 0 et 1 pour obtenir exactement les mêmes flux.
+\item Un vendeur veut connaître, avant de coter X, la probabilité de hausse de B, la volatilité de A et la corrélation entre A et B pendant la première année. Que lui répondez-vous ?
+\item On plafonne le titre : il paie désormais $\min\big(\max(A_1\,;B_2)\,;K\big)$, où $K$ est une constante. En plus de (H), on sait que $A_1\le K\le h\,B_1$ dans tous les cas. Quel est son prix ? Un client juge absurde qu'une donnée du problème n'y figure plus. Laquelle, et pourquoi a-t-il tort ?
+\item On abandonne (H) et on revient au titre X sans plafond. Montrez que la formule de la question (a) devient un prix plancher, et trouvez le plus petit prix plafond qui ne dépende que de $A_0$, $B_0$ et $r$. Des trois données réclamées par le vendeur en (b), lesquelles peuvent maintenant changer le prix ? Justifiez par des exemples chiffrés.
+\end{questions}
+Application numérique, pour toutes les questions : $A_0=B_0=100$~€, $r=5\pc$, $h=1{,}3$, $b=0{,}8$ et $K=120$~€.
+\end{exo}
+\end{document}

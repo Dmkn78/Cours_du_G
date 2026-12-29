@@ -10,11 +10,12 @@ __pycache__/
 *.synctex.gz
 
 # --- Contenu NON publié tant que le dépôt GitHub est PUBLIC ---
-# Seuls les PDF nommés « Fiche … » sont publiés. Les cours, TD et sujets des
+# Seuls les PDF nommés « Fiche … » ou « Exercices inédits … » sont publiés. Les cours, TD et sujets des
 # enseignants, leurs transcriptions et les rapports restent en local.
 # Si le dépôt passe en privé : supprimer ce bloc, puis tout committer.
 *.pdf
 !Fiche *.pdf
+!Exercices inédits*.pdf
 Transcriptions/
 _technique/verifications/
 _technique/user_request.md

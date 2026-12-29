@@ -1,0 +1,137 @@
+\documentclass[10pt]{article}
+\usepackage{exos}
+\begin{document}
+\livret{E}{Exercices inédits}{Dix problèmes à résoudre sans modèle ; la correction est dans l'autre livret}{Mathématiques financières}
+
+\begin{formule}[title={MODE D'EMPLOI}]
+Essayez chaque exercice seul, sans la correction, pendant la durée conseillée. Une calculatrice scientifique suffit. Sauf mention contraire, les taux sont annuels, les intérêts composés et les flux versés en fin d'année. Ces exercices sont construits pour l'entraînement : ce ne sont pas des sujets officiels.
+\end{formule}
+
+\begin{exo}{Autant que j'ai versé}{25 min}
+Un épargnant ouvre un compte vide, rémunéré au taux $i$. Il verse une somme à la fin de chacune des années $1$ à $n$. Il retire ensuite une somme à la fin de chacune des années $n+1$ à $n+N$ ; le compte est alors exactement vide. D'une année à la suivante, le montant du mouvement, versement ou retrait, augmente du taux $g$ : le premier retrait vaut donc $(1+g)$ fois le dernier versement. On suppose $i>g\ge0$. Dans les calculs, $n$ et $N$ peuvent être traités comme des nombres réels.
+\begin{questions}
+\item Quelle relation lie $n$, $N$, $i$ et $g$ ? Donnez-lui la forme la plus simple possible.
+\item Démontrez que l'épargnant retire toujours plus longtemps qu'il n'a versé. À partir de combien d'années de versements peut-il retirer sans fin ?
+\item Il veut retirer exactement deux fois plus longtemps qu'il n'a versé. Quelle condition exacte cela impose-t-il ?
+\item Application : $i=5$\pc{} et $g=2$\pc. Combien d'années entières de versements faut-il au minimum pour pouvoir retirer sans fin ? Pour pouvoir retirer au moins deux fois plus longtemps qu'on n'a versé ?
+\end{questions}
+\end{exo}
+
+\begin{exo}{Deux porteurs, un même titre}{30 min}
+Une obligation à coupons annuels positifs est émise au prix $P$, au taux actuariel de 4\pc. Juste après l'émission, le taux du marché, le même pour toutes les échéances, saute de 4\pc{} à une valeur $i$, puis ne bouge plus. Tous les coupons sont placés au taux du marché. Le \emph{rendement effectif} d'un porteur qui revend à la date $m$ est le taux $r$ tel que $P(1+r)^m$ égale sa richesse à cette date : coupons placés et prix de revente.
+
+Deux porteurs ont acheté à l'émission. Le premier a revendu juste après le 3\textsuperscript{e} coupon : son rendement effectif est de 0,52\pc{} par an. Le second a revendu juste après le 7\textsuperscript{e} coupon : 3,62\pc{} par an. On ne vous communique ni $P$, ni les coupons, ni l'échéance.
+\begin{questions}
+\item Trouvez $i$, puis la variation relative du prix le jour du saut.
+\item Quel rendement effectif obtient un porteur qui revend juste après le 5\textsuperscript{e} coupon ?
+\item Après quel coupon, au plus tôt, un porteur peut-il revendre en ayant obtenu au moins les 4\pc{} par an de l'émission ? L'échéance du titre peut-elle être de 8 ans ?
+\item Un troisième porteur a lui aussi acheté à l'émission ; il a revendu juste après le 8\textsuperscript{e} coupon. Il annonce 4,50\pc{} par an. Que peut-on en conclure ? Que ne peut-on pas en conclure ?
+\end{questions}
+\end{exo}
+
+\begin{exo}{Le compte que l'on peut fermer}{35 min}
+Un compte rapporte des intérêts simples au taux annuel $s>0$ : un euro déposé pendant une durée $t$, en années, devient $1+st$ à la fermeture, et rien n'est versé avant. On peut le fermer à tout moment et rouvrir aussitôt un compte neuf avec toute la somme reçue. L'horizon de l'épargnant est $T$.
+\begin{questions}
+\item L'épargnant s'autorise une seule fermeture avant $T$. À quelle date doit-il la faire ? Combien gagne-t-il de plus, par euro déposé, que s'il n'avait rien fait ?
+\item Chaque fermeture avant $T$ coûte maintenant une fraction $\varphi$ de la somme retirée. À partir de quelle valeur de $\varphi$ vaut-il mieux ne rien faire que fermer une fois ? Donnez la formule la plus simple possible.
+\item Il n'y a plus de frais et le nombre de fermetures est libre. Quelle somme, par euro déposé, l'épargnant ne pourra-t-il jamais dépasser ? Peut-il s'en approcher autant qu'il veut ?
+\item Un emprunteur a besoin d'un euro pendant la durée $T$. Sa banque prête à intérêts précomptés, au même taux $s$ : pour un prêt $D$ de durée $t$, il reçoit $D(1-st)$ et rend $D$ à l'échéance. Il enchaîne $m$ prêts de durée $\frac Tm$, chacun servant exactement à rembourser le précédent. Que doit-il à la date $T$ ? Comparez avec un épargnant qui dépose un euro, puis ferme et rouvre son compte à la fin de chacune de ces $m$ périodes, lorsque $m$ grandit. Que se passe-t-il avec un seul prêt si $sT\ge1$ ?
+\end{questions}
+Application, à chaque question : $s=8$\pc{} et $T=5$ ans ; en (d), prenez $m=1$, 5 et 12.
+\end{exo}
+
+\begin{exo}{Deux gérants, deux poches}{40 min}
+Chaque gérant a placé 100 dans une poche 1 et 100 dans une poche 2. Chaque placement est remboursé en une seule fois, à son échéance, avec tous ses intérêts composés. Aucun flux n'est versé avant.
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & \textbf{Poche 1} & \textbf{Poche 2}\\ \midrule
+Gérant A & 3\pc{} par an pendant 5 ans & 7\pc{} par an pendant 1 an\\
+Gérant B & 2\pc{} par an pendant 1 an & 6\pc{} par an pendant 5 ans\\ \bottomrule
+\end{tabular}\end{center}
+Le gérant A obtient donc un meilleur taux que B dans chacune des deux poches.
+\begin{questions}
+\item Sans résoudre aucune équation, montrez que le TRI de l'ensemble des placements de A est inférieur à 4\pc, et que celui de l'ensemble des placements de B est supérieur à 5\pc.
+\item Deux placements quelconques, de mises $I_1$ et $I_2$ et à flux futurs positifs, ont pour TRI $r_1$ et $r_2$, avec $r_1<r_2$. Montrez que le TRI de l'ensemble est compris entre $r_1$ et $r_2$. Si $r_1$ et $r_2$ sont proches, trouvez les poids $w_1$ et $w_2$, de somme 1, tels que ce TRI soit à peu près $w_1r_1+w_2r_2$. Vérifiez sur A et sur B.
+\item On ne considère que des placements remboursés en une seule fois. Pour rendre un tel renversement impossible, suffit-il d'imposer aux deux gérants, poche par poche, les mêmes montants ? Les mêmes échéances ? Les deux à la fois ? Donnez chaque fois une preuve ou un contre-exemple.
+\item Pour quels taux d'actualisation la VAN des placements de A dépasse-t-elle celle des placements de B ? Que pensez-vous de la comparaison poche par poche ?
+\end{questions}
+\end{exo}
+
+\begin{exo}{Le contrat à deux taux}{60 min}
+Un prêt de capital $C$ est remboursé par une annuité constante $A$, versée en fin d'année ; seule la dernière, qui solde le prêt, peut être plus petite. Chaque année, les intérêts portent sur le capital dû en début d'année. Le contrat prévoit deux taux : le taux $i$ si ce capital est strictement supérieur à un seuil $H$, le taux $j$ s'il est inférieur ou égal à $H$. On suppose $0<H<C$, $0<i<j$ et $jC<A\le H$.
+\begin{questions}
+\item Après combien d'annuités le taux change-t-il ? Donnez une formule en fonction de $C$, $H$, $A$ et $i$.
+\item Deux emprunteurs ont le même contrat. Le second verse chaque année un peu plus que le premier. Peut-il pourtant devoir davantage que lui à une même date $N$, avant la fin des deux prêts ? Si oui, décrivez précisément quand cela arrive, et donnez l'écart de dette à la date $N$ lorsque les deux annuités sont presque égales.
+\item Soit $\widehat A$ une annuité à laquelle se produit le phénomène de la question (b). Combien faut-il verser chaque année au-dessus de $\widehat A$ pour ne pas devoir davantage, à la date $N$, qu'une personne qui verse un centime de moins que $\widehat A$ ? Donnez une formule fermée (négligez ce centime).
+\item Application : $C=100\,000$~€, $H=40\,000$~€, $i=2$\pc, $j=5$\pc, $N=8$. Une seule annuité $\widehat A$ de la question (c) est comprise entre 13\,000 et 14\,000~€ : calculez-la avec quatre décimales, puis l'écart de dette et le supplément à verser. Que conseillez-vous à un emprunteur prêt à verser 13\,600~€ par an ?
+\item Que deviennent ces résultats si $j<i$, avec $iC<A\le H$ ?
+\end{questions}
+\end{exo}
+
+\begin{exo}{La cave}{55 min}
+Un négociant achète un fût 1000~€, frais compris. S'il le revend à la fin de l'année $t$, il en tire $S_t$ :
+\begin{center}\small
+\begin{tabular}{@{}l*{8}{r}@{}}
+\toprule
+Année $t$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\ \midrule
+Prix de vente $S_t$ (€) & 1060 & 1270 & 1475 & 1660 & 1810 & 1930 & 2005 & 2050\\ \bottomrule
+\end{tabular}\end{center}
+Le taux d'actualisation est de 5\pc. Le fût n'est vendu qu'en fin d'année, au plus tard à la fin de l'année 8.
+\begin{questions}
+\item À quelle date la VAN est-elle la plus élevée ? Énoncez et justifiez une règle qui évite de calculer les huit VAN.
+\item À quelle date le TRI est-il le plus élevé ? Même consigne.
+\item Le négociant n'a de place que pour un seul fût. Le jour où il vend, il rachète un fût neuf au même prix, qui suivra le même tableau, et ainsi de suite, sans fin. Au bout de combien d'années doit-il vendre chaque fût ?
+\item Remplacez le tableau par des prix de vente $S_1,\dots,S_n$ positifs quelconques, le prix d'achat par $I$ et le taux par $i>0$. On suppose que le TRI le plus élevé dépasse $i$, et que chacune des dates optimales $t_V$, $t_R$ et $t_S$ des questions (a), (b) et (c) est unique. Démontrez que $t_R\le t_S\le t_V$.
+\end{questions}
+\end{exo}
+
+\begin{exo}{Le conseiller et les deux prêts}{45 min}
+Les taux annuels des trois prochaines années sont connus : 2\pc{} pour la première année, 4\pc{} pour la deuxième, 6\pc{} pour la troisième. Toute somme peut être placée ou empruntée à ces taux, année après année. Un prêt est dit \emph{neutre} si la valeur actuelle de ses annuités, calculée avec ces taux, égale le capital prêté. Une banque propose deux prêts neutres à 3 ans, chacun à un taux fixe appliqué au capital dû en début d'année : le prêt 1, remboursé in fine, à 3,94\pc{} ; le prêt 2, à amortissement constant, à 3,28\pc.
+\begin{questions}
+\item Un prêt neutre de $n$ ans suit un échéancier de capital quelconque : $K_{k-1}$ est le capital dû au début de l'année $k$, l'annuité $k$ vaut $xK_{k-1}+(K_{k-1}-K_k)$, où $x$ est le taux fixe, et le capital est entièrement remboursé à la date $n$. Les taux annuels futurs sont $f_1,\dots,f_n$. Établissez une formule unique pour $x$, puis retrouvez les deux taux de la banque.
+\item Le conseiller du client affirme : «~Même durée, mêmes conditions de marché : le prêt 2 coûte 0,66 point de moins par an, il est donc moins cher.~» A-t-il raison ?
+\item Le capital peut être remboursé en une, deux ou trois fois, à la fin des années 1, 2 et 3, comme on veut. Quels taux fixes neutres peut-on obtenir ?
+\item Une autre banque annonce un prêt neutre de 3 ans au taux fixe de 4,10\pc, sur le même marché. Est-ce forcément une erreur ? Quelle information demandez-vous ?
+\end{questions}
+\end{exo}
+
+\begin{exo}{La boucle}{45 min}
+Un projet coûte $I>0$ à la date 0 et verse $F_1,\dots,F_n$ à la fin des années $1$ à $n$. On a retrouvé ce programme :
+\begin{center}\small\ttfamily
+\begin{tabular}{@{}l@{}}
+\toprule
+y $\leftarrow$ 0\\
+répéter :\\
+\hspace*{2em}V $\leftarrow F_1(1+y)^{n-1}+F_2(1+y)^{n-2}+\dots+F_{n-1}(1+y)+F_n$\\
+\hspace*{2em}y $\leftarrow (V/I)^{1/n}-1$\\
+\hspace*{2em}afficher y\\ \bottomrule
+\end{tabular}\end{center}
+\begin{questions}
+\item Quel sens financier a la valeur affichée à chaque tour ? Tous les flux sont strictement positifs et leur somme dépasse $I$ : démontrez que les valeurs affichées ont une limite, et dites laquelle. Change-t-elle si la première ligne devient «~\texttt{y $\leftarrow$ 1}~» ?
+\item Près de la limite, l'écart à la limite est multiplié à chaque tour par un facteur presque constant. Exprimez ce facteur avec $n$ et une seule autre grandeur financière, que vous nommerez. Calculez-le pour $n=3$, $I=1000$ et les flux 440 ; 484 ; 266,20. Après combien de tours l'écart passe-t-il sous 0,01 point de pourcentage ?
+\item Les flux sont maintenant positifs ou nuls, de somme supérieure à $I$. Pour quels projets la boucle affiche-t-elle la valeur limite dès le premier tour ?
+\item On prend $n=2$, $I=1000$, $F_1=2350$ et $F_2=-1365$. On remplace la première ligne par «~\texttt{y $\leftarrow$ 0,04}~», puis par «~\texttt{y $\leftarrow$ 0,10}~». Que se passe-t-il dans chaque cas ? Quelle leçon en tirez-vous ?
+\end{questions}
+\end{exo}
+
+\begin{exo}{Le rendez-vous de la troisième année}{45 min}
+Le taux du marché est de 10\pc, le même pour toutes les échéances. Un titre coûte 1000~€ et verse, à la fin des années 1 à 5 : 220 ; 242 ; 266,20 ; 292,82 ; 322,102~€. Tout flux reçu est aussitôt placé au taux du marché. Un épargnant achète ce titre. Il aura besoin de toute sa richesse dans 3 ans, juste après le troisième flux : il revendra alors le titre. Son conseiller lui dit : «~La duration de ce titre est exactement de 3 ans. Vous êtes donc protégé contre une petite variation du taux, quel que soit le moment où elle se produit d'ici là.~»
+\begin{questions}
+\item Un titre quelconque verse des flux positifs $C_1,\dots,C_n$ aux dates $1$ à $n$. Le taux vaut $i$ jusqu'à une date $s$, avec $0\le s\le n$. En $s$ (juste après le flux, si un flux tombe ce jour-là), il saute à une valeur proche $j$, puis ne bouge plus. Trouvez la date de revente $H(s)$, avec $H(s)\ge s$, à laquelle la richesse du porteur est insensible, au premier ordre, à ce saut. Donnez à $H(s)$ une forme aussi simple que celle de la duration.
+\item Le conseiller a-t-il raison ? Répondez pour chaque date de saut possible avant 3 ans. Chiffrez la richesse finale si le taux passe de 10 à 12\pc{} juste après le deuxième flux.
+\item Le taux n'a pas bougé pendant deux ans. Juste après le deuxième flux, l'épargnant peut vendre une partie du titre au prix du marché et placer le produit avec ses autres liquidités. Quelle fraction du titre doit-il vendre pour être protégé contre un petit saut immédiat, son rendez-vous restant fixé à 3 ans ?
+\end{questions}
+\end{exo}
+
+\begin{exo}{Le titre à deux visages}{75 min}
+À la date 0, le taux du marché, le même pour toutes les échéances, vaut $i_0$. Juste après, il saute une seule fois à une valeur $i$, puis ne bouge plus. Toute somme reçue est placée, et toute somme manquante est empruntée, au taux $i$. On donne deux dates $0<t_1<t_2$ et deux montants $0<a<b$. Un titre fait un seul versement, à la date $t_2$ : la plus grande des deux sommes $a(1+i)^{t_2-t_1}$, c'est-à-dire $a$ reçu en $t_1$ et placé jusqu'en $t_2$, et $b$, fixée d'avance.
+\begin{questions}
+\item Exprimez la valeur $V(i)$ du titre juste après le saut. Pour quel taux $i^*$ les deux sommes sont-elles égales ? Que vaut, de part et d'autre de $i^*$, la duration du titre, mesurée par $D=-(1+i)\,V'(i)/V(i)$ ?
+\item Dans cette question, $i_0=i^*$. Le vendeur du titre encaisse exactement $V(i^*)$. Il place toute cette somme à la date 0 dans un portefeuille de titres à flux fixes, achetés ou vendus à leur valeur au taux $i^*$. Démontrez qu'aucun portefeuille ne le met à l'abri d'un petit saut de taux dans les deux sens.
+\item On sait seulement que $i_b\le i\le i_h$, avec $i_b<i^*<i_h$ et $i_b\le i_0\le i_h$. Le vendeur n'a accès qu'à deux zéro-coupons, d'échéances $t_1$ et $t_2$, qu'il peut acheter ou vendre. Quelle somme minimale doit-il encaisser à la date 0 pour être certain de pouvoir payer ? Donnez une formule fermée et la composition d'un portefeuille qui l'atteint.
+\item Le titre est maintenant plafonné : il ne verse jamais plus que $M$, avec $b<M<a(1+i_h)^{t_2-t_1}$. On suppose aussi $a(1+i_0)^{t_2-t_1}\le M$. Reprenez la question (c) et montrez que la somme minimale ne dépend plus de $i_h$.
+\item Application : $t_1=3$, $t_2=5$, $a=10\,000$~€, $b=11\,025$~€, $i_0=5$\pc, $i_b=2$\pc, $i_h=8$\pc, $M=11\,236$~€. Calculez $i^*$, $V(i^*)$ et les deux sommes minimales.
+\end{questions}
+\end{exo}
+\end{document}

@@ -1,0 +1,320 @@
+\documentclass[10pt]{article}
+\usepackage{exos}
+\newcommand{\q}[1]{\par\smallskip{\sffamily\bfseries\textcolor{ocre}{(#1)}}\hspace{.4em}}
+\newcommand{\rep}[1]{\boxed{#1}}
+\begin{document}
+\livret{C}{Exercices inédits : correction}{Indices d'abord, puis corrections détaillées avec contrôles et erreurs tentantes}{Marchés Financiers 1}
+
+\partie{INDICES · à lire seulement si vous êtes bloqué}
+\begin{indices}
+\indice{1}{Combien d'inconnues ont bougé, et combien d'équations chaque prix vous donne-t-il ?}{Écrivez chaque prix comme une rente perpétuelle : coupon divisé par taux exigé. Un seul des deux coupons dépend de $r$. Pour (d), comparez des coupons avant de comparer des prix.}
+\indice{2}{Qu'est-ce que la diversification élimine, et que ne peut-elle pas éliminer ?}{Écrivez les trois résidus comme des multiples d'une même variable, puis demandez à un portefeuille de ne pas en dépendre.}
+\indice{3}{À la date 1, après chacune des deux notes, que vaut le titre N, et qui décide quoi ?}{Avec la règle de Bayes, comparez ces deux valeurs à 75 et à 90, une note après l'autre.}
+\indice{4}{Le gain d'un initié est un polynôme en sa propre quantité. De quel degré ?}{Écrivez le gain à la date 1 d'un initié qui a emprunté de quoi acheter, dérivez, puis additionnez les conditions de tous les initiés. Pour (c), demandez-vous quand un candidat de plus renonce à s'informer.}
+\indice{5}{Quelle forme du MEDAF s'applique à un titre dont on connaît les flux, mais pas encore le prix ?}{Partez de la version qui donne directement le prix d'un \emph{flux}, avec sa covariance avec le marché. Puis évaluez un titre qui paie 1 dans un seul état.}
+\indice{6}{Combien de cas possibles dans un an, et combien de prix connus ?}{Notez $v$ le prix de T et cherchez, en fonction de $v$, le prix d'un titre qui paie dans un seul des huit cas.}
+\indice{7}{Si un investisseur place la fraction $w$ de sa richesse en B, que possède-t-il à la fin d'une bonne année ? D'une mauvaise ?}{Dérivez par rapport à $w$. Ensuite, suivez le \emph{rapport} des deux richesses, pas les richesses.}
+\indice{8}{Placez-vous à la date 1 : lequel des deux nombres comparés est encore inconnu ?}{Calculez la valeur de X à la date 1, puis regardez comment elle dépend de $A_1$ et de $B_1$. Pour (d), comparez d'abord les paiements, état par état, avant les prix.}
+\end{indices}
+
+\clearpage
+\partie{CORRECTION}
+
+%================================================================== 1
+\begin{corrige}{Une nuit, une journée}
+\avoir Un prix donne une équation ; il y a deux inconnues, $r$ et $s$. Le prix de F ne dépend que de la somme $r+s$. Le prix de V dépend aussi de $r$ seul, par son coupon. C'est cette différence qui permet de séparer les deux causes.
+
+\solution \q{a} Comme chacun raisonne à $r$ et $s$ constants, les deux titres sont des rentes perpétuelles de coupon constant. Avec la marge $m=1\pc$ :
+\[ F=\frac{5}{r+s},\qquad V=\frac{100\,(r+m)}{r+s}\qquad\Longrightarrow\qquad r+s=\frac5F,\qquad r=\frac{V}{100}\cdot\frac5F-m . \]
+\begin{center}\begin{tabular}{@{}lccc@{}}\toprule
+ & hier soir & ce matin & ce soir\\ \midrule
+$r+s=5/F$ & 5\pc & 5\pc & 6,25\pc\\
+$r=(r+s)V/100-1\pc$ & \textbf{4\pc} & \textbf{3\pc} & \textbf{4,25\pc}\\
+$s$ & \textbf{1\pc} & \textbf{2\pc} & \textbf{2\pc}\\ \bottomrule
+\end{tabular}\end{center}
+Pendant la nuit, le taux sans risque a perdu un point et le spread en a gagné un. F ne voit que la somme, restée à 5\pc : il n'a pas bougé \emph{alors que deux choses ont changé}. Le coupon attendu de V est passé de 5 à 4~€, pour un taux exigé inchangé : $4/0{,}05=80$. Ce prix est normal, il n'y a aucune anomalie à acheter. Pendant la journée, $r$ a monté de 1,25 point, à spread constant : F perd 20\pc{} et V \emph{gagne} 5\pc. En effet, $V=100-100\,(s-m)/(r+s)$ : dès que le spread dépasse la marge, ce prix monte avec $r$. « Le prix d'un titre à taux variable bouge peu » n'est donc sûr que si le spread reste proche de la marge.
+
+\q{b} Le prix d'un titre à taux fixe est $\sum_tF_t(1+r+s)^{-t}$ : quelles que soient sa durée et ses flux, il ne dépend que de la somme $r+s$. Cent titres à taux fixe répètent la même information. Pour la nuit, le collègue ne voit rien. Pour la journée, il voit une hausse de 1,25 point, sans savoir si elle vient de $r$ ou de $s$. Un titre d'État à taux fixe lui suffirait : il donne $r$ seul, donc $s$ par différence.
+
+\q{c} Un F et $n$ titres V valent ensemble
+\[ \frac{5+100\,n\,(r+m)}{r+s}. \]
+Cette fraction ne dépend pas de $r$ si et seulement si son numérateur est proportionnel à $r+s$. Le coefficient de $r$ impose $5+100nm=100ns$, donc
+\[ \rep{n=\frac{5}{100\,(s-m)}=\frac{5}{100\times0{,}01}=5} \]
+L'ensemble vaut alors $100\,n=500$~€, quel que soit $r$. L'interprétation est simple : F apporte exactement la marge qui manquait. Un F et cinq V forment un titre à taux variable de nominal 500 dont la marge, 2\pc, égale le spread ; il reste donc au pair.\\
+Contre $s$, c'est impossible en achetant les deux : les deux prix baissent quand $s$ monte, donc toute somme à coefficients positifs baisse aussi.
+
+\q{d} Comparons les coupons, pas les prix. À chaque date, W verse $100\,(3\pc+r_t)=100\,(1\pc+r_t)+2$ : le coupon de V plus 2~€, soit 0,4 fois celui de F. Un V et 0,4~F versent donc \textbf{exactement} les mêmes flux que W, à chaque date, quel que soit $r_t$, défaut compris. En absence d'opportunité d'arbitrage :
+\[ \rep{W=V+0{,}4\,F=84+0{,}4\times80=116\text{~€}} \]
+\textbf{Aucune hypothèse sur $r$ et $s$ n'a servi}, ni leur constance, ni le taux d'actualisation. Elles étaient indispensables pour retrouver $r$ et $s$ ; elles sont inutiles pour comparer des titres redondants. À 114~€, on achète W et on vend à découvert un V et 0,4~F : on encaisse 2~€ ce soir, et tous les flux futurs s'annulent.
+
+\verifier Ce matin, si $r$ passe de 3 à 5\pc{} : $F=5/0{,}07=71{,}43$ et $V=6/0{,}07=85{,}71$. Total : $71{,}43+5\times85{,}71=500$. La protection est exacte, même pour deux points. Pour W, la formule directe redonne $\frac{100\,(4{,}25\pc+3\pc)}{6{,}25\pc}=116$.
+\erreur Annuler les sensibilités calculées ce matin ($-20$~€ pour F et $+4$~€ pour V, par point de taux) donne aussi $n=5$, mais ne prouve la protection que pour une \emph{petite} variation. Ici, elle vaut pour toutes.
+\limite La reconstitution (a) suppose des rentes perpétuelles et des taux jugés constants. Avec des durées finies et une courbe non plate, deux prix ne suffisent plus.
+\transfert Hier, deux rentes d'État perpétuelles cotaient 100~€ : l'une verse 4~€ par an, l'autre 1~€ par an, revalorisé comme les prix. Aujourd'hui, la première n'a pas bougé et la seconde vaut 80~€. Qu'est-ce qui a changé ? \emph{Réponse : le taux nominal est resté à 4\pc. Le taux réel est passé de $1/100=1\pc$ à $1/80=1{,}25\pc$, donc l'inflation anticipée a baissé de 2,97 à 2,72\pc, car $1+\text{nominal}=(1+\text{réel})(1+\text{inflation})$.}
+\end{corrige}
+
+%================================================================== 2
+\begin{corrige}{Le butin de l'analyste}
+\avoir Un résidu n'est diversifiable que s'il est propre au fonds. Des résidus corrélés à $\pm1$ entre des fonds très diversifiés révèlent un risque \emph{commun} que le marché ne capte pas. Il existe donc une même variable $G$, d'espérance nulle et d'écart-type 1~point, telle que
+\[ e_A=4\,G,\qquad e_B=-2\,G,\qquad e_C=3\,G . \]
+Les alphas se calculent d'abord : $\alpha_A=9{,}2-2-1{,}2\times5=1{,}2$ ; $\alpha_B=4{,}4-2-0{,}6\times5=-0{,}6$ ; $\alpha_C=7{,}5-2-5=0{,}5$ (en points).
+
+\solution \q{a} La réfutation, en cinq temps.
+\begin{enumerate}
+\item \textbf{Proposition.} La position de l'analyste n'est pas un arbitrage.
+\item \textbf{Raison.} Les résidus de ses trois fonds ne s'annulent pas, ils s'ajoutent.
+\item \textbf{Règle générale.} Un arbitrage ne perd dans aucun état du monde. Diversifier n'élimine que des risques indépendants d'un titre à l'autre ; un risque partagé par tous les titres d'un fonds y reste entier.
+\item \textbf{Application.} Pour 100~€ sur chaque fonds, le bêta est $1{,}2+1{,}0-0{,}6=1{,}6$ : il vend 160~€ de marché. Mise : $100+100-100-160=-60$ ; il place ces 60~€. Gain : $1{,}2+0{,}5+0{,}6=2{,}30$~€ en moyenne, plus $4G+3G-(-2G)=9\,G$.
+\item \textbf{Conclusion.} Il gagne \textbf{2,30~€ en moyenne, avec un écart-type de 9~€}, et perd de l'argent dès que $G<-0{,}26$. C'est un pari. En suivant le signe des alphas, il a pris la position la \emph{plus} exposée au risque caché.
+\end{enumerate}
+L'erreur décisive est donc : « très diversifiés, il ne reste aucun risque ». La première phrase, « mal évalués », est déjà trop rapide (question c) ; mais même vraie, elle ne ferait pas de cette position un arbitrage.
+
+\q{b} Prenons des montants $a$, $b$, $c$ (en centaines d'euros) sur A, B, C, le marché servant à annuler le bêta et l'actif sans risque à annuler la mise. Le gain vaut $1{,}2a-0{,}6b+0{,}5c+(4a-2b+3c)\,G$. Il est certain si et seulement si $4a-2b+3c=0$ ; sinon, $G$ étant de loi normale, la perte est possible. Alors $1{,}2a-0{,}6b=0{,}3\,(4a-2b)=-0{,}9c$ et
+\[ \text{gain certain}=0{,}5c-0{,}9c=-0{,}4\,c . \]
+\textbf{Sans C} ($c=0$), le gain certain est toujours nul : avec A, B, le marché et l'actif sans risque, \textbf{aucun arbitrage}, malgré deux alphas non nuls. \textbf{Avec C}, il faut le vendre. Le montage le plus simple ($b=0$) :
+\begin{center}\begin{tabular}{@{}lrrrrr@{}}\toprule
+Position & vendre C & acheter A & acheter M & placer à 2\pc & \textbf{total}\\ \midrule
+Montant (€) & $-100$ & $+75$ & $+10$ & $+15$ & \textbf{0}\\
+Bêta & $-1{,}00$ & $+0{,}90$ & $+0{,}10$ & 0 & \textbf{0}\\
+Multiple de $G$ & $-3$ & $+3$ & 0 & 0 & \textbf{0}\\
+Gain espéré (€) & $-7{,}50$ & $+6{,}90$ & $+0{,}70$ & $+0{,}30$ & \textbf{+0,40}\\ \bottomrule
+\end{tabular}\end{center}
+Les trois premières lignes sont nulles : les \textbf{0,40~€ pour 100~€ de C vendus} sont certains, sans mise. Remarquez que l'on \emph{vend} un fonds dont l'alpha est positif.
+
+\q{c} \textbf{On ne peut pas désigner le coupable.} L'absence d'arbitrage exige que l'alpha soit proportionnel à l'exposition à $G$. Ce rapport vaut $\frac{1{,}2}{4}=0{,}3$ pour A, $\frac{-0{,}6}{-2}=0{,}3$ pour B, mais $\frac{0{,}5}{3}=0{,}17$ pour C. Ces trois rapports devraient être égaux : \emph{au moins un} fonds est mal évalué, c'est tout ce que l'on peut affirmer.
+\begin{itemize}
+\item Si A et B sont justes, la prime de $G$ est 0,3 et C est trop cher : son alpha devrait être 0,9.
+\item Si C est juste, la prime est 0,17. Ce sont alors A et B qui sont mal évalués, \emph{en sens contraire} : A est trop bon marché (alpha dû : 0,67, au lieu de 1,2) et B trop cher (alpha dû : $-0{,}33$, au lieu de $-0{,}6$).
+\item Pour toute autre prime, les trois sont mal évalués.
+\end{itemize}
+Deux contre un n'est pas une preuve : l'arbitrage compare des prix entre eux, il ne désigne pas le fautif. Et un alpha non nul n'accuse personne à lui seul : il peut rémunérer un risque que le marché ne capte pas. C'est le cadre de l'APT, qui n'exige ni de nommer $G$ ni de l'observer.
+
+\q{d} Le montage gagne toujours 0,40~€ en moyenne, mais il garde le risque de $0{,}75\,e_A-e_C$, d'écart-type $\sqrt{3^2+3^2-2\times0{,}98\times3\times3}=0{,}60$~€. Plus généralement, $e_C$ n'est plus un multiple de $G$ : le résidu total ne s'annule que si $c=0$, et le gain est alors nul. \textbf{Il n'y a plus aucun arbitrage}, seulement un pari favorable. Deux centièmes de corrélation séparent une demande infinie d'un choix de portefeuille ordinaire.
+
+\verifier Le mélange $\frac13$A${}+\frac23$B a un résidu nul, un bêta de 0,8 et une rentabilité de 6\pc. La droite du MEDAF donne $2+0{,}8\times5=6\pc$ : il est exactement dessus.
+\erreur « Alpha positif : j'achète. » C'est vrai si le marché est le seul risque commun. Ici, cela conduit à acheter C, qu'il faut vendre.
+\transfert On teste le MEDAF sur un marché formé de deux titres seulement : on calcule leurs bêtas par rapport au portefeuille M de ces deux titres, on trace la droite rentabilité-bêta qui passe par les deux points, et l'on constate que M est dessus. Que vaut ce test ? \emph{Réponse : rien. M a pour bêta 1 et pour rentabilité $\mu_M$, moyennes des deux titres avec les mêmes poids : il est toujours sur la droite, quelles que soient les données (sauf si les deux bêtas sont égaux, quand M est de variance minimale). Il faut un troisième titre.}
+\end{corrige}
+
+%================================================================== 3
+\begin{corrige}{L'agence a changé}
+\avoir Une clause exercée après la note est un choix fait \emph{en connaissance} de la note. Elle ne vaut quelque chose que si la note change la décision. On calcule donc la valeur de N après chaque note, puis on la compare à 75 et à 90.
+
+\solution \q{a} Avec l'ancienne agence, $\Pr(\text{Rouge})=0{,}10\times0{,}5+0{,}90\times0{,}2=0{,}23$.
+\begin{center}{\renewcommand{\arraystretch}{1.45}\begin{tabular}{@{}lcccl@{}}\toprule
+Note & Probabilité & Pas de défaut & Valeur de N à la date 1 & Décision\\ \midrule
+Rouge & 0,23 & $\frac{0{,}18}{0{,}23}=78{,}26\pc$ & $\frac{78{,}26}{1{,}04}=75{,}25$ & $>75$ : le porteur de P garde\\
+Vert & 0,77 & $\frac{0{,}72}{0{,}77}=93{,}51\pc$ & $\frac{93{,}51}{1{,}04}=89{,}91$ & $<90$ : la société ne rembourse pas C\\ \bottomrule
+\end{tabular}}\end{center}
+La clause de P n'est pas utilisée après Vert non plus ($89{,}91>75$), ni celle de C après Rouge ($75{,}25<90$). Aucune clause n'est donc jamais exercée : les trois titres ont les mêmes flux dans tous les cas, donc \textbf{exactement} le même prix, et pas seulement au centime : $\frac{100\times0{,}9}{1{,}04^2}=\mathbf{83{,}21}$~€. La note est pourtant \textbf{informative} : la probabilité de défaut passe de 10\pc{} à 21,7\pc{} (Rouge) ou à 6,5\pc{} (Vert). Mais elle ne fait changer personne d'avis.
+
+\q{b} Avec la nouvelle agence, $\Pr(\text{Rouge})=0{,}08+0{,}09=0{,}17$. Après Rouge, N vaut $\frac{100}{1{,}04}\cdot\frac{0{,}09}{0{,}17}=50{,}90<75$ : le porteur de P exige ses 75~€. Après Vert, N vaut $\frac{100}{1{,}04}\cdot\frac{0{,}81}{0{,}83}=93{,}84>90$ : la société rembourse C.
+\begin{center}{\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}ccc@{}}
+$N=\dfrac{0{,}17\times50{,}90+0{,}83\times93{,}84}{1{,}04}$ & $P=\dfrac{0{,}17\times\mathbf{75}+0{,}83\times93{,}84}{1{,}04}$ & $C=\dfrac{0{,}17\times50{,}90+0{,}83\times\mathbf{90}}{1{,}04}$\\[6pt]
+$N=\mathbf{83{,}21}$~€ (inchangé) & $P=\mathbf{87{,}15}$~€ ($+3{,}94$) & $C=\mathbf{80{,}15}$~€ ($-3{,}06$)
+\end{tabular}}\end{center}
+Le porteur de P gagne 3,94~€ par titre, et la société les perd. Le porteur de C perd 3,06~€, et la société les gagne. Le porteur de N ne gagne ni ne perd rien.
+
+\q{c} Après Vert, la probabilité de paiement est $\frac{(1-p)(1-f)}{(1-p)(1-f)+p(1-d)}$, au moins égale à $1-p$ car $1-d\le1-f$. N vaut donc au moins $\frac{100(1-p)}{1+r}\ge K$ : la clause ne sert jamais après Vert. Après Rouge, elle rapporte $K-\frac{100}{1+r}\cdot\frac{(1-p)f}{\Pr(\text{Rouge})}$ si ce nombre est positif. On multiplie par $\Pr(\text{Rouge})=pd+(1-p)f$, on actualise, et on pose $k=\frac{K(1+r)}{100}$ :
+\[ \rep{P=\frac{100}{(1+r)^2}\Big[(1-p)+\max\big(0\,;\;k\,p\,d-(1-k)(1-p)\,f\big)\Big]} \]
+Dans le crochet, $k\,p\,d$ est ce que rapporte une alerte justifiée et $(1-k)(1-p)f$ ce que coûte une fausse alerte. La clause ne vaut rien, donc la note non plus, si et seulement si
+\[ \rep{\frac df\le\frac{(1-k)(1-p)}{k\,p}} \]
+Ici $k=0{,}78$ et le seuil est 2,54. L'ancienne agence était à $\frac{0{,}5}{0{,}2}=2{,}5$, juste en dessous ; la nouvelle est à 8.
+
+\q{d} Presque rien. La probabilité de défaut reste de 10\pc : l'agence change la date à laquelle on apprend la nouvelle, pas la nouvelle. Le prix de N est la moyenne actualisée de ses prix futurs ; des notes plus précises écartent ces prix l'un de l'autre sans déplacer leur moyenne. \textbf{Une meilleure information profite à celui qui détient le choix} : le porteur pour P (le prix monte), la société pour C (le prix baisse). Elle ne crée ici aucune valeur totale, elle la transfère.
+
+\verifier \textbf{Agence parfaite} ($d=1$, $f=0$) : $P=\frac{100}{1{,}04^2}(0{,}90+0{,}078)=90{,}42$. \textbf{Agence qui tire au sort} ($d=f$) : le maximum vaut 0, car $k\le1-p$. Calcul direct pour la nouvelle agence : $\frac{100}{1{,}04^2}(0{,}0624-0{,}0198)=3{,}94$.
+\erreur « La note Rouge fait baisser le prix, donc le porteur de P exerce. » Il ne compare pas au prix d'avant la note mais à 75~€. Avec l'ancienne agence, 75,25 suffit à le faire attendre.
+\limite Si la société pouvait faire défaut dès la date 1, la clause de P serait garantie par celui-là même dont on se méfie, et vaudrait moins.
+\transfert Une société a émis des actions et une obligation convertible en ses propres actions ; la conversion se décide après la publication des comptes. Elle publiera désormais des comptes plus détaillés. Avec des investisseurs neutres au risque, quel effet aujourd'hui sur le prix de la convertible, et sur celui de l'action ? \emph{Réponse : la convertible monte (ou ne bouge pas), car son porteur choisit après avoir lu. Ce qu'il gagne, les actionnaires le perdent : l'action baisse d'autant. Sans aucun titre à choix, l'action ne bougerait pas.}
+\end{corrige}
+
+%================================================================== 4
+\begin{corrige}{Le secret partagé}
+\avoir L'initié n'est pas compétitif : en achetant, il fait monter le prix qu'il paie. Son gain est une parabole de sa propre quantité. L'équilibre est l'ensemble des quantités où chacun est au sommet de sa parabole, compte tenu des autres.
+
+\solution \q{a} L'initié $i$ emprunte $q_iP$ et rembourse $q_iP(1+r)$ dans un an. Son gain à la date 1 est
+\[ q_i\big[X+x-(1+r)P\big]=q_i\,(x-\lambda Q),\qquad Q=q_i+\text{quantités des autres}. \]
+La dérivée par rapport à $q_i$ est $x-\lambda Q-\lambda q_i$ ; la dérivée seconde, $-2\lambda$, est négative : c'est un maximum. Donc $\lambda q_i=x-\lambda Q$, la même valeur pour tous. Avec $Q=nq$, on obtient $q=\frac{x}{\lambda(n+1)}$ et
+\[ \rep{(1+r)P=X+\frac{n}{n+1}\,x} \]
+\textbf{Un initié seul} ne fait passer que la moitié de $x$ dans le prix : il se retient. \textbf{Quand $n$ grandit}, la fraction tend vers 1 et le prix vers $\frac{X+x}{1+r}$. Les deux exemples du cours, initiés stratégiques puis initiés compétitifs, sont donc les deux bouts d'une même formule. \textbf{Le rôle de $\lambda$} est nul à $n$ donné : dans un marché moins liquide, chacun achète moins, juste assez pour compenser.
+
+\q{b} Il sait \textbf{tout} : il inverse la formule, $x=\frac{n+1}{n}\big[(1+r)P-X\big]$. Il faut distinguer deux choses. Le prix n'\emph{incorpore} pas tout $x$, mais il le \emph{révèle} en entier. Ce prix ne peut donc pas durer. Dès que $P$ est affiché, si $x>0$, tout non-initié rationnel veut acheter à ce prix ; le cours saute à $\frac{X+x}{1+r}$ (raisonnement inverse si $x<0$). Un secret ne survit à un prix que si les autres ignorent combien d'initiés ont négocié, ou même qu'il y en a.
+
+\q{c} Le gain d'un initié vaut $q(x-\lambda Q)=\lambda q^2=\frac{x^2}{\lambda(n+1)^2}$. Avant de connaître $x$, son espérance est $\frac{\sigma^2}{\lambda(n+1)^2}$, car $E(x^2)=\sigma^2$. On entre tant que ce gain dépasse $c$, donc à l'équilibre il est égal à $c$ (pour $\sigma>\sqrt{\lambda c}$) :
+\[ \rep{n=\frac{\sigma}{\sqrt{\lambda c}}-1,\qquad\text{fraction incorporée}=\frac{n}{n+1}=1-\frac{\sqrt{\lambda c}}{\sigma}} \]
+\textbf{Application.} $\sqrt{0{,}002\times1280}=1{,}6$ : $n=\frac{8}{1{,}6}-1=4$ et la fraction est de \textbf{80\pc}. Avec $\lambda$ quatre fois plus petit, $\sqrt{\lambda c}=0{,}8$ : $n=9$ et \textbf{90\pc}. La liquidité rend donc le prix plus informatif, non pas directement, mais parce qu'elle attire des initiés. Si $c$ tend vers 0, la fraction tend vers 1. Mais pour tout $c>0$, elle reste sous 1 : si le prix disait tout, personne ne serait payé pour s'informer. C'est le paradoxe de Grossman et Stiglitz cité dans le cours, ici chiffré.
+
+\q{d} Ensemble, ils maximisent $Q(x-\lambda Q)$ : $Q=\frac{x}{2\lambda}$, soit le comportement d'un initié unique. Gain total : $\frac{x^2}{4\lambda}$, contre $\frac{n}{(n+1)^2}\cdot\frac{x^2}{\lambda}$ en ordre dispersé (pour $n=4$ : 0,25 contre 0,16). Le prix retombe à la moitié de l'information. Ce qui rend un prix informatif n'est donc pas le nombre de personnes informées, mais \textbf{la concurrence entre elles}.
+
+\verifier $n=4$, $\lambda=0{,}002$, $x=10$ : chacun achète 1000 titres, $(1+r)P=X+8$, gain 2000~€. Celui qui en achèterait 1200 gagnerait $1200\,(10-0{,}002\times4200)=1920$ ; 800 : $800\,(10-0{,}002\times3800)=1920$. Personne n'a intérêt à dévier.
+\erreur Traiter le prix comme donné : l'initié achèterait alors une quantité infinie dès que $(1+r)P<X+x$. Cette hypothèse, dite compétitive, est celle qui fait dire au prix toute la vérité ; l'énoncé l'exclut.
+\limite Le nombre d'initiés doit être entier : le résultat est un ordre de grandeur. Et la règle de prix est une hypothèse sur la liquidité, pas une conséquence de l'absence d'arbitrage.
+\transfert On taxe chaque titre échangé de $\tau$ euros, payés à la date 1. Quelle fraction de $x$ passe dans le prix, $n$ étant donné ? \emph{Réponse : si $|x|\le\tau$, rien, personne n'échange. Sinon, chacun raisonne avec $|x|-\tau$ et la fraction est $\frac{n}{n+1}\big(1-\frac{\tau}{|x|}\big)$ : la taxe étouffe d'abord les petites nouvelles.}
+\end{corrige}
+
+%================================================================== 5
+\begin{corrige}{Quand le marché s'emballe}
+\avoir La droite rentabilité-bêta suppose un prix déjà connu et positif. Pour évaluer un \emph{flux} $\tilde F$, il faut la version du MEDAF qui donne le prix :
+\[ P=\frac{E(\tilde F)-\theta\,\Cov(\tilde F,R_M)}{1+R_f},\qquad\theta=\frac{\mu_M-R_f}{\sigma_M^2}. \]
+Elle retire de l'espérance une prime proportionnelle à la covariance, \emph{sans rien savoir du signe du flux}. C'est la faille.
+
+\solution \q{a} $\mu_M=-2+7{,}5+2{,}5=8\pc$ ; $\sigma_M^2=0{,}2\times0{,}18^2+0{,}75\times0{,}02^2+0{,}05\times0{,}42^2=0{,}0156$ ; $\theta=\frac{0{,}052}{0{,}0156}=\frac{10}{3}$. Pour le titre E : $E(\tilde F)=5$ et $\Cov(\tilde F,R_M)=0{,}05\times100\times(0{,}50-0{,}08)=2{,}1$. Donc
+\[ \rep{P_E=\frac{5-\frac{10}{3}\times2{,}1}{1{,}028}=\frac{-2}{1{,}028}=-1{,}95\text{~€}} \]
+Le MEDAF donne un prix \textbf{négatif} à un titre qui ne peut que rapporter : on serait payé pour accepter un billet de loterie gratuit.
+
+\q{b} On garde les 100~€ de marché, on « achète » un titre E, donc on reçoit 1,95~€, et on place cette somme : elle devient $1{,}95\times1{,}028=2$~€ certains. Coût total : 100~€.
+\begin{center}\begin{tabular}{@{}lccccc@{}}\toprule
+Valeur dans un an (€) & crise & calme & emballement & moyenne & écart-type\\ \midrule
+100~€ de marché & 90 & 110 & 150 & 108,0 & 12,49\\
+\textbf{La construction} & \textbf{92} & \textbf{112} & \textbf{252} & 115,0 & 32,42\\ \bottomrule
+\end{tabular}\end{center}
+Elle fait mieux partout. Son ratio de Sharpe est pourtant plus faible : $\frac{115-102{,}8}{32{,}42}=0{,}38$, contre $\frac{108-102{,}8}{12{,}49}=0{,}42$ pour le marché. En empruntant pour acheter plus de marché, on atteindrait le même écart-type de 32,42~€ avec une moyenne de 116,3~€. Il n'y a pas de contradiction de calcul : « efficient » veut dire qu'aucun portefeuille de même variance n'a une espérance plus forte. Le critère compte comme un \emph{risque} l'écart entre 150 et 252, qui est un cadeau. \textbf{Être efficient au sens espérance-variance n'empêche pas d'être battu dans tous les états.}
+
+\q{c} Soit $p_j$ et $R_j$ la probabilité de l'état $j$ et la rentabilité du marché dans cet état. Un titre qui paie 1~€ dans le seul état $j$ a pour espérance $p_j$ et pour covariance $p_j(R_j-\mu_M)$ :
+\[ \text{prix}_j=\frac{p_j\,\big[1-\theta\,(R_j-\mu_M)\big]}{1+R_f}. \]
+La formule du MEDAF est linéaire : le prix d'un flux est la somme de ses paiements multipliés par ces prix. Si tous sont strictement positifs, tout flux positif et non nul a un prix positif, donc aucun arbitrage. Si l'un d'eux est négatif ou nul, le titre correspondant est un arbitrage. Comme $\theta>0$, le plus petit crochet est celui de la plus forte rentabilité $R_{\max}$. La condition nécessaire et suffisante est donc
+\[ \rep{R_{\max}<\mu_M+\frac{\sigma_M^2}{\mu_M-R_f}} \]
+Ici, le seuil vaut $8+30=38\pc$, et $50>38$. \textbf{Avec deux états}, $R_h$ de probabilité $p$ et $R_b$, on a $R_h-\mu_M=(1-p)(R_h-R_b)$ et $\sigma_M^2=p(1-p)(R_h-R_b)^2$. La condition devient $\mu_M-R_f<p\,(R_h-R_b)$, c'est-à-dire $R_f>R_b$. Elle est toujours remplie, sinon le marché rapporterait au moins le taux sans risque dans tous les cas, ce qui serait déjà un arbitrage. \textbf{Le conflit demande au moins trois états.}
+
+\q{d} S'il place la part $w$ dans le marché, $W=1+R_f+w(R_M-R_f)$. L'optimum est $w=1$, donc $E\big[U'(W)(R_M-R_f)\big]=0$ avec $W=1+R_M$ et $U'(W)=1-2\alpha W$ :
+\[ \frac1{2\alpha}=\frac{E[(1+R_M)(R_M-R_f)]}{\mu_M-R_f}=\frac{(1+\mu_M)(\mu_M-R_f)+\sigma_M^2}{\mu_M-R_f}=1+\mu_M+\frac{\sigma_M^2}{\mu_M-R_f}=\mathbf{1{,}38}. \]
+C'est \textbf{exactement 1 plus le seuil de la question (c)}. Or $U$ n'est croissante que jusqu'à $W=\frac1{2\alpha}$. En cas d'emballement, il possède 1,50~€ : à ce niveau, un euro de plus \emph{diminue} son utilité, et il paierait pour s'en débarrasser. L'hypothèse qui cède est l'utilité quadratique, seule justification ici du critère espérance-variance : elle n'est pas croissante partout. Des investisseurs qui préfèrent toujours avoir plus ne peuvent pas soutenir ces prix.
+
+\verifier Les trois prix valent $\frac{0{,}32}{1{,}028}$, $\frac{0{,}70}{1{,}028}$ et $\frac{-0{,}02}{1{,}028}$. Leur somme est $\frac1{1{,}028}$, le prix d'un euro certain. Ils redonnent bien le prix du marché : $0{,}32\times0{,}9+0{,}70\times1{,}1-0{,}02\times1{,}5=1{,}028$.
+\erreur « Un prix négatif est impossible, j'ai dû me tromper. » Le calcul est juste ; ce sont les hypothèses qui sont incompatibles.
+\limite Cela ne montre pas que le MEDAF est faux pour les actions ordinaires. Cela montre qu'on ne peut pas l'étendre à \emph{tous} les titres imaginables quand le marché peut monter très haut.
+\transfert Dans la même économie, une obligation promet 100~€ et ne fait défaut (paiement nul) qu'en cas d'emballement. Quel est son spread selon le MEDAF ? \emph{Réponse : prix $\frac{100-(-2)}{1{,}028}=99{,}22$, taux promis 0,78\pc, spread $-2{,}02$ points. Une dette risquée plus chère que l'État : même faille, vue du côté du crédit.}
+\end{corrige}
+
+%================================================================== 6
+\begin{corrige}{Trois signatures}
+\avoir Il y a huit cas possibles et seulement sept prix connus : l'actif sans risque, trois titres simples, trois titres de couple. Le prix de T ne peut donc pas s'en déduire : il est seulement \emph{encadré}. Notons $X_i=1$ si la société $i$ survit, 0 sinon. Un titre simple paie $100X_i$, un titre de couple $100X_iX_j$, et T paie $100X_1X_2X_3$.
+
+\solution \q{a} Avec des investisseurs neutres et un taux nul, prix et espérance sont égaux : $\Pr(X_i=1)=0{,}90$ et $\Pr(X_iX_j=1)=0{,}83$. La variance d'un titre est $100^2\times0{,}9\times0{,}1=900$, la covariance de deux titres $100^2\,(0{,}83-0{,}81)=200$. Pour le fonds : $3\times900+6\times200=3900$, donc
+\[ \rep{\sigma=\sqrt{3900}=62{,}45\text{~€}}\qquad\text{(pour une valeur moyenne de 270~€).} \]
+Pour la moyenne de $N$ titres, la variance est $\frac{900}{N}+\frac{N-1}{N}\,200$. Elle descend vers la covariance, 200 : l'écart-type ne passe jamais sous $\sqrt{200}=\mathbf{14{,}14}$~€.
+
+\q{b} $0{,}9^3$ suppose des défauts indépendants. Or l'indépendance donnerait 81 pour un titre de couple, et le marché cote 83. L'erreur est d'utiliser une hypothèse que les prix contredisent déjà. Pour l'exploiter :
+\begin{center}\begin{tabular}{@{}lrrrrr@{}}\toprule
+ & acheter T & acheter le titre 1 & vendre (1,2) & vendre (1,3) & \textbf{total}\\ \midrule
+Aujourd'hui (€) & $-72{,}90$ & $-90$ & $+83$ & $+83$ & \textbf{+3,10}\\
+Dans un an & $100X_1X_2X_3$ & $100X_1$ & $-100X_1X_2$ & $-100X_1X_3$ & $\mathbf{100\,X_1(1-X_2)(1-X_3)\ge0}$\\ \bottomrule
+\end{tabular}\end{center}
+On encaisse 3,10~€ aujourd'hui, on ne doit jamais rien, et l'on reçoit même 100~€ si la société 1 survit seule.
+
+\q{c} Soit $v$ le prix de T. Les prix des huit titres « qui ne paient que dans un cas » s'en déduisent par duplication :
+\begin{center}\begin{tabular}{@{}lcccc@{}}\toprule
+Survivantes & les trois & exactement 1 et 2 & seulement 1 & aucune\\ \midrule
+Duplication & T & $(1,2)-\text{T}$ & titre 1${}-(1,2)-(1,3)+{}$T & 100 certains $-$ simples $+$ couples $-$ T\\
+Prix & $v$ & $83-v$ & $v-76$ & $79-v$\\ \bottomrule
+\end{tabular}\end{center}
+Il n'y a pas d'arbitrage si et seulement si ces prix sont tous strictement positifs, puisque les huit cas sont possibles. Le plus exigeant vers le bas est « seulement 1 », vers le haut « aucune » :
+\[ \rep{76<v<79} \]
+À 76 ou en dessous, on fait le montage de la question (b). À 79 ou au-dessus, on vend T et les trois titres simples, on achète les trois couples et on place 100~€ : le tout ne coûte rien ou rapporte, et paie 100~€ si les trois sociétés font défaut, 0 sinon. Entre les deux, aucun prix n'est plus « juste » qu'un autre.
+
+\q{d} Comparons deux mondes où les six prix sont les mêmes, donc aussi la moyenne (270) et la variance (3900) du fonds :
+\begin{center}\begin{tabular}{@{}lcccc@{}}\toprule
+Valeur du fonds (€) & 300 & 200 & 100 & 0\\ \midrule
+Monde où $v=76{,}50$ & 76,5\pc & 19,5\pc & 1,5\pc & \textbf{2,5\pc}\\
+Monde où $v=78{,}50$ & 78,5\pc & 13,5\pc & 7,5\pc & \textbf{0,5\pc}\\ \bottomrule
+\end{tabular}\end{center}
+Dans le premier, on perd tout cinq fois plus souvent que dans le second. La variance ne les distingue pas : elle ne contient que des covariances, donc des \emph{couples}. Elle ne dit rien des défauts simultanés à trois.\\
+Avec $N$ sociétés, il y a $2^N$ cas, donc $2^N$ prix à fixer. On connaît l'actif sans risque, $N$ titres simples et $\frac{N(N-1)}2$ couples. Il manque
+\[ \rep{2^N-1-N-\frac{N(N-1)}{2}} \]
+titres non redondants : un seul pour $N=3$ (T, par exemple), mais \textbf{968 pour $N=10$}. Les titres « tout un groupe survit » conviennent : en développant $\prod_{i\in S}X_i\prod_{i\notin S}(1-X_i)$, on obtient avec eux n'importe quel cas.
+
+\verifier Pour $v=76{,}50$ : $76{,}5+3\times6{,}5+3\times0{,}5+2{,}5=100$. Pour $v=78{,}50$ : $78{,}5+3\times4{,}5+3\times2{,}5+0{,}5=100$. L'indépendance avec des couples à 81 donnerait bien 72,9, mais l'intervalle serait alors ]72 ; 73[.
+\erreur Chercher \emph{le} prix de T par une corrélation moyenne. Une corrélation décrit un couple ; aucune ne décrit un trio.
+\transfert Quels prix sont possibles pour un titre qui paie 100~€ si \emph{au moins une} des trois sociétés survit ? \emph{Réponse : il paie simples $-$ couples $+$ T, soit $270-249+v=21+v$ : entre 97 et 100, bornes exclues.}
+\end{corrige}
+
+%================================================================== 7
+\begin{corrige}{Deux têtus}
+\avoir Le logarithme transforme un produit en somme : le prix sort du problème d'optimisation. Ensuite, il faut lire la nouvelle répartition des richesses comme une révision de Bayes, où la part de richesse joue le rôle de la probabilité a priori.
+
+\solution \q{a} Ada, de richesse $a$, place la fraction $w$ en B, au prix $\pi$, et le reste en M, au prix $\pi_M$. Elle finit l'année avec $\frac{wa}{\pi}$ si elle est bonne, $\frac{(1-w)a}{\pi_M}$ sinon. Elle maximise
+\[ p\ln\frac{wa}{\pi}+(1-p)\ln\frac{(1-w)a}{\pi_M}=p\ln w+(1-p)\ln(1-w)+\text{constante}. \]
+La dérivée $\frac pw-\frac{1-p}{1-w}$ s'annule en $w=p$, et la fonction est concave : \textbf{Ada place toujours la fraction $p$ en B, Boris la fraction $q$}, quels que soient les prix. L'offre de B est d'une unité, donc sa valeur, $\pi_0$, égale la somme placée en B :
+\[ \rep{\pi_0=a_0\,p+(1-a_0)\,q} \]
+De même, $\pi_M=a_0(1-p)+(1-a_0)(1-q)=1-\pi_0$. Un B et un M coûtent 1~€ et paient 1~€ à coup sûr : \textbf{le taux sans risque est nul}. Le prix est la moyenne des opinions, pondérée par les richesses.
+
+\q{b} Ada détient $\frac{a_0p}{\pi_0}$ titre B, qui paie 1~€. La richesse totale reste de 1~€. Donc
+\[ \rep{a_1=\frac{a_0\,p}{a_0\,p+(1-a_0)\,q}}\qquad\rep{\pi_1=a_1p+(1-a_1)q=\frac{a_0p^2+(1-a_0)q^2}{a_0p+(1-a_0)q}} \]
+L'observateur applique la règle de Bayes : la probabilité que « Ada a raison », sachant une bonne année, est $\frac{p\,a_0}{p\,a_0+q\,(1-a_0)}=a_1$. Il attend une deuxième bonne année avec la probabilité $a_1p+(1-a_1)q=\pi_1$. \textbf{Le prix fait exactement ce que ferait un agent rationnel qui apprend, alors qu'aucun investisseur n'apprend.} L'argent a changé de mains : c'est le marché, en redistribuant la richesse, qui a révisé.
+
+\q{c} $\pi_0=0{,}5\times0{,}8+0{,}5\times0{,}4=0{,}60$ : \textbf{le premier prix est exactement juste}. Ensuite, le rapport des richesses est multiplié chaque année par $\frac pq=2$ (bonne) ou par $\frac{1-p}{1-q}=\frac13$ (mauvaise). Après $n$ années dont $k$ bonnes :
+\[ \frac{a_n}{1-a_n}=\frac{a_0}{1-a_0}\;2^{\,k}\left(\frac13\right)^{n-k}. \]
+
+\begin{minipage}[c]{.55\linewidth}
+Avec 6 bonnes années sur 10, le facteur par décennie est $\frac{2^6}{3^4}=\frac{64}{81}<1$ : le rapport tend vers 0. Plus généralement, Ada ne gagne que si la proportion de bonnes années dépasse $\frac{\ln3}{\ln6}=61{,}3\pc$. \textbf{Boris finit par tout posséder, et le prix de B tend vers $q=0{,}40$.}
+
+Les deux se trompent pourtant de 20 points chacun. Et le marché, parti d'un prix juste, finit sur un prix faux. L'erreur d'Ada coûte plus cher : elle ne met que 20\pc{} de sa richesse sur un événement qui arrive quatre fois sur dix. À chaque mauvaise année, sa richesse relative est divisée par 3 ; une bonne année ne fait que la doubler.
+\end{minipage}\hfill
+\begin{minipage}[c]{.42\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=4.6cm,xmin=0,xmax=300,ymin=.35,ymax=.68,xlabel={années (60\,\% de bonnes, régulièrement réparties)},ylabel={prix de B},xtick={0,100,200,300},ytick={.4,.5,.6}]
+\addplot[bleu,very thick,domain=0:300,samples=60]{.4+.4/(1+(81/64)^(x/10))};
+\addplot[vert,thick,densely dashed]coordinates{(0,.6)(300,.6)};
+\node[font=\sffamily\scriptsize,vert,anchor=south east] at (axis cs:300,.6){proportion réelle};
+\node[font=\sffamily\scriptsize,bleu,anchor=south west] at (axis cs:95,.445){prix};
+\end{axis}\end{tikzpicture}
+\end{minipage}
+
+\tcbbreak
+\q{d} Notons $\varphi$ la proportion d'années bonnes à long terme. \textbf{Le prix finit par être juste si et seulement si l'un des deux a exactement raison} : $\varphi=p$ ou $\varphi=q$.
+
+\emph{C'est suffisant.} Supposons $\varphi=p$, la croyance d'Ada. La croissance annuelle moyenne de $\ln\frac{a_n}{1-a_n}$ tend vers
+\[ p\ln\frac pq+(1-p)\ln\frac{1-p}{1-q}=-\left[p\ln\frac qp+(1-p)\ln\frac{1-q}{1-p}\right]>-\ln\left[p\,\frac qp+(1-p)\,\frac{1-q}{1-p}\right]=-\ln1=0 . \]
+L'inégalité est stricte parce que le logarithme est strictement concave et que $p\ne q$. Donc $a_n$ tend vers 1 : Boris est ruiné et le prix tend vers $p=\varphi$. L'argument est le même si $\varphi=q$.
+
+\emph{C'est nécessaire.} Chaque année, $\ln\frac{a_n}{1-a_n}$ monte de $\ln\frac pq$ ou baisse de $\ln\frac{1-q}{1-p}$ : deux pas fixes et non nuls. Une suite qui bouge toujours d'au moins un pas fixe ne converge pas vers un nombre fini. Si le prix converge, la part d'Ada tend donc vers 1 ou vers 0, et le prix vers $p$ ou vers $q$. S'il finit juste, c'est que $\varphi$ vaut $p$ ou $q$.
+
+\textbf{Quand personne n'a exactement raison}, le marché n'élit pas la vérité. Il élit le moins perdant, celui dont la croyance $u$ donne la plus grande valeur à $\varphi\ln u+(1-\varphi)\ln(1-u)$, comme Boris en (c). À la proportion seuil (61,3\pc{} en (c)), les deux valeurs sont égales : on ne peut plus dire qui sera ruiné, ni même si quelqu'un le sera, mais le prix ne se fixe pas pour autant sur $\varphi$. L'argument du cours sur les arbitragistes ne sauve pas le prix : les prix de B et de M sont positifs et leur somme vaut 1, il n'y a aucun arbitrage à faire.
+
+\verifier Une bonne année puis une mauvaise : $a$ passe de $\frac12$ à $\frac23$ puis à $\frac{2/3\times0{,}2}{1-2/3}=0{,}4$. Dans l'autre ordre : $\frac12$, $\frac14$, puis $\frac{1/4\times0{,}8}{0{,}5}=0{,}4$. L'ordre ne compte pas, comme avec Bayes.
+\erreur « Ils se trompent autant l'un que l'autre, donc la richesse reste partagée et le prix reste juste. » L'écart de 20 points est symétrique ; le logarithme ne l'est pas.
+\limite Tout cela vaut à la limite. Sur dix ans, sept bonnes années (rapport $\frac{2^7}{3^3}=4{,}7$) suffisent à enrichir Ada : un historique court ne dit pas qui a raison.
+\transfert Une troisième investisseuse, Chloé, place chaque année en B la fraction de sa richesse égale au prix $\pi$ de B, et le reste en M. Que devient sa richesse ? \emph{Réponse : elle est constante. Elle détient autant de B que de M, donc un placement sans risque au taux 0. Elle suit le marché sans avoir d'opinion ; les autres se partagent le reste comme avant.}
+\end{corrige}
+
+%================================================================== 8
+\begin{corrige}{Deux horloges}
+\avoir À la date 1, l'une des deux horloges s'est arrêtée : $A_1$ est connu. Il ne reste qu'une incertitude, la hausse ou la baisse de B, et deux titres pour la couvrir : B et l'actif sans risque. X est donc duplicable pendant la deuxième année. Le point décisif vient ensuite : le coût de cette duplication est \emph{linéaire} en $A_1$ et $B_1$, donc on peut l'acheter dès la date 0.
+
+\solution \q{a} \textbf{Deuxième année.} D'après (H), si B monte, X paie $hB_1$ (car $hB_1\ge A_1$) ; si B baisse, X paie $A_1$ (car $bB_1\le A_1$). On cherche $m$ titres B et une somme $y$ placée sans risque qui donnent les mêmes flux :
+\[ m\,hB_1+(1+r)y=hB_1,\qquad m\,bB_1+(1+r)y=A_1\quad\Longrightarrow\quad m=\frac{hB_1-A_1}{(h-b)B_1}\in[0\,;1],\quad y=\frac{A_1-m\,bB_1}{1+r}. \]
+En posant $\omega=\dfrac{1+r-b}{h-b}$ (compris entre 0 et 1), le coût à la date 1 est
+\[ V_1=mB_1+y=\frac{A_1+mB_1(1+r-b)}{1+r}=\frac{(1-\omega)\,A_1+\omega\,h\,B_1}{1+r}. \]
+\textbf{Première année.} Les coefficients de $A_1$ et de $B_1$ sont connus dès aujourd'hui. Il suffit d'acheter à la date 0 $\frac{1-\omega}{1+r}$ action A et $\frac{\omega h}{1+r}$ action B, et d'attendre : à la date 1, cela vaut exactement $V_1$, quoi qu'il se soit passé. On vend alors tout et on achète la duplication de la deuxième année. Donc, en absence d'arbitrage :
+\[ \rep{P_X=\frac{(1-\omega)\,A_0+\omega\,h\,B_0}{1+r}} \]
+\textbf{Application.} $\omega=\frac{1{,}05-0{,}8}{0{,}5}=0{,}5$ et $P_X=\frac{50+65}{1{,}05}=\mathbf{109{,}52}$~€ : on achète 0,476 action A et 0,619 action B. À la date 1, on les vend, on achète $m=2{,}6-2\,A_1/B_1$ action B et on place $y=(2{,}6\,A_1-2{,}08\,B_1)/1{,}05$ (un emprunt si $y<0$).
+
+\q{b} \textbf{Rien de tout cela n'est utile.} La duplication fonctionne dans tous les cas, donc aucune probabilité n'y entre. Le portefeuille de la première année vaut $V_1$ quelle que soit l'évolution conjointe de A et de B : ni volatilité ni corrélation. Seuls comptent $A_0$, $B_0$, $r$, $h$, $b$ et la certitude (H). Ce que le vendeur croit savoir de l'avenir est déjà dans $A_0$ et $B_0$.
+
+\q{c} Si B monte, X paie $\min(hB_1\,;K)=K$. Si B baisse, il paie $\min(A_1\,;K)=A_1$. Même calcul, avec $K$ à la place de $hB_1$ : la valeur à la date 1 est $\frac{(1-\omega)A_1+\omega K}{1+r}$, linéaire en $A_1$ seul. À la date 0, on achète $\frac{1-\omega}{1+r}$ action A et on place $\frac{\omega K}{(1+r)^2}$ :
+\[ \rep{P=\frac{(1-\omega)\,A_0}{1+r}+\frac{\omega K}{(1+r)^2}}=\frac{50}{1{,}05}+\frac{60}{1{,}1025}=\mathbf{102{,}04}\text{~€}. \]
+\textbf{Ce que le client a remarqué : $B_0$ a disparu.} Le titre porte sur A et B, et son prix ne dépend plus du cours de B. Il a tort d'y voir une absurdité. Une fois plafonné, le titre n'utilise plus que le \emph{sens} du mouvement de B pendant la deuxième année, pour choisir entre deux montants, $K$ et $A_1$, qui ne dépendent pas de B. Le \emph{niveau} de B est indifférent, tant que les inégalités de l'énoncé tiennent. Mais B n'est pas inutile : à la date 1, il faut détenir $\frac{K-A_1}{(h-b)B_1}$ titre B pour se couvrir, et $h$ et $b$ restent dans $\omega$.
+
+\q{d} \textbf{Plancher.} Sans (H), on a toujours $\max(A_1\,;hB_1)\ge hB_1$ et $\max(A_1\,;bB_1)\ge A_1$. X paie donc au moins autant que la stratégie de la question (a), qui reste réalisable ($m$ peut sortir de $[0\,;1]$ : vente à découvert ou emprunt) et coûte $\frac{(1-\omega)A_0+\omega hB_0}{1+r}$. Si X coûtait moins, on l'achèterait en vendant cette stratégie. Dès que (H) peut être violée, X paie même strictement plus dans certains cas : son prix est alors \textbf{strictement supérieur} à 109,52~€.\\
+\textbf{Plafond.} Le maximum de deux nombres positifs est inférieur à leur somme : X paie moins que $A_1+B_2$. Pour obtenir $A_1+B_2$ à la date 2, on achète une action B et $\frac1{1+r}$ action A, vendue à la date 1 et replacée au taux $r$. Donc
+\[ \rep{\frac{(1-\omega)A_0+\omega hB_0}{1+r}\;\le\;P_X\;\le\;\frac{A_0}{1+r}+B_0}\qquad\text{soit }109{,}52\le P_X\le195{,}24 . \]
+\textbf{C'est le plus petit plafond.} Prenons, à la date 1, deux états où un euro coûte aujourd'hui $\frac1{2(1+r)}$ chacun (leur somme fait bien $\frac1{1+r}$). Pour un petit nombre $\varepsilon>0$, posons $(A_1\,;B_1)=\big(2(1+r)A_0-\varepsilon\,;\varepsilon\big)$ dans l'un et $\big(\varepsilon\,;2(1+r)B_0-\varepsilon\big)$ dans l'autre : les prix d'aujourd'hui sont bien $A_0$ et $B_0$. Quand $\varepsilon$ tend vers 0, X vaut $\frac{A_1}{1+r}$ dans le premier état, $B_1$ dans le second, et son prix tend vers $\frac{A_0}{1+r}+B_0$. Avec $\varepsilon=1$, il vaut déjà 194,31~€. Aucun plafond plus bas ne tient donc dans tous les cas.
+
+\textbf{La corrélation peut changer le prix.} Mêmes états, à $\frac{1}{2{,}1}$ chacun. Chaque action vaut 125 ou 85 ; son prix est $\frac{125+85}{2{,}1}=100$ dans les deux mondes suivants.
+\begin{center}\begin{tabular}{@{}lcccc@{}}\toprule
+ & $(A_1\,;B_1)$ & Ce que paie X & Valeur de X à la date 1 & \textbf{Prix aujourd'hui}\\ \midrule
+Mêmes sens & $(125\,;125)$ & 162,50 ou 125 & 136,90 & \\
+ & $(85\,;85)$ & 110,50 ou 85 & 93,10 & $\frac{136{,}90+93{,}10}{2{,}1}=\mathbf{109{,}52}$\\[2pt]
+Sens opposés & $(125\,;85)$ & 125 toujours ($hB_1=110{,}50$) & $\frac{125}{1{,}05}=119{,}05$ & \\
+ & $(85\,;125)$ & $B_2$ toujours ($bB_1=100$) & 125 & $\frac{119{,}05+125}{2{,}1}=\mathbf{116{,}21}$\\ \bottomrule
+\end{tabular}\end{center}
+Mêmes cours aujourd'hui, mêmes valeurs possibles pour chaque action, mais 6,69~€ d'écart.\\
+\textbf{La volatilité de A aussi.} Supposons que $B_1$ vaille 105 à coup sûr. Si $A_1$ vaut 105 à coup sûr, X coûte 109,52~€. Si $A_1$ vaut 160 ou 50, X coûte $\frac1{2{,}1}\big(\frac{160}{1{,}05}+105\big)=122{,}56$~€.\\
+\textbf{La probabilité de hausse de B, elle, reste inutile.} À la date 1, il n'y a toujours que deux paiements possibles, $\max(A_1\,;hB_1)$ et $\max(A_1\,;bB_1)$, et on les duplique avec B et l'actif sans risque. Hors de (H), le vendeur avait donc raison sur deux données et tort sur une.
+
+\verifier \textbf{Cas limites.} Si $A_0=hB_0$, la formule (a) donne $\frac{hB_0}{1+r}=\frac{A_0}{1+r}$ : X vaut A, bloqué à la date 1. Si $A_0=bB_0$, elle donne $\frac{[(1-\omega)b+\omega h]B_0}{1+r}=B_0$. \textbf{Plafond $K$ :} la différence des deux prix, $109{,}52-102{,}04=7{,}48$, est bien la valeur de $hB_1-K$ reçu si B monte : $\frac{\omega}{1+r}\big(hB_0-\frac{K}{1+r}\big)$.
+\erreur Diviser les deux cours par le même facteur d'actualisation. Obtenir $B_2$ à la date 2 coûte $B_0$ aujourd'hui, sans rien actualiser : il suffit de garder l'action. Obtenir $A_1$ à la date 2 coûte $\frac{A_0}{1+r}$, car la valeur de A est « gelée » pendant un an.
+\limite Avec trois évolutions possibles de B pendant la deuxième année, la duplication à la date 1 échoue, et le prix n'est plus unique même sous (H).
+\transfert Un titre paie $A_1$ à la date 2 si B monte pendant la deuxième année, et 0 sinon. Quel est son prix, sans aucune hypothèse sur la première année ? \emph{Réponse : à la date 1, payer $A_1$ en cas de hausse coûte $\frac{\omega A_1}{1+r}$. On achète donc $\frac{\omega}{1+r}$ action A à la date 0 : prix $\frac{\omega A_0}{1+r}=47{,}62$~€. Le produit de deux aléas de dates différentes se duplique, sans connaître leur lien.}
+\end{corrige}
+\end{document}

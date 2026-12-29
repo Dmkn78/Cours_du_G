@@ -1,0 +1,32 @@
+% exos.sty : livrets « Exercices inédits » (énoncés d'un côté, correction de l'autre). S'ajoute à fiche.sty.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{exos}[2026/12/29 Livrets d'exercices inédits]
+\RequirePackage{fiche}
+% \livret{E ou C}{titre}{sous-titre}{matière}
+\newcommand{\livret}[4]{\fiche{#1}{#2}{#3}{#4}%
+  \hypersetup{pdftitle={#2 - #4}}%
+  \fancyhead[L]{\sffamily\footnotesize\color{gris}#2}}
+% Énoncé : \begin{exo}{titre qui ne révèle pas la méthode}{durée conseillée} ... \end{exo}
+\newcounter{exo}
+\newtcolorbox{exo}[3][]{base,breakable,lines before break=6,colback=white,borderline west={2.6pt}{0pt}{bleu},
+  top=1mm,bottom=1mm,before skip=9pt,after skip=9pt,
+  before upper={\refstepcounter{exo}{\sffamily\bfseries\large\textcolor{bleu}{Exercice \theexo}\hspace{.6em}#2}\hfill{\sffamily\footnotesize\color{gris}#3}\par\vspace{3pt}},#1}
+% Questions d'un exercice : \begin{questions} \item ... \end{questions}
+\newlist{questions}{enumerate}{1}
+\setlist[questions]{label=\textcolor{bleu}{\sffamily\bfseries(\alph*)},leftmargin=2em,itemsep=2pt,topsep=3pt}
+% Correction : \begin{corrige}{titre identique à l'énoncé} ... \end{corrige}
+\newcounter{corrige}
+\newtcolorbox{corrige}[2][]{base,breakable,lines before break=6,colback=ocre!4,borderline west={2.6pt}{0pt}{ocre},
+  top=1mm,bottom=1.4mm,before skip=9pt,after skip=9pt,
+  before upper={\refstepcounter{corrige}{\sffamily\bfseries\large\textcolor{ocre}{Exercice \thecorrige}\hspace{.6em}#2}\par\vspace{2pt}{\color{ocre!60}\hrule height .4pt}\vspace{4pt}},#1}
+% Étiquettes de la correction
+\newcommand{\cletape}[2]{\par\smallskip\etiquette{#1}{#2}}
+\newcommand{\avoir}{\cletape{bleu}{CE QU'IL FALLAIT VOIR}}
+\newcommand{\solution}{\cletape{ocre}{SOLUTION}}
+\newcommand{\verifier}{\cletape{vert}{CONTRÔLE}}
+\newcommand{\erreur}{\cletape{rouge}{ERREUR TENTANTE}}
+\newcommand{\limite}{\cletape{gris}{CE QU'ON NE PEUT PAS CONCLURE}}
+\newcommand{\transfert}{\cletape{bleu}{POUR VÉRIFIER QUE C'EST ACQUIS}}
+% Indices : \begin{indices} \indice{1}{question de diagnostic}{indice ciblé} \end{indices}
+\newenvironment{indices}{\par\begin{description}[style=nextline,leftmargin=0pt,itemsep=5pt]}{\end{description}}
+\newcommand{\indice}[3]{\item[\sffamily\textcolor{bleu}{Exercice #1}]\etiquette{gris}{QUESTION À SE POSER}#2\par\etiquette{gris}{INDICE}#3}

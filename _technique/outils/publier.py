@@ -9,4 +9,5 @@ for ligne in (T/"plan_des_fiches.tsv").read_text(encoding="utf-8").splitlines():
     source, _, nom, dossiers = ligne.split("\t")
     if sys.argv[1:] and source[:2] not in sys.argv[1:]: continue
     for d in dossiers.split("|"):
+        (R/d).mkdir(parents=True, exist_ok=True)
         shutil.copy2(T/"build"/f"{source}.pdf", R/d/nom); print(d + nom)

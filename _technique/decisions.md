@@ -21,6 +21,7 @@
 | D17 | Les numéros de fiches sont conservés | Les fiches se renvoient les unes aux autres par leur numéro, et des exemplaires circulent déjà. |
 | D18 | Les fiches 01 à 05 et 18 sont copiées dans deux dossiers | Elles servent à deux matières ; `publier.py` tient les copies à jour depuis une source unique. |
 | D19 | Fiche 19 : prédictions d'examen de Mathématiques financières, présentées comme des hypothèses | Demande explicite. Un seul sujet connu dans la matière : les probabilités sont des jugements. L'analyse détaillée reste en local (`verifications/predictions/`). |
+| D20 | Exercices inédits : un livret d'énoncés et un livret de correction par matière | Demande explicite. Énoncés sans indice ; indices en page 1 de la correction. Chaque livret a été conçu par un agent, résolu à l'aveugle par un autre, puis corrigé. La nouveauté est jugée par rapport aux documents disponibles seulement. |
 
 ## Découpage des fiches
 
@@ -46,5 +47,8 @@
 | 17 | Analyse financière d'entreprise | Analyse financière | S11 |
 | 18 | Méthode d'analyse financière (obligataire et entreprise) | Transversal | S04, S06, S11 |
 | 19 | Prédictions d'examen et sujet blanc | Maths fi | S05 à S10 |
+| 20, 21 | Exercices inédits : énoncés, correction | MF1 | S01 à S04 |
+| 22, 23 | Exercices inédits : énoncés, correction | Maths fi | S05 à S10 |
+| 24, 25 | Exercices inédits : énoncés, correction | Analyse financière | S11 |
 
 Ordre retenu : le bloc obligataire (01 à 07) d'abord, car c'est la priorité de la mission.

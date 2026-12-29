@@ -13,6 +13,7 @@
 | 6. Finalisation | Fait | README, décisions et reprise à jour |
 | 7. Rangement par matière | Fait | 11 cours d'origine et 25 copies de fiches, identiques aux originaux (empreintes comparées) |
 | 8. Prédictions d'examen, maths financières | Fait | fiche 19, 7 pages ; audit : aucun calcul faux, 5 constats importants et 18 mineurs traités ; analyse détaillée en local |
+| 9. Exercices inédits | Fait | 24 exercices, 3 matières, 6 livrets (41 pages) ; chaque lot conçu par un agent, résolu à l'aveugle par un autre, audité, corrigé ; aucun exercice rejeté |
 
 ## Limites connues
 

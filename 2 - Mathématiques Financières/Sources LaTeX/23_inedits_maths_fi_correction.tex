@@ -1,0 +1,315 @@
+\documentclass[10pt]{article}
+\usepackage{exos}
+% \coupure : autorise un saut de page a l'interieur d'un bloc
+\newcommand{\coupure}{\par\vskip 0pt plus 5\baselineskip\penalty-100\vskip 0pt plus -5\baselineskip}
+\newcommand{\qu}[1]{\par\addvspace{4pt}\textcolor{ocre}{\sffamily\bfseries(#1)}\ }
+\newcommand{\qui}[1]{\textcolor{ocre}{\sffamily\bfseries(#1)}\ }
+\newcommand{\res}[1]{\boxed{\;#1\;}}
+\lineskiplimit=1.5pt \lineskip=2.5pt
+\begin{document}
+\livret{C}{Exercices inédits : correction}{Des indices d'abord, puis les dix solutions détaillées et contrôlées}{Mathématiques financières}
+
+\partie{INDICES · à lire seulement si vous êtes bloqué}
+\begin{indices}
+\indice{1}{À quelle date unique pouvez-vous comparer tout ce qui est entré et tout ce qui est sorti ?}{Choisissez la date $n$. Regardez ensuite si $i$ et $g$ interviennent vraiment séparément.}
+\indice{2}{Que faut-il savoir du titre pour connaître la richesse à la date $m$ ?}{Écrivez cette richesse avec le prix juste après le saut. Combien reste-t-il d'inconnues ?}
+\indice{3}{Que vaut la somme finale si l'on coupe l'horizon en deux durées $t$ et $T-t$ ?}{Un produit de deux facteurs dont la somme est fixe. Pour un nombre quelconque de coupures, comparez $1+x$ et $e^x$.}
+\indice{4}{Un point de rendement gagné pendant un an vaut-il un point gagné pendant cinq ans ?}{Testez le signe de la VAN à 4\pc{} et à 5\pc. Pour les poids, remplacez chaque valeur par sa tangente en son propre TRI.}
+\indice{5}{À quelle date chacun des deux emprunteurs change-t-il de taux ?}{Prenez deux dettes de part et d'autre de $H$, à un centime près. Comparez les intérêts de l'année suivante, puis suivez l'écart jusqu'à la date $N$.}
+\indice{6}{Que gagne-t-on, et que perd-on, à attendre une année de plus ?}{Comparez la croissance du prix de l'année à venir à deux taux différents selon le critère. Pour (d), partez de $S_t\le I(1+r)^t$, où $r$ est le TRI le plus élevé.}
+\indice{7}{Quel prêt, de même échéancier, est neutre à coup sûr ?}{Celui dont le taux suit chaque année le marché. Écrivez son annuité $(1+f_k)K_{k-1}-K_k$, actualisez-la, puis comparez avec le prêt à taux fixe.}
+\indice{8}{Quelles valeurs de \texttt{y} la boucle laisse-t-elle inchangées ?}{Écrivez l'équation $\text{sortie}=\text{entrée}$. Pour la vitesse, dérivez le logarithme de $V$.}
+\indice{9}{Au moment du saut, à quelle date sont disponibles les flux déjà reçus ?}{La richesse a deux morceaux : une somme déjà en caisse en $s$, et des flux à venir. Dérivez les deux.}
+\indice{10}{Quelle forme a $V$ autour de $i^*$, et quelle forme a la valeur d'un portefeuille à flux fixes ?}{Pour (c), divisez tout par $(1+i)^{t_2-t_1}$ et prenez $u=(1+i)^{-(t_2-t_1)}$ comme variable : une droite doit passer au-dessus d'une ligne brisée.}
+\end{indices}
+
+\clearpage
+\partie{CORRECTION}
+
+%------------------------------------------------------------------ 1
+\begin{corrige}{Autant que j'ai versé}
+\avoir Tous les mouvements se comparent à une même date. La date $n$, celle du dernier versement, sépare exactement les versements des retraits. Le principe d'équivalence dit alors : valeur acquise des versements $=$ valeur actuelle des retraits.
+\solution\qui{a} Soit $m$ le premier versement et $x=\dfrac{1+i}{1+g}$ ; on a $x>1$. Le versement de l'année $k$ vaut $m(1+g)^{k-1}$. À la date $n$, il est devenu $m(1+g)^{k-1}(1+i)^{n-k}=m(1+g)^{n-1}x^{\,n-k}$. Le retrait de l'année $n+k$ vaut $m(1+g)^{n+k-1}$ ; ramené à la date $n$, il vaut $m(1+g)^{n-1}x^{-k}$. Le facteur commun disparaît :
+\[ \sum_{k=1}^{n}x^{\,n-k}=\sum_{k=1}^{N}x^{-k}\iff\frac{x^n-1}{x-1}=\frac{1-x^{-N}}{x-1}\iff\res{x^{\,n}+x^{-N}=2}\qquad x=\frac{1+i}{1+g} \]
+\qu{b} Pour deux nombres positifs, la moyenne arithmétique dépasse la moyenne géométrique : $2=x^n+x^{-N}\ge2\sqrt{x^{n}x^{-N}}=2x^{(n-N)/2}$. Donc $x^{(n-N)/2}\le1$ et, comme $x>1$, $n\le N$. L'égalité demanderait $x^n=x^{-N}=1$, impossible. \textbf{Donc $N>n$.}\\
+Un nombre fini de retraits exige $x^{-N}=2-x^n>0$. Quand $x^n$ approche 2, $N$ tend vers l'infini. Dès que $x^n\ge2$, le compte ne se vide jamais : \textbf{retraits sans fin si $n\ge\dfrac{\ln2}{\ln x}$}, c'est-à-dire si l'on a versé pendant le temps qu'il faut pour doubler un capital au taux $x-1$.
+\qu{c} On pose $N=2n$ et $z=x^n$ : $z+z^{-2}=2$, soit $z^3-2z^2+1=0$, qui se factorise en $(z-1)(z^2-z-1)=0$. Comme $z>1$ :
+\[ \res{\left(\frac{1+i}{1+g}\right)^{n}=\frac{1+\sqrt5}{2}\approx1{,}618}\qquad\text{: le nombre d'or.} \]
+Pour retirer \emph{au moins} deux fois plus longtemps, il faut $z^{-2}\ge x^{-N}=2-z$, soit $(z-1)(z^2-z-1)\ge0$ : la condition devient $z\ge1{,}618$.
+\qu{d} $x=\frac{1{,}05}{1{,}02}=1{,}029412$. Sans fin : $\frac{\ln2}{\ln x}=23{,}91$, donc \textbf{24 ans}. Deux fois plus longtemps : $\frac{\ln1{,}618}{\ln x}=16{,}60$, donc \textbf{17 ans}.
+\verifier Avec $n=17$, la relation donne $N=34{,}95$ : 34 retraits complets sont possibles. Avec $n=16$, $N=30{,}77<32$. Cas limite $g=i$ : $x=1$, la relation devient $2=2$ et n'apprend rien ; on revient aux deux sommes, qui donnent $n=N$. C'est logique : sans avantage du taux sur la croissance, on retire exactement ce que l'on a versé.
+\erreur Compter le premier retrait à la date $n$, en même temps que le dernier versement : pour $g=0$, on trouve $x^{n}+x^{1-N}=1+x$, et la symétrie disparaît. Autre faute : remplacer $x-1$ par $i-g$.
+\limite Le résultat ne dépend pas du montant versé : il ne dit donc pas si ce montant suffit pour vivre. Il suppose aussi un taux constant pendant des décennies.
+\transfert Avec $g=0$, le taux est $i_1$ pendant les versements et $i_2$ ensuite. Quand les retraits sont-ils sans fin ? \emph{Réponse :} il faut $\frac{(1+i_1)^n-1}{i_1}\ge\frac1{i_2}$, soit $(1+i_1)^n\ge1+\frac{i_1}{i_2}$. Avec 4\pc{} puis 2\pc, le seuil est 28,01 : il faut donc 29 ans.
+\end{corrige}
+
+%------------------------------------------------------------------ 2
+\begin{corrige}{Deux porteurs, un même titre}
+\avoir On n'a pas besoin de connaître le titre. Toute la richesse à la date $m$ se déduit du prix $P'$ juste après le saut. Il reste deux inconnues, $i$ et $\frac{P'}{P}$, pour deux observations.
+\solution Soit $C_1,\dots,C_n$ les flux, remboursement compris. À la date $m$, chaque flux reçu avant est capitalisé au taux $i$ et chaque flux à venir est actualisé au taux $i$. La richesse vaut donc $\sum_kC_k(1+i)^{m-k}=(1+i)^mP'$, avec $P'=\sum_kC_k(1+i)^{-k}$. En posant $q=\frac{P'}{P}$ et en notant $r_m$ le rendement effectif :
+\[ (1+r_m)^m=q\,(1+i)^m. \]
+\coupure
+\qu{a} On divise l'égalité pour $m=7$ par l'égalité pour $m=3$ : $q$ disparaît, et l'on trouve $i$. L'égalité pour $m=3$ donne ensuite $q$. \textbf{Le prix a baissé d'environ 14,7\pc{} le jour du saut :}
+\[ (1+i)^4=\frac{1{,}0362^7}{1{,}0052^3}=\frac{1{,}28264}{1{,}01568}=1{,}26284\quad\Longrightarrow\quad \res{i\approx6{,}0\pc}\qquad q=\frac{1{,}01568}{1{,}0601^3}\approx0{,}853 \]
+\qu{b} En général, $1+r_m=(1+i)\,q^{1/m}$. Pour $m=5$ : $\boldsymbol{r_5\approx2{,}68}$\pc. Quand $m$ grandit, $r_m$ se rapproche de $i$ : la perte initiale se dilue.
+\qu{c} $r_m\ge4\pc\iff q\left(\frac{1+i}{1{,}04}\right)^m\ge1\iff m\ge m^*=\dfrac{-\ln q}{\ln\frac{1+i}{1{,}04}}\approx8{,}3$. Il faut donc attendre \textbf{le 9\textsuperscript{e} coupon}.\\
+Soit $n$ l'échéance et $\rho=\frac{1{,}04}{1+i}<1$. Le flux de la date $k$ est multiplié, en valeur, par $\rho^k$. Tous les flux sont positifs et $k\le n$, donc $\rho^k\ge\rho^n$ et $q\ge\rho^n$. Or $q=\rho^{m^*}$ : par conséquent $n\ge m^*\approx8{,}3$. \textbf{Non, l'échéance ne peut pas être de 8 ans : elle est d'au moins 9 ans.} Un titre plus court n'aurait pas pu perdre autant.
+\qu{d} Les deux premières observations prévoient $r_8\approx3{,}92$\pc, loin de 4,50\pc. \textbf{Les trois rendements et les hypothèses ne peuvent pas être vrais ensemble.} On ne peut pas dire laquelle des affirmations est fausse : le taux a pu bouger de nouveau, des coupons ont pu être placés ailleurs, ou l'un des trois chiffres peut être inexact.
+\verifier Effet des arrondis, chaque rendement étant connu à $\pm0{,}005$ point : $i$ reste entre 5,99 et 6,02\pc, $m^*$ entre 8,31 et 8,37, $r_8$ entre 3,91 et 3,92\pc. Aucune conclusion ne change. Le titre qui a servi à fabriquer l'énoncé, coupon 4\pc{} sur 10 ans, donne bien 0,52\pc, 2,68\pc, 3,62\pc{} et 3,91\pc.
+\erreur Placer $r_5$ au milieu, à $\frac{0{,}52+3{,}62}{2}=2{,}07$\pc. Ce n'est pas $r_m$ qui varie en ligne droite : c'est $\ln(1+r_m)$, en fonction de $\frac1m$.
+\limite Avec deux inconnues, deux observations s'ajustent toujours : elles ne prouvent pas que le modèle est juste. C'est la troisième qui le met à l'épreuve. Et ni le coupon, ni l'échéance exacte, ni $P$ ne sont identifiables ici.
+\transfert Les taux zéro-coupon à 3 et 7 ans sont 0,52\pc{} et 3,62\pc. Quel est le taux à terme annuel entre 3 et 7 ans ? \emph{Réponse :} 6,0\pc, par le même calcul. Un rendement effectif et un taux au comptant sont tous deux des taux moyens ; le quotient de deux valeurs acquises isole le taux de l'intervalle.
+\end{corrige}
+
+%------------------------------------------------------------------ 3
+\begin{corrige}{Le compte que l'on peut fermer}
+\avoir À l'intérieur d'un même compte, les intérêts ne rapportent rien. Fermer, c'est transformer les intérêts en capital. La somme finale est donc un \emph{produit} de facteurs dont les durées ont une somme fixée, $T$.
+\solution\qui{a} Fermeture à la date $t$ : $(1+st)\big(1+s(T-t)\big)=1+sT+s^2\,t(T-t)$. Le produit $t(T-t)$ est maximal en $t=\frac T2$, où il vaut $\frac{T^2}{4}$ :
+\[ \res{\text{fermer à la date }\frac T2}\qquad\qquad\res{\text{gain par euro}=\frac{s^2T^2}{4}} \]
+Application : $1{,}2^2=1{,}44$ au lieu de $1{,}40$, soit \textbf{0,04~€}, avec une fermeture à 2,5 ans.
+\qu{b} Les frais multiplient la somme par $(1-\varphi)$, quelle que soit $t$ : le milieu reste le meilleur choix. On ne ferme pas si $(1-\varphi)\left(1+\frac{sT}2\right)^2\le1+sT$, c'est-à-dire
+\[ \varphi\ge1-\frac{1+sT}{\left(1+\frac{sT}{2}\right)^2}=\frac{\left(\frac{sT}{2}\right)^2}{\left(1+\frac{sT}{2}\right)^2}\qquad\text{soit}\qquad\res{\varphi^*=\left(\frac{sT}{2+sT}\right)^2} \]
+Application : $\left(\frac{0{,}4}{2{,}4}\right)^2=\mathbf{2{,}78}$\pc. \emph{Lecture :} $\frac{x}{1+x}$, avec $x=\frac{sT}2$, est l'intérêt précompté équivalent à l'intérêt postcompté $x$ d'une demi-période. Le frais maximal acceptable est son carré.
+\qu{c} Soit $t_1,\dots,t_m$ les durées successives, de somme $T$. Pour $x>0$, $1+x<e^x$. Donc
+\[ \prod_{k=1}^{m}(1+st_k)<\prod_{k=1}^{m}e^{st_k}=\res{e^{sT}} \]
+Avec $m$ durées égales, on obtient $\left(1+\frac{sT}{m}\right)^m$, qui tend vers $e^{sT}$ : c'est la limite démontrée dans le cours. \textbf{La borne n'est jamais atteinte, mais on s'en approche autant qu'on veut.} Application : $e^{0{,}4}=\mathbf{1{,}4918}$.
+\coupure
+\qu{d} Chaque prêt doit fournir la somme due sur le précédent. La dette est donc divisée par $1-\frac{sT}m$ à chaque étape. À la date $T$, à condition que $m>sT$ :
+\[ \res{\text{somme due}=\left(1-\frac{sT}{m}\right)^{-m}}\qquad\qquad\frac{\text{somme due}}{\text{somme de l'épargnant}}=\frac{\left(1-\frac{sT}{m}\right)^{-m}}{\left(1+\frac{sT}{m}\right)^{m}}=\left(1-\frac{s^2T^2}{m^2}\right)^{-m}\longrightarrow1\qquad(m\to\infty). \]
+Les deux sommes ont la même limite $e^{sT}$ : l'épargnant l'approche par le bas, l'emprunteur par le haut, car $-\ln(1-x)>x$. Le renouvellement avantage l'un \emph{et} l'autre. \emph{Lecture :} l'écart entre précompté et postcompté ne vient que de la durée de chaque contrat.\\
+Si $sT\ge1$, avec un seul prêt, l'emprunteur reçoit $D(1-sT)\le0$ : \textbf{le prêt est impossible}. Il faut découper en contrats de durée inférieure à $\frac1s$, ici 12,5 ans.
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$sT=0{,}4$, nombre de périodes $m$ & 1 & 2 & 5 & 12 & limite\\ \midrule
+Épargnant : somme reçue & 1,4000 & 1,4400 & 1,4693 & 1,4821 & 1,4918\\
+Emprunteur : somme due & 1,6667 & 1,5625 & 1,5173 & 1,5020 & 1,4918\\ \bottomrule
+\end{tabular}\end{center}
+\erreur Croire qu'il faut fermer le plus tôt ou le plus souvent possible, même avec des frais. Avec $\varphi=1$\pc, le meilleur choix est de fermer 2 fois (1,4267) ; avec 3 fermetures, on retombe à 1,4206.
+\limite Rien n'indique qu'une banque réelle offrirait ces conditions sans frais ni délai : ce calcul explique pourquoi elle les limite.
+\transfert Un placement à intérêts \emph{précomptés} : on verse $1-st$, on reçoit 1 après la durée $t$. Faut-il le couper en deux ? \emph{Réponse :} non. On obtient $\frac{1}{(1-st)(1-s(T-t))}$ par euro ; le dénominateur est maximal au milieu, donc couper réduit la somme finale. Le geste est le même, la conclusion est opposée.
+\end{corrige}
+
+%------------------------------------------------------------------ 4
+\begin{corrige}{Deux gérants, deux poches}
+\avoir Un TRI est un taux \emph{par an}. Celui de l'ensemble doit tenir compte de la durée pendant laquelle chaque placement travaille, et pas seulement de son montant.
+\solution\qui{a} Les flux futurs sont positifs : la VAN décroît quand le taux augmente. Son signe à un taux donné situe donc le TRI.
+\begin{itemize}
+\item A reçoit 107 dans 1 an et $100\times1{,}03^5=115{,}93$ dans 5 ans. À 4\pc, cela vaut $102{,}88+95{,}28=198{,}17<200$ : la VAN est négative, donc \textbf{TRI de A $<4$\pc}.
+\item B reçoit 102 dans 1 an et $100\times1{,}06^5=133{,}82$ dans 5 ans. À 5\pc, cela vaut $97{,}14+104{,}85=202{,}00>200$, donc \textbf{TRI de B $>5$\pc}.
+\end{itemize}
+\qu{b} Soit $g_j(r)$ la valeur, au taux $r$, des flux que rapporte \emph{un euro} du placement $j$. Cette fonction décroît strictement et $g_j(r_j)=1$. Le TRI $r$ de l'ensemble vérifie $I_1g_1(r)+I_2g_2(r)=I_1+I_2$. En $r_1$, le membre de gauche vaut $I_1+I_2g_2(r_1)>I_1+I_2$, car $r_1<r_2$ ; en $r_2$, il est plus petit que $I_1+I_2$. \textbf{Donc $r_1<r<r_2$.}\\
+Si les taux sont proches, on remplace chaque valeur par sa tangente : $g_j(r)\approx1-S_j(r-r_j)$, où $S_j$ est la sensibilité. L'équation devient $I_1S_1(r-r_1)+I_2S_2(r-r_2)\approx0$. Les poids sont donc proportionnels à $I_jS_j$. Comme $S_j=\frac{D_j}{1+r_j}$ et que les taux sont voisins, on peut remplacer $S_j$ par la duration $D_j$ :
+\[ \res{r\approx\frac{I_1D_1\,r_1+I_2D_2\,r_2}{I_1D_1+I_2D_2}}\qquad\text{chaque poids est proportionnel au montant multiplié par la duration.} \]
+Un versement unique a pour duration son échéance. A : $\frac{5\times3+1\times7}{6}=\mathbf{3{,}67}$\pc{} (valeur exacte 3,67\pc). B : $\frac{1\times2+5\times6}{6}=\mathbf{5{,}33}$\pc{} (valeur exacte 5,34\pc). A met cinq sixièmes du poids sur son mauvais taux ; B, sur son bon taux.
+\qu{c} \emph{Mêmes montants seulement :} non, le tableau de l'énoncé est un contre-exemple. \emph{Mêmes échéances seulement :} non. Poche 1 à 1 an, poche 2 à 5 ans pour les deux ; A place 1000 à 3\pc{} et 100 à 7\pc{} ; B place 100 à 2\pc{} et 1000 à 6\pc. À 5\pc, les 1100 investis valent 1090,8 pour A et 1145,7 pour B : $\text{TRI}_A<5\pc<\text{TRI}_B$. \emph{Les deux :} oui. Dans chaque poche, à la même date et pour la même mise, A reçoit plus que B. À tout taux, sa VAN est donc plus élevée. Au TRI de B, la VAN de A est positive : $\text{TRI}_A>\text{TRI}_B$.
+\qu{d} Les mises sont égales, il suffit de comparer les flux :
+\[ \mathit{VAN}_A-\mathit{VAN}_B=\frac{107-102}{1+i}-\frac{133{,}82-115{,}93}{(1+i)^5}>0\iff(1+i)^4>\frac{17{,}90}{5}=3{,}579\iff\res{i>37{,}5\pc} \]
+À tout taux raisonnable, \textbf{B crée plus de valeur}. La comparaison poche par poche est trompeuse : elle oppose un placement de 5 ans à un placement de 1 an. À 5\pc, la VAN de B est même la plus élevée dans \emph{chaque} poche.
+\erreur Pondérer par les montants : 5\pc{} pour A, 4\pc{} pour B, soit l'ordre inverse du vrai.
+\limite On ne peut pas dire que B est un meilleur gérant. Il a pris des échéances longues au bon endroit ; cela peut venir du mandat reçu, et A récupère une partie de ses fonds plus tôt.
+\transfert On place 100 à 2\pc{} pendant 1 an et 100 à 6\pc{} pendant $n$ ans, en un seul remboursement chacun. Peut-on obtenir un TRI d'ensemble supérieur à 5,9\pc{} ? \emph{Réponse :} oui, avec $n$ assez grand, car le poids du second placement est voisin de $\frac{n}{n+1}$. Il faut $n\ge39$ : le TRI exact est alors 5,902\pc.
+\end{corrige}
+
+%------------------------------------------------------------------ 5
+\begin{corrige}{Le contrat à deux taux}
+\avoir La date de changement de taux dépend de l'annuité, mais elle est entière : elle saute d'un an quand l'annuité varie d'un rien. La dette future est donc \emph{discontinue} en $A$. Il faut comparer les deux côtés du saut.
+\solution\qui{a} Tant que le taux est $i$, la dette après $k$ annuités est $K_k=C(1+i)^k-A\frac{(1+i)^k-1}{i}=\frac Ai-\left(\frac Ai-C\right)(1+i)^k$. Comme $A>jC>iC$, elle décroît. Et comme $A\le H$, le prêt n'est pas soldé quand elle passe sous $H$ : si $K_{k-1}>H$, alors $K_k>H(1+i)-A>0$. $K_k\le H\iff(1+i)^k\ge\frac{A-iH}{A-iC}$. Le taux change après
+\[ \res{\text{le plus petit entier } k\ \ge\ \frac{1}{\ln(1+i)}\,\ln\frac{A-iH}{A-iC}} \]
+annuités ; l'année suivante est la première au taux $j$.
+\qu{b} \textbf{Oui.} Soit $A_m$ l'annuité pour laquelle $K_m=H$ exactement : $A_m=i\,\dfrac{C(1+i)^m-H}{(1+i)^m-1}$.
+\begin{itemize}
+\item Qui verse $A_m$ atteint le seuil à la date $m$. L'année $m+1$ est facturée au taux $j$ : il doit ensuite $H(1+j)-A_m$.
+\item Qui verse un centime de moins doit un peu plus que $H$ à la date $m$. L'année $m+1$ est encore facturée au taux $i$ : il doit ensuite, à très peu près, $H(1+i)-A_m$. Cette dette est inférieure à $H$ : il passe au taux $j$ à son tour.
+\end{itemize}
+À la date $m+1$, celui qui verse \emph{plus} doit donc $H(j-i)$ de \emph{plus}. Ensuite, même taux et mêmes annuités : l'écart est capitalisé au taux $j$. À la date $N\ge m+1$ :
+\[ \res{\text{écart}=H\,(j-i)\,(1+j)^{N-m-1}} \]
+Le phénomène se produit au passage de chaque valeur critique $A_m$ comprise entre $jC$ et $H$, avec $m<N$. Entre deux valeurs critiques, verser plus réduit bien la dette.
+\qu{c} Soit $\delta$ le supplément versé au-dessus de $\widehat A=A_m$. La dette en $m$ baisse de $\delta s$, avec $s=\frac{(1+i)^m-1}{i}$. À la date $N$, la baisse totale est $\delta\left[s(1+j)^{N-m}+\frac{(1+j)^{N-m}-1}{j}\right]$. Elle doit compenser l'écart ci-dessus. On divise par $(1+j)^{N-m}$ :
+\[ \res{\delta^*=\frac{H(j-i)}{(1+j)\,(s+a)}}\qquad s=\frac{(1+i)^m-1}{i},\qquad a=\frac{1-(1+j)^{-(N-m)}}{j} \]
+\emph{Validité :} il faut $\widehat A+\delta^*<A_{m-1}$, sinon le seuil serait franchi encore un an plus tôt. C'est toujours vrai ici, pour $m\ge2$ (pour $m=1$, il n'y a rien à vérifier). En effet $A_m=iC+\frac{C-H}{s}$, donc $A_m>jC$ donne $\frac{C-H}{s}>(j-i)C$, et $A_{m-1}-A_m>\frac{C-H}{s^2}>\frac{(j-i)H}{s}>\delta^*$.
+\qu{d} L'entier de la question (a) vaut 6 pour $A=13\,000$ et 5 pour $A=14\,000$ : le saut a lieu en $\widehat A=A_5=\mathbf{13\,529{,}5036}$~€. Écart en $N=8$ : $40\,000\times0{,}03\times1{,}05^2=\mathbf{1\,323}$~€. Avec $s=5{,}20404$ et $a=2{,}72325$ : $\delta^*=\frac{1200}{1{,}05\times7{,}92729}=\mathbf{144{,}17}$~€.
+\par\smallskip\noindent
+\begin{minipage}[c]{.5\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[fiche,width=\linewidth,height=4.3cm,xmin=13300,xmax=13850,ymin=0,ymax=5000,xlabel={annuité (€)},ylabel={dette en 8 (€)},xtick={13400,13600,13800},scaled ticks=false]
+\fill[rouge!12] (axis cs:13529.5,0) rectangle (axis cs:13673.67,5000);
+\addplot[bleu,very thick] coordinates{(13300,4396.9)(13529.49,2330.4)};
+\addplot[bleu,very thick] coordinates{(13529.51,3653.2)(13850,712.1)};
+\draw[gris,densely dotted,line width=.8pt] (axis cs:13529.5,2330.3)--(axis cs:13673.67,2330.3);
+\draw[bleu,line width=.8pt,fill=white] (axis cs:13529.5,2330.4) circle (1.8pt);
+\fill[bleu] (axis cs:13529.5,3653.2) circle (1.8pt);
+\node[font=\sffamily\scriptsize,text=rouge,align=center] at (axis cs:13602,4450){zone à\\éviter};
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.46\linewidth}\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Annuité & Dette en 5 & Dette en 8\\ \midrule
+13\,529,50 & 40\,000,02 & 2\,330,27\\
+13\,529,51 & 39\,999,97 & \textbf{3\,653,18}\\
+13\,600,00 & 39\,633,13 & \textbf{3\,006,31}\\
+13\,673,67 & 39\,249,75 & 2\,330,25\\
+\bottomrule
+\end{tabular}\par\smallskip
+Un seul centime sépare les deux premières lignes. \textbf{Conseil :} ne pas verser 13\,600~€. Avec 13\,529,50~€, on paie 564~€ de moins en 8 ans \emph{et} on doit 676~€ de moins. Sinon, verser au moins 13\,673,67~€.
+\end{minipage}\par
+\qu{e} La formule (a) ne change pas, mais l'écart change de signe : franchir le seuil fait maintenant baisser le taux. Donc un centime de plus réduit la dette de $H(i-j)(1+j)^{N-m-1}$. Il n'y a plus de zone où l'on verse plus pour devoir plus : la dette après intérêts, $K(1+j)$ si $K\le H$ et $K(1+i)$ sinon, est maintenant une fonction croissante de $K$, même en $H$ ; d'année en année, qui verse plus doit donc toujours moins. À l'inverse, il est maladroit de verser juste un peu moins que $A_m$.
+\verifier Si $j=i$ : écart nul et $\delta^*=0$. Les dettes du tableau viennent d'un calcul année par année.
+\erreur Remplacer l'entier de la question (a) par le nombre réel qu'il arrondit. La dette semble alors continue, et le phénomène disparaît.
+\limite La comparaison porte sur une date $N$ donnée. La largeur $\delta^*$ dépend de $N$ : elle diminue quand $N$ s'éloigne.
+\transfert Un livret paie $i$ tant que le solde de début d'année est inférieur à $S$, et $j>i$ dès qu'il atteint $S$. On verse $V$ chaque fin d'année. Que gagne-t-on, à la date $N$, si un centime de plus fait atteindre $S$ dès l'année $m$ au lieu de $m+1$ ? \emph{Réponse :} $S(j-i)(1+j)^{N-m-1}$. Ici la hausse du taux profite au client : le saut est favorable.
+\end{corrige}
+
+%------------------------------------------------------------------ 6
+\begin{corrige}{La cave}
+\avoir Attendre un an de plus est un petit placement : on renonce à $S_t$ pour recevoir $S_{t+1}$. Son rendement est la croissance de l'année, $g_{t+1}=\frac{S_{t+1}}{S_t}-1$. Selon le critère, on le compare à un taux différent.
+\begin{center}\small
+\begin{tabular}{@{}l*{8}{r}@{}}
+\toprule
+$t$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\ \midrule
+Croissance $g_t$ (\pc) & & 19,8 & 16,1 & 12,5 & 9,0 & 6,6 & 3,9 & 2,2\\
+VAN à 5\pc{} (€) & 9,5 & 151,9 & 274,2 & 365,7 & 418,2 & \textbf{440,2} & 424,9 & 387,5\\
+TRI (\pc) & 6,00 & 12,69 & \textbf{13,83} & 13,51 & 12,60 & 11,58 & 10,45 & 9,39\\
+Suite sans fin (€) & 200 & 1634 & 2013 & \textbf{2063} & 1932 & 1735 & 1469 & 1199\\ \bottomrule
+\end{tabular}\end{center}
+\solution Soit $v=\frac1{1+i}$ et $\mathit{VAN}_t=S_tv^t-I$.
+\qu{a} $\mathit{VAN}_{t+1}-\mathit{VAN}_t=v^{t+1}\big(S_{t+1}-(1+i)S_t\big)$ a le signe de $g_{t+1}-i$. \textbf{Règle : attendre tant que la croissance de l'année à venir dépasse $i$.} La croissance baisse sans cesse et passe sous 5\pc{} à l'année 7 : on vend \textbf{à la fin de l'année 6}.
+\qu{b} Soit $r_t$ le TRI : $(1+r_t)^t=\frac{S_t}{I}$. Donc $(1+r_{t+1})^{t+1}=(1+r_t)^t(1+g_{t+1})$ : $1+r_{t+1}$ est une moyenne géométrique de $1+r_t$ et de $1+g_{t+1}$. \textbf{Règle : attendre tant que la croissance à venir dépasse le TRI déjà atteint.} $r_1=6$\pc{} $<19{,}8$ ; $r_2=12{,}69$\pc{} $<16{,}1$ ; $r_3=13{,}83$\pc{} $>12{,}5$. On vend \textbf{à la fin de l'année 3}. Ensuite, le TRI reste au-dessus d'une croissance qui baisse : il ne remonte plus.
+\qu{c} Chaque fût gardé $t$ années rapporte $\mathit{VAN}_t$ le jour de son achat, et la même chose recommence tous les $t$ ans. La suite sans fin vaut
+\[ Z_t=\mathit{VAN}_t\,(1+v^t+v^{2t}+\dots)=\res{\frac{\mathit{VAN}_t}{1-v^t}} \]
+Le tableau donne le maximum pour \textbf{4 ans}. Attendre coûte ici davantage qu'en (a) : on retarde aussi tous les fûts suivants.
+\qu{d} \emph{Inégalité $t_S\le t_V$.} Notons $r$ le TRI maximal ; comme $r>i$, $\mathit{VAN}_{t_R}>0$, donc $\mathit{VAN}_{t_V}>0$. Pour $t>t_V$, $\mathit{VAN}_t<\mathit{VAN}_{t_V}$ et $1-v^t$ est plus grand. Donc $Z_t<Z_{t_V}$ (c'est immédiat si $\mathit{VAN}_t\le0$) : aucune date postérieure à $t_V$ ne peut être $t_S$.\\
+\emph{Inégalité $t_R\le t_S$.} Pour tout $t$, $S_t\le I(1+r)^t$, avec égalité en $t_R$. Posons $\rho=(1+r)v>1$. Alors
+\[ Z_t\le I\,h(t),\qquad h(t)=\frac{\rho^t-1}{1-v^t},\qquad\text{avec égalité en }t_R. \]
+La fonction $\rho^t-1$ est convexe et nulle en 0 : $\frac{\rho^t-1}{t}$ est croissante. La fonction $1-v^t$ est concave et nulle en 0 : $\frac{1-v^t}{t}$ est décroissante. Le quotient $h$ est donc strictement croissant. Pour $t<t_R$ : $Z_t\le I\,h(t)<I\,h(t_R)=Z_{t_R}$. Aucune date antérieure à $t_R$ ne peut être $t_S$. $\square$
+\verifier La preuve n'utilise pas la baisse régulière de la croissance : l'ordre reste vrai pour un tableau irrégulier. Cas limite : si $i$ monte jusqu'à 13,83\pc, le maximum de $Z$ est nul et tombe exactement en $t=3$. Les dates étant entières, $t_S$ rejoint même $t_R$ un peu avant : ici, dès que $i$ dépasse 8,2\pc. Pour des fonds moins chers, le TRI fait vendre trop tôt.
+\erreur Choisir 3 ans «~parce que le rendement est maximal~». Pour un seul fût, on renonce à $440{,}2-274{,}2=166$~€. À l'inverse, garder 6 ans des fûts qui se succèdent coûte $2063-1735=328$~€.
+\limite Aucune des trois dates n'est «~la~» bonne sans préciser ce que l'on fait de l'argent et de la place après la vente. Le calcul suppose aussi un tableau connu d'avance.
+\transfert La garde coûte $e$ euros, payés à la fin de chaque année. Que devient la règle (a) ? \emph{Réponse :} on attend si $S_{t+1}-e>(1+i)S_t$, soit $g_{t+1}>i+\frac{e}{S_t}$.
+\end{corrige}
+
+%------------------------------------------------------------------ 7
+\begin{corrige}{Le conseiller et les deux prêts}
+\avoir Un taux fixe résume plusieurs taux annuels. C'est donc une moyenne, et toute la question est de savoir avec quels poids. Le bon point de comparaison est un prêt dont le taux suivrait chaque année le marché.
+\solution\qui{a} Soit $B_k=\frac{1}{(1+f_1)\cdots(1+f_k)}$ la valeur actuelle d'un euro reçu en $k$, avec $B_0=1$. \emph{Prêt au taux variable $f_k$, même échéancier.} Son annuité est $f_kK_{k-1}+(K_{k-1}-K_k)=(1+f_k)K_{k-1}-K_k$. Sa valeur actuelle est $B_{k-1}K_{k-1}-B_kK_k$. En ajoutant, tout se simplifie : il reste $K_0$, car $K_n=0$. Ce prêt est toujours neutre.\\
+\emph{Prêt au taux fixe $x$.} Il rembourse le même capital aux mêmes dates et sa valeur actuelle est aussi $K_0$. Par différence, $\sum_k(x-f_k)K_{k-1}B_k=0$, d'où
+\[ \res{x=\frac{\sum_{k=1}^{n}f_k\,K_{k-1}B_k}{\sum_{k=1}^{n}K_{k-1}B_k}}\qquad\text{: moyenne des taux futurs, pondérée par le capital dû actualisé.} \]
+Ici $B_1=0{,}980392$, $B_2=0{,}942685$, $B_3=0{,}889325$. Prêt 1 : capital dû $(1;1;1)$, $x=\frac{0{,}110675}{2{,}812402}=\mathbf{3{,}94}$\pc. Prêt 2 : capital dû proportionnel à $(3;2;1)$, $x=\frac{0{,}187598}{5{,}715871}=\mathbf{3{,}28}$\pc.
+\qu{b} \textbf{Non.} Les deux prêts ont la même valeur actuelle, le capital prêté : aucun n'est moins cher. Le prêt 2 a un taux plus bas parce qu'il doit peu la troisième année, quand l'argent est cher à 6\pc. Pour 100 empruntés, le client du prêt 2 paie 32,68 de plus que l'autre en 1, 31,59 de plus en 2, et 69,51 de moins en 3. Or, placées aux taux du marché, les deux premières sommes deviennent $32{,}68\times1{,}04\times1{,}06+31{,}59\times1{,}06=69{,}51$ : exactement ce qu'il économise.
+\qu{c} Chaque part $M_m\ge0$ du capital, remboursée en $m$, est un prêt in fine de $m$ années, dont le taux neutre est $c_m=\frac{1-B_m}{B_1+\dots+B_m}$ : $c_1=2{,}00$\pc, $c_2=2{,}98$\pc, $c_3=3{,}94$\pc. En regroupant les parts, $x=\frac{\sum_mM_m(B_1+\dots+B_m)\,c_m}{\sum_mM_m(B_1+\dots+B_m)}$ : une moyenne des $c_m$, à poids positifs ou nuls. \textbf{On obtient tous les taux de 2\pc{} à 3,94\pc}, et eux seuls. Les bornes correspondent à un remboursement total en 1 et en 3 ; entre les deux, le taux varie continûment avec les parts.
+\qu{d} Pas forcément. D'après (c), 4,10\pc{} est impossible si le capital dû ne remonte jamais. Il faut que la dette \textbf{augmente} en cours de route, pour peser davantage sur l'année à 6\pc. Capitaliser tous les intérêts jusqu'en 3 ne suffit pas : $(1+x)^3=1{,}02\times1{,}04\times1{,}06$ donne 3,99\pc. Il faut un nouveau tirage : par exemple, un capital dû de 1, 1 puis 1,274 donne 4,10\pc{} (l'annuité de l'année 2 est alors négative). \textbf{Il faut demander l'échéancier du capital.}
+\verifier Si tous les $f_k$ sont égaux à $f$, la formule donne $x=f$ pour tout échéancier. Si les taux futurs baissaient, l'ordre des deux prêts serait inversé : c'est l'in fine qui afficherait le taux le plus bas.
+\erreur Faire la moyenne simple de 2, 4 et 6 : 4\pc. Aucun des deux prêts n'a ce taux. La troisième année compte moins : son flux est plus actualisé et, dans le prêt 2, le capital dû y est plus petit.
+\limite «~Aucun n'est moins cher~» suppose que le client peut placer et emprunter aux taux du marché. Un client à court d'argent en 1 et 2 a une bonne raison de préférer le prêt 1, mais pas celle du taux.
+\transfert Les taux futurs sont tous égaux à $i$. Montrez que, pour \emph{tout} prêt de capital $C$ et de sensibilité $S$, la valeur actuelle des intérêts est $i\,S\,C$. \emph{Réponse :} chaque dette $K_j$ est la valeur en $j$ des annuités restantes, donc $\sum_{j\ge0}K_jv^j=\sum_kk\,A_kv^k=DC$, où $v=\frac{1}{1+i}$ et $A_k$ est l'annuité. Les intérêts valent $\sum_kiK_{k-1}v^k=iv\,DC=iSC$.
+\end{corrige}
+
+%------------------------------------------------------------------ 8
+\begin{corrige}{La boucle}
+\avoir Un tour place les flux au taux \texttt{y} jusqu'en $n$, puis calcule le rendement obtenu sur la mise. C'est un TRI global. La boucle réutilise ce rendement comme nouveau taux de replacement. On cherche donc un taux qui se reproduit lui-même.
+\solution Notons $V(y)=\sum_mF_m(1+y)^{n-m}$ et $T(y)=\left(\frac{V(y)}{I}\right)^{1/n}-1$.
+\coupure
+\qu{a} \textbf{La valeur affichée est le TRI global du projet lorsque les flux sont replacés au taux précédent.} En divisant par $(1+y)^n$ :
+\[ T(y)=y\iff\sum_mF_m(1+y)^{-m}=I\iff\mathit{VAN}(y)=0. \]
+Les flux sont positifs et leur somme dépasse $I$ : la VAN décroît de $\sum F_m-I>0$ vers $-I$, donc il existe un seul TRI $r>0$. Soit $0\le y<r$.
+\begin{itemize}
+\item La VAN décroît, donc $\mathit{VAN}(y)>0$, soit $V(y)>I(1+y)^n$ : \textbf{$T(y)>y$}.
+\item $V$ est croissante, donc $V(y)\le V(r)=I(1+r)^n$ : \textbf{$T(y)\le r$}.
+\end{itemize}
+À partir de 0, les valeurs augmentent et restent au plus égales à $r$ : elles ont une limite. $T$ est continue, donc cette limite vérifie $T(\ell)=\ell$. \textbf{La limite est le TRI du projet.}\\
+\emph{Départ au-dessus de $r$.} Si $y>r$, la VAN est négative et les deux inégalités s'inversent : $r\le T(y)<y$. Les valeurs diminuent, restent au moins égales à $r$, et ont donc une limite, qui est encore $r$. \textbf{Avec un départ à 1, soit 100\pc, la limite ne change pas.} La fiche 19 (question 5) compare une seule fois le TRI global au TRI ; ici, c'est la répétition qui fait trouver le TRI, quel que soit le départ.
+\qu{b} On dérive $n\ln\big(1+T(y)\big)=\ln V(y)-\ln I$. Dans $\frac{V'(y)}{V(y)}=\frac{1}{1+y}\cdot\frac{\sum_m(n-m)F_m(1+y)^{n-m}}{V(y)}$, le dernier quotient est la moyenne des $n-m$, pondérée par les valeurs des flux : c'est $n-D(y)$, où $D(y)$ est la \textbf{duration} des flux au taux $y$. En $y=r$, $T(r)=r$ et il reste
+\[ \res{\text{facteur}=T'(r)=1-\frac{D}{n}}\qquad D=\text{duration des flux, calculée au TRI.} \]
+Application : à 10\pc, les flux valent $\frac{440}{1{,}1}+\frac{484}{1{,}21}+\frac{266{,}2}{1{,}331}=400+400+200=1000$. Le TRI est donc 10\pc{} et $D=\frac{400\times1+400\times2+200\times3}{1000}=1{,}8$. \textbf{Facteur : $1-\frac{1{,}8}{3}=0{,}4$.} L'écart initial est de 10 points. $10\times0{,}4^k<0{,}01$ donne $k>7{,}5$ : \textbf{8 tours}.
+\begin{center}\small
+\begin{tabular}{@{}l*{9}{r}@{}}
+\toprule
+Tour & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\ \midrule
+Valeur affichée (\pc) & 0 & 5,976 & 8,386 & 9,354 & 9,741 & 9,897 & 9,959 & 9,983 & \textbf{9,993}\\ \bottomrule
+\end{tabular}\end{center}
+\qu{c} \textbf{Ceux dont tous les flux sont nuls, sauf le dernier.} Le premier tour donne $V(0)=\sum F_m$. Il affiche $r$ si et seulement si $\sum F_m=\sum F_m(1+r)^{n-m}$. Comme $r>0$, chaque terme de droite est au moins égal à celui de gauche ; l'égalité impose $F_m=0$ pour tout $m<n$. Rien n'est à replacer : $D=n$ et le facteur est nul.
+\qu{d} $1000x^2-2350x+1365=0$ donne $x=1{,}05$ ou $1{,}30$ : le projet a \textbf{deux TRI, 5\pc{} et 30\pc}. Le facteur vaut $1{,}119$ en 5\pc{} et $0{,}904$ en 30\pc.
+\begin{itemize}
+\item \emph{Départ à 4\pc.} L'écart avec 5\pc{} est multiplié par plus de 1 : la valeur \textbf{s'éloigne}. Elle affiche 3,87 ; 3,73 ; 3,57 ; \dots, devient négative au 13\textsuperscript{e} tour, puis $V$ devient négatif au 26\textsuperscript{e} : la racine n'existe plus et le programme s'arrête.
+\item \emph{Départ à 10\pc.} 10,45 ; 10,94 ; 11,44 ; \dots{} La valeur monte vers \textbf{30\pc}, lentement.
+\end{itemize}
+\textbf{Leçon :} avec un flux négatif, contrairement à (a), le résultat dépend du point de départ ; il ne mesure pas une rentabilité. On revient à la VAN, positive seulement entre 5 et 30\pc{} : $+8{,}26$ à 10\pc, $-5{,}09$ à 3\pc.
+\verifier Projet de (b), départ à 100\pc{} : 44,1 ; 23,4 ; 15,3 ; 12,1 ; \dots{} vers 10\pc. Si $D$ est proche de $n$, le facteur est proche de 0 : le replacement compte peu. Si les flux arrivent tôt, il est proche de 1 et la boucle est lente. En 5\pc, le projet de (d) a une «~duration~» de $-0{,}24$ : elle sort de l'intervalle $[1;2]$, ce qui est impossible avec des flux positifs.
+\erreur Conclure que la boucle «~démontre~» que 30\pc{} est le vrai TRI, parce qu'elle s'y arrête.
+\limite La convergence prouvée en (a) suppose des flux positifs. Elle ne dit pas que l'entreprise peut vraiment replacer ses flux au TRI.
+\transfert Obligation au pair, 8 ans, coupon 10\pc, duration 5,868. Les coupons sont replacés à 9\pc{} au lieu de 10. Combien perd le rendement sur 8 ans ? \emph{Réponse :} environ $1-\frac{5{,}868}{8}=0{,}27$ point ; le calcul exact donne 9,74\pc{} au lieu de 10.
+\end{corrige}
+
+%------------------------------------------------------------------ 9
+\clearpage
+\begin{corrige}{Le rendez-vous de la troisième année}
+\avoir La démonstration du cours suppose que le taux saute tout de suite après l'achat. Ici, quand il saute en $s$, les flux déjà reçus ont été capitalisés à l'ancien taux. Ils forment une somme disponible en $s$ : pour le saut, c'est comme s'ils tombaient \emph{à la date $s$}.
+\solution\qui{a} Richesse à la date $H$, après un saut de $i$ à $j$ en $s$ :
+\[ W(j)=\underbrace{\Big(\sum_{k\le s}C_k(1+i)^{s-k}\Big)(1+j)^{H-s}}_{\text{somme en caisse en }s\text{, replacée}}+\underbrace{\sum_{k>s}C_k(1+j)^{H-k}}_{\text{flux à venir, replacés ou revendus}} \]
+On dérive par rapport à $j$, puis on prend $j=i$. Soit $P=\sum_kC_k(1+i)^{-k}$ le prix d'achat et $w_k=\frac{C_k(1+i)^{-k}}{P}$ le poids du flux $k$ ; $\sum w_k=1$.
+\[ W'(i)=(1+i)^{H-1}P\Big[\sum_{k\le s}w_k(H-s)+\sum_{k>s}w_k(H-k)\Big]=(1+i)^{H-1}P\Big[H-\sum_{k=1}^{n}w_k\max(k,s)\Big] \]
+\[ \res{H(s)=\sum_{k=1}^{n}w_k\,\max(k,s)}\qquad\text{: la duration, où chaque date antérieure au saut est remplacée par }s. \]
+\coupure
+\qu{b} On suit les cinq temps d'une argumentation.
+\begin{enumerate}
+\item \textbf{Proposition examinée.} «~Revendre en 3 protège, quel que soit le moment du saut.~»
+\item \textbf{Raison avancée.} La duration vaut 3. C'est exact : chaque flux actualisé vaut 200, donc $w_k=\frac15$ et $D=\frac{1+2+3+4+5}{5}=3$.
+\item \textbf{Règle générale.} La date qui protège est $H(s)=\sum w_k\max(k,s)$. Elle est égale à $D$ si et seulement si aucun flux n'est tombé avant $s$, c'est-à-dire si $s\le1$.
+\item \textbf{Application.} Pour $s\le1$, $H(s)=3$. Pour $1<s\le2$, $H(s)=3+\frac{s-1}{5}$, soit 3,2 en $s=2$. Pour $2<s\le3$, $H(s)=3{,}2+\frac{2(s-2)}{5}$, soit 3,6 en $s=3$. L'épargnant revend alors \emph{trop tôt} : une hausse du taux lui coûte.
+\item \textbf{Conclusion.} \textbf{Le conseiller a raison jusqu'au premier flux, et tort après.} L'erreur est dans le passage de «~un saut immédiat~» à «~un saut à n'importe quel moment~».
+\end{enumerate}
+Saut de 10 à 12\pc{} juste après le deuxième flux. En caisse : $220\times1{,}1+242=484$. Richesse en 3 : $484\times1{,}12+266{,}20+\frac{292{,}82}{1{,}12}+\frac{322{,}102}{1{,}12^2}=542{,}08+266{,}20+261{,}45+256{,}78=\mathbf{1326{,}50}$~€, au lieu de $1000\times1{,}1^3=1331$~€ : une perte de 4,50~€. Si le taux tombe à 8\pc, il obtient 1336,20~€.
+\qu{c} En 2, l'épargnant a 484 en caisse et un titre qui vaut $\frac{266{,}2}{1{,}1}+\frac{292{,}82}{1{,}21}+\frac{322{,}102}{1{,}331}=3\times242=726$. Les liquidités sont «~à la date 2~». Les trois flux restants ont la même valeur, donc le titre a pour date moyenne $(3+4+5)/3=4$. Il faut une moyenne de 3 : la richesse, 1210, doit être \emph{moitié} en caisse, \emph{moitié} en titre, soit 605 de chaque. Il vend pour $726-605=121$ : \textbf{un sixième du titre}.
+\verifier Après cette vente, la richesse en 3 est de 1331,30~€ à 8\pc, 1331,00~€ à 10\pc{} et 1331,29~€ à 12\pc. Cas limites : $H(0)=D$ ; $H(n)=n$, car il ne reste alors que des liquidités.
+\erreur Prendre la duration \emph{restante} du titre après 2 ans, soit 2 ans, et viser la date 4. On oublie les 484 déjà en caisse, qui tirent la date moyenne vers 2.
+\limite Protégé ne veut pas dire gagnant : la richesse est au moins 1331~€, car $W$ est une somme de fonctions convexes de $\ln(1+j)$, minimale en $j=i$. Mais cela ne vaut que pour un seul saut, identique à toutes les échéances. Après chaque flux et chaque saut, il faut réajuster.
+\transfert Vous détenez un zéro-coupon à 2 ans, de valeur 1, et votre horizon est de 5 ans. Un contrat gratuit vous engage à prêter en $t_1$ une somme de valeur actuelle $M$, rendue en $t_2$ avec les intérêts au taux actuel. Quel $M$ vous immunise ? \emph{Réponse :} le contrat déplace un poids $M$ de $t_1$ vers $t_2$, donc $2+M(t_2-t_1)=5$ et $M=\frac{3}{t_2-t_1}$. Avec $t_1=2$ et $t_2=5$, $M=1$ : vous avez fabriqué un zéro-coupon à 5 ans. Avec $t_1=1$ et $t_2=4$, $M=1$ aussi, mais la richesse est alors \emph{maximale} au taux actuel : tout saut vous fait perdre. Ce n'est possible que parce qu'un des poids est négatif.
+\end{corrige}
+
+%------------------------------------------------------------------ 10
+\clearpage
+\begin{corrige}{Le titre à deux visages}
+\avoir Le maximum de deux valeurs a un angle au taux $i^*$. Un portefeuille à flux fixes a une valeur lisse, sans angle. Ensuite, avec une bonne variable, l'engagement devient une ligne brisée et le portefeuille une droite : la somme minimale se lit sur une corde.
+\solution Notons $\tau=t_2-t_1$.
+\qu{a} On actualise le versement sur $t_2$ années au taux $i$ :
+\[ \res{V(i)=\max\left(\frac{a}{(1+i)^{t_1}}\,;\ \frac{b}{(1+i)^{t_2}}\right)}\qquad \res{i^*=\left(\frac ba\right)^{1/\tau}-1} \]
+Si $i<i^*$, $V(i)=b(1+i)^{-t_2}$ : \textbf{la duration est $t_2$}. Si $i>i^*$, $V(i)=a(1+i)^{-t_1}$ : \textbf{la duration est $t_1$}, bien que l'argent soit versé en $t_2$, car le versement augmente alors avec le taux. En $i^*$, $V$ n'est pas dérivable et la duration n'est pas définie : elle saute de $t_2$ à $t_1$.
+\qu{b} Soit $\Pi(i)$ la valeur du portefeuille juste après le saut. En $t_2$, le vendeur possède $\Pi(i)(1+i)^{t_2}$ et doit $V(i)(1+i)^{t_2}$ : il est à l'abri si et seulement si $\Pi(i)\ge V(i)$. Or $\Pi$ est une somme de termes $C_k(1+i)^{-k}$, donc une fonction dérivable, et $\Pi(i^*)=V(i^*)$. Supposons $\Pi\ge V$ au voisinage de $i^*$. Alors $\Pi-V$ est minimale, et nulle, en $i^*$. Sa dérivée à gauche y est donc négative ou nulle, et sa dérivée à droite positive ou nulle :
+\[ \Pi'(i^*)\le-\frac{t_2\,V(i^*)}{1+i^*}\qquad\text{et}\qquad\Pi'(i^*)\ge-\frac{t_1\,V(i^*)}{1+i^*}. \]
+Comme $t_1<t_2$, ces deux conditions sont \textbf{incompatibles}. En clair, il faudrait une duration d'au moins $t_2$ contre la baisse du taux et d'au plus $t_1$ contre la hausse. $\square$
+\qu{c} Soit $x$ le montant remboursé en $t_1$ et $y$ le montant remboursé en $t_2$. Il faut, pour tout $i$ de l'intervalle,
+\[ x(1+i)^\tau+y\ \ge\ \max\big(a(1+i)^\tau\,;\,b\big). \]
+On divise par $(1+i)^\tau$ et on pose $u=(1+i)^{-\tau}$, qui parcourt $[u_h;u_b]$ avec $u_h=(1+i_h)^{-\tau}$ et $u_b=(1+i_b)^{-\tau}$ :
+\[ x+y\,u\ \ge\ \max(a\,;\,b\,u)\qquad\text{pour tout }u\in[u_h;u_b]. \]
+Le coût à la date 0 est $\frac{x}{(1+i_0)^{t_1}}+\frac{y}{(1+i_0)^{t_2}}=\frac{x+y\,u_0}{(1+i_0)^{t_1}}$, avec $u_0=(1+i_0)^{-\tau}$ : il faut donc rendre la droite $x+yu$ \textbf{la plus basse possible au point $u_0$}.\\
+\emph{Minoration.} La droite passe au-dessus de $a$ en $u_h$ et de $b\,u_b$ en $u_b$. Entre ces deux points, elle est donc au-dessus de la corde qui les joint. \emph{La corde convient :} la fonction $\max(a;bu)$ est convexe, donc sous sa corde. Le minimum est atteint par la corde :
+\[ \res{\text{somme minimale}=\frac{1}{(1+i_0)^{t_1}}\left[\frac{u_b-u_0}{u_b-u_h}\,a+\frac{u_0-u_h}{u_b-u_h}\,b\,u_b\right]}\qquad y=\frac{b\,u_b-a}{u_b-u_h},\quad x=a-y\,u_h \]
+Les deux montants sont positifs : on achète les deux titres. (Si $i_0$ est égal à $i_b$ ou à $i_h$, d'autres portefeuilles coûtent la même somme.) C'est une moyenne de deux scénarios seulement, les taux extrêmes. Les poids sont positifs et de somme 1, mais ce ne sont \textbf{pas des probabilités} : ils ne traduisent aucune prévision.
+\qu{d} Le versement devient $\min\big(M;\max(a(1+i)^\tau;b)\big)$. Divisé par $(1+i)^\tau$, il vaut $M\,u$ tant que $u\le u_M=\frac aM$, puis $\max(a;b\,u)$ comme avant. Les hypothèses donnent $u_h<u_M\le u_0$.
+\begin{center}
+\begin{tikzpicture}\begin{axis}[fiche,width=.74\linewidth,height=5.6cm,xmin=.85,xmax=.968,ymin=9550,ymax=10680,xlabel={$u=(1+i)^{-\tau}$ \quad (le taux baisse vers la droite)},ylabel={montant $\div(1+i)^\tau$},xtick={.857339,.889996,.907029,.961169},xticklabels={$u_h$,$u_M$,$u_0$,$u_b$},scaled ticks=false,legend style={at={(.02,.98)},anchor=north west}]
+\addplot[bleu,very thick] coordinates{(.857339,10000)(.907029,10000)(.961169,10596.89)};\addlegendentry{engagement sans plafond}
+\addplot[ocre,very thick] coordinates{(.857339,9633.06)(.889996,10000)};\addlegendentry{engagement plafonné, taux hauts}
+\addplot[rouge,thick,dashed] coordinates{(.857339,10000)(.961169,10596.89)};\addlegendentry{corde sans plafond}
+\addplot[vert,thick,dashed] coordinates{(.857339,9726.13)(.961169,10596.89)};\addlegendentry{corde avec plafond}
+\fill[rouge] (axis cs:.907029,10285.66) circle (1.7pt);\fill[vert] (axis cs:.907029,10142.85) circle (1.7pt);
+\draw[gris,densely dotted,line width=.8pt] (axis cs:.907029,9550)--(axis cs:.907029,10285.66);
+\end{axis}\end{tikzpicture}
+\end{center}
+La droite doit dominer l'engagement en $u_M$ (valeur $a$) et en $u_b$ (valeur $b\,u_b$). Le point $u_0$ est entre les deux (sur la figure, il tombe sur l'angle, car on y a pris $i_0=i^*$) : comme en (c), elle est au moins aussi haute que la corde joignant ces deux points. Cette corde convient-elle partout ? Entre $u_M$ et $u_b$, oui, par convexité. À gauche de $u_M$, sa pente $y=\frac{bu_b-a}{u_b-u_M}$ est inférieure à $b$, car $a>b\,u_M$, donc inférieure à $M$. En reculant depuis $u_M$, elle descend moins vite que $M\,u$ : elle reste au-dessus.
+\[ \res{\text{somme minimale plafonnée : même formule, avec } u_M=\tfrac aM\text{ à la place de }u_h} \]
+\textbf{Elle ne dépend plus de $i_h$ :} au-delà du taux où le plafond joue, le pire scénario n'est plus le taux le plus haut, mais le taux qui touche juste le plafond.
+\qu{e} $\tau=2$ ; $i^*=\sqrt{1{,}1025}-1=\mathbf{5}$\pc{} $=i_0$ ; $V(i^*)=\frac{10\,000}{1{,}05^3}=\mathbf{8\,638{,}38}$~€. $u_b=0{,}961169$ ; $u_0=0{,}907029$ ; $u_h=0{,}857339$ ; $u_M=0{,}889996$ (taux de 6\pc).
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & $x$ (dû en 3) & $y$ (dû en 5) & Somme minimale & Supplément sur $V(i^*)$\\ \midrule
+Sans plafond & 5\,071,43 & 5\,748,69 & \textbf{8\,885,14} & 246,76 (2,9\pc)\\
+Plafond 11\,236 & 2\,536,06 & 8\,386,49 & \textbf{8\,761,77} & 123,40 (1,4\pc)\\ \bottomrule
+\end{tabular}\end{center}
+\verifier Sans plafond, le portefeuille devient en 5 : $5\,071{,}43\times1{,}02^2+5\,748{,}69=11\,025{,}00$ à 2\pc{} et $11\,664{,}00$ à 8\pc, soit exactement les versements dus. À 5\pc, il vaut 11\,339,94 pour 11\,025 dus. Cas limite : si $i_b$ et $i_h$ se resserrent sur $i_0=i^*$, la somme minimale tend vers $V(i^*)$.
+\erreur Placer moitié sur $t_1$, moitié sur $t_2$, avec la seule somme $V(i^*)$, pour obtenir une «~duration moyenne~» de 4. À 2\pc, on a 10\,714,50 pour 11\,025 dus ; à 8\pc, 11\,344,50 pour 11\,664. On perd des deux côtés.
+\limite Le résultat dépend des deux seuls titres autorisés. Avec d'autres échéances, on peut descendre plus bas, mais jamais jusqu'à $V(i^*)$, d'après (b). Et la garantie ne vaut que pour un seul saut, dans l'intervalle annoncé.
+\transfert D'un titre à flux positifs, vous connaissez seulement le prix $P$, le taux de 5\pc, la duration de 4 ans et les dates extrêmes des flux, 1 et 6 ans. Le taux passe à 7\pc. Encadrez le nouveau prix. \emph{Réponse :} avec $\rho=\frac{1{,}05}{1{,}07}$, le flux de date $k$ est multiplié par $\rho^k$, fonction convexe de $k$. Le nouveau prix est donc au-dessus de $P\rho^4=0{,}9273\,P$ et au-dessous de la corde $P\left(\frac25\rho+\frac35\rho^6\right)=0{,}9283\,P$.
+\end{corrige}
+\end{document}

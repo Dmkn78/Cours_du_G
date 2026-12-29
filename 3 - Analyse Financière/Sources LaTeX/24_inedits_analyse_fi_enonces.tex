@@ -1,0 +1,170 @@
+\documentclass[10pt]{article}
+\usepackage{exos}
+\AtBeginEnvironment{questions}{\interlinepenalty=10000}
+\begin{document}
+\livret{E}{Exercices inédits}{Six problèmes à résoudre sans modèle, dont un cas complet de deux heures}{Analyse financière}
+
+\begin{formule}[title={MODE D'EMPLOI}]
+Essayez chaque exercice seul, sans la fiche et sans la correction. La durée indiquée est un repère. Calculatrice autorisée.
+Les réponses se rédigent : une formule, un calcul, une phrase. Donnez deux décimales.
+Ces exercices sont construits pour l'entraînement, ce ne sont pas des sujets officiels. Toutes les entreprises sont fictives.
+\end{formule}
+
+{\footnotesize\color{gris}\textbf{Notations communes.} CA : chiffre d'affaires. $REX$ : résultat d'exploitation. EBITDA $=REX$ + dotations aux amortissements. $RN$ : résultat net. BFR : besoin en fonds de roulement. DFN : dette financière nette (négative si l'entreprise a plus de trésorerie que de dettes). $CP$ : capitaux propres. $AE$ = immobilisations nettes + BFR = $CP$ + DFN. $ROCE=REX(1-T)/AE$. $ROE=RN/CP$.\par}
+
+%==================================================================
+\begin{exo}{Le registre sans dates}{40 min}
+Un atelier a perdu les dates de son registre. Il en reste six années, rangées par chiffre d'affaires croissant (k€).
+\begin{center}\begin{tabular}{@{}l*{6}{r@{\hspace{1.6em}}}@{}}
+\toprule Chiffre d'affaires & 90 & 105 & 110 & 120 & 125 & 160\\ $REX$ & 6 & 12 & $-8$ & 18 & $-2$ & 12\\ \bottomrule
+\end{tabular}\end{center}
+Le taux de marge sur coûts variables $m$, strictement compris entre 0 et 1, n'a jamais changé. Les coûts fixes n'ont connu que deux niveaux, $F_1$ puis $F_2>F_1$. Ils sont passés de l'un à l'autre la première année où le chiffre d'affaires a dépassé la capacité $K$ de l'atelier d'origine, et ne sont jamais redescendus.
+\begin{questions}
+\item Reconstituez $m$, $F_1$ et $F_2$. Votre reconstitution est-elle la seule possible ? Que peut-on dire, et que ne peut-on pas dire, de l'ordre des six années et de la valeur de $K$ ?
+\item «~Notre point mort est à 75. À 110, nous étions 47\pc{} au-dessus : cette perte de 8 est une erreur du comptable.~» Répondez.
+\item Un second atelier, identique, démarre au niveau $F_1$, avec $K=120$. Sa demande des deux prochaines années est connue : $c_1>K$, puis $c_2$. Chaque année, il peut refuser les commandes au-delà de $K$ ; s'il les accepte une année, le niveau $F_2$ s'applique dès cette année-là et pour toujours. Il veut la plus grande somme des deux $REX$, sans actualiser. À partir de quelle valeur de $c_1$ a-t-il intérêt à dépasser sa capacité dès la première année ? Donnez une formule en $K$, $m$, $F_1$, $F_2$, $c_2$, puis sa valeur pour $c_2=100$, $150$ et $300$.
+\end{questions}
+\end{exo}
+
+%==================================================================
+\begin{exo}{Le tableau du fonds}{35 min}
+Un fonds trie des entreprises d'après deux colonnes. Pour l'une d'elles, on lit : $ROCE=-18{,}75\pc$ et $ROE=+15\pc$ (valeurs exactes). L'analyste écrit : «~L'exploitation perd de l'argent, mais l'effet de levier est de $+33{,}75$ points : la dette enrichit l'actionnaire.~»
+
+Conventions : dettes et placements portent le même taux $i=5\pc$, appliqué à la DFN de clôture ; l'impôt vaut $T=25\pc$ du résultat avant impôt, même négatif (l'État rembourse alors l'impôt) ; aucun élément exceptionnel.
+\begin{questions}
+\item Un tel tableau est-il possible ? Décrivez \emph{toutes} les entreprises qui le produisent, et chiffrez-en au moins une (bilan retraité et compte de résultat).
+\item La phrase de l'analyste contient deux affirmations. Que valent-elles, chacune ?
+\item On apprend que DFN/EBITDA vaut $-8$. Que concluez-vous ? Et s'il valait $-15$ ?
+\item Quels ratios du cours ne pourront jamais départager les entreprises trouvées en (a) ? Lequel aurait suffi, dès le début de l'analyse ?
+\end{questions}
+\end{exo}
+
+%==================================================================
+\begin{exo}{Deux clients de la même banque}{50 min}
+Sarcelle et Tadorne publient exactement les mêmes chiffres (M€) : EBITDA de 100 pour chaque exercice ; DFN de 120 au 31 décembre N$-1$ et de 120 au 31 décembre N ; charges financières nettes de l'exercice N : 12{,}75. Toutes deux empruntent à 5\pc{} l'an ; les intérêts courent chaque jour sur les sommes du jour, sans capitalisation. On ignore à quel taux leur trésorerie est placée.
+
+Leur contrat de prêt contient une clause : à la date du contrôle, la DFN ne doit pas dépasser 3 fois l'EBITDA annuel. Le contrôle a lieu au 31 décembre. Le banquier conclut : «~1{,}2 fois l'EBITDA à chaque clôture : la DFN de ces deux clients n'a donc dépassé 300 aucun jour de l'année.~»
+\begin{questions}
+\item Avec exactement ces chiffres publiés, construisez une entreprise pour laquelle le banquier a raison et une pour laquelle il a tort. Les remèdes sont-ils les mêmes ? Que demander d'abord pour départager ?
+\item Pour Sarcelle, on apprend que la trésorerie est placée au taux de la dette, et que la DFN a monté en ligne droite de 120 jusqu'à une pointe, puis est redescendue en ligne droite à 120. La date de la pointe est inconnue. Quelle est la hauteur de la pointe ? Pendant combien de temps la DFN a-t-elle dépassé 300 ?
+\item La banque ajoute un contrôle au 30 juin (milieu de l'année). On note $D$ la DFN de clôture, $S>D$ la limite, $P$ la pointe et $\tau$ sa date, en fraction d'année ($0<\tau<1$). À quelle condition Sarcelle passe-t-elle les \emph{deux} contrôles ? Dès quelle hauteur une pointe est-elle détectée à coup sûr ? Concluez pour Sarcelle.
+\item La trésorerie est toujours placée au taux de la dette, mais on ne sait plus rien de la forme de la courbe. Que reste-t-il de la réponse (b) ? Quel montant de charges financières aurait prouvé, à lui seul, un dépassement ?
+\end{questions}
+\end{exo}
+
+%==================================================================
+\begin{exo}{U et V}{40 min}
+U et V ont chaque année le même chiffre d'affaires (300 M€), le même BFR (250), les mêmes dividendes et les mêmes charges d'intérêts. L'impôt est nul. À la clôture de l'année 0, leurs bilans étaient identiques : immobilisations nettes 100, DFN 200.
+\begin{center}\small\begin{tabular}{@{}l*{4}{r@{\hspace{1.1em}}}@{\hspace{2.2em}}*{4}{r@{\hspace{1.1em}}}@{}}
+\toprule & \multicolumn{4}{c}{\textbf{U}} & \multicolumn{4}{c}{\textbf{V}}\\
+\textbf{Année} & 1 & 2 & 3 & 4 & 1 & 2 & 3 & 4\\ \midrule
+EBITDA & 50 & 50 & 50 & 50 & 90 & 90 & 90 & 90\\
+$REX$ & 40 & 40 & 40 & 40 & 70 & 60 & 50 & 40\\
+Immobilisations nettes (clôture) & 100 & 100 & 100 & 100 & 130 & 150 & 160 & 160\\
+DFN (clôture) & 190 & 180 & 170 & 160 & 190 & 180 & 170 & 160\\
+\bottomrule
+\end{tabular}\end{center}
+\textbf{Analyste 1 :} «~V gagne presque deux fois plus que U, et son DFN/EBITDA est de 1{,}78 contre 3{,}20.~»\\
+\textbf{Analyste 2 :} «~V s'effondre : son $REX$ a fondu de 43\pc{} en trois ans, celui de U est stable.~»
+\begin{questions}
+\item Départagez les deux analystes, preuves à l'appui.
+\item Reconstituez entièrement ce qui sépare U de V. Les chiffres suffisent-ils à dire s'il s'agit de deux métiers ou de deux présentations ?
+\item Généralisez : remplacez par des lettres les nombres trouvés en (b), et supposez que le montant annuel croît au taux constant $g>-1$ depuis longtemps. Établissez $REX_V-REX_U$ et son signe selon $g$. Pour $g=0$, que donnent les comparaisons de DFN/EBITDA et de $ROCE$ ?
+\item On prolonge le tableau : dès l'année 5, ce montant annuel tombe à zéro pour U et pour V, sans autre changement. Comparez leurs $REX$ des années 5 à 8. Quel chiffre du cours montre l'arrêt de la même façon chez les deux ?
+\end{questions}
+\end{exo}
+
+%==================================================================
+\begin{exo}{Les jumelles}{50 min}
+Alba et Brune vendent sur le même marché et ont toujours le même chiffre d'affaires. Comptes retraités de N (M€) :
+\begin{center}\small\begin{tabular}{@{}lrr@{\hspace{3em}}lrr@{}}
+\toprule & \textbf{Alba} & \textbf{Brune} & & \textbf{Alba} & \textbf{Brune}\\ \midrule
+Chiffre d'affaires & 1000 & 1000 & Immobilisations nettes & 100 & 900\\
+Coûts variables & 900 & 900 & BFR & 400 & $-400$\\
+Coûts fixes hors dotations & 50 & 50 & Capitaux propres & 400 & 400\\
+Dotations aux amortissements & 10 & 10 & DFN & 100 & 100\\
+\bottomrule
+\end{tabular}\end{center}
+Pour les années suivantes : le BFR reste proportionnel au chiffre d'affaires ; le taux de marge sur coûts variables $m$, les coûts fixes et les dotations ne changent pas ; les investissements égalent les dotations ; les actionnaires prélèvent tout le résultat net, ou couvrent la perte.
+\begin{questions}
+\item «~Mêmes ratios, donc même risque pour le prêteur.~» On note $c$ le chiffre d'affaires d'une année future. Exprimez la DFN et l'EBITDA de chaque jumelle en fonction de $c$. Pour quelles entreprises de ce type, à EBITDA positif, la croissance \emph{dégrade}-t-elle DFN/EBITDA ? Donnez un critère général, lisible sur les comptes d'aujourd'hui.
+\item Le contrat de prêt exige $\text{DFN}\leq3\times\text{EBITDA}$ aux clôtures N$+1$ et N$+2$, où les chiffres d'affaires seront $c_1$ et $c_2$. À quelle condition sur $(c_1,c_2)$ chaque jumelle respecte-t-elle le contrat ? Répondez en lettres (BFR égal à $\pm b$ fois le CA avec $b>3m$, coûts fixes hors dotations $F$, chiffre d'affaires initial $C$, dette initiale $D$), puis en chiffres. Appliquez à $(1600\,;900)$.
+\item Les jumelles demandent que l'exigence porte sur leurs comptes additionnés. Même question. Montrez que ce contrôle commun n'est jamais plus sévère que les deux contrôles séparés. Est-il équivalent ?
+\item Grâce à quelle hypothèse la DFN de N$+2$ ne dépend-elle que de $c_2$, et pas de $c_1$ ? Que deviendrait-elle si le résultat net restait dans l'entreprise ?
+\end{questions}
+\end{exo}
+
+%==================================================================
+\clearpage
+\begin{exo}{Le cas Valdour}{2 h}
+Valdour fabrique et vend de la vaisselle. Vous gérez un fonds : on vous propose de souscrire à une augmentation de capital de 120~M€. Vous disposez de deux heures et des documents suivants (M€, clôture au 31 décembre).
+
+\begin{minipage}[t]{.47\linewidth}\vspace{0pt}\footnotesize
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule \textbf{Compte de résultat} & \textbf{N$-$2} & \textbf{N$-$1} & \textbf{N}\\ \midrule
+Chiffre d'affaires & 500,0 & 517,0 & 532,4\\
+Autres produits d'exploitation & 4,0 & 12,0 & 34,0\\
+Achats consommés & $-250{,}0$ & $-235{,}0$ & $-220{,}0$\\
+Publicité et boutiques & $-66{,}0$ & $-96{,}0$ & $-133{,}4$\\
+Personnel & $-120{,}0$ & $-126{,}0$ & $-133{,}0$\\
+Dotations aux amortissements & $-30{,}0$ & $-30{,}0$ & $-28{,}0$\\ \midrule
+\textbf{Résultat d'exploitation} & \textbf{38,0} & \textbf{42,0} & \textbf{52,0}\\
+Charges financières nettes & $-12{,}0$ & $-12{,}0$ & $-10{,}0$\\
+Impôt (25\pc) & $-6{,}5$ & $-7{,}5$ & $-10{,}5$\\ \midrule
+\textbf{Résultat net} & \textbf{19,5} & \textbf{22,5} & \textbf{31,5}\\ \bottomrule
+\end{tabularx}\par\medskip
+\normalsize\textbf{Notes jointes aux comptes}\par\vspace{1pt}\small
+\begin{enumerate}
+\item Les achats (matières, énergie, emballages) sont proportionnels au nombre de pièces vendues. Leur coût par pièce est fixé par contrat : il n'a pas bougé depuis N$-2$. Le coût des pièces fabriquées mais non vendues figure en stock, pas en charges.
+\item Dividendes versés : 18 en N$-1$ ; 24 en N. Aucune opération sur le capital.
+\item Investissements de toute nature, nets des prix de cession encaissés : 14 en N$-1$ ; 4 en N. Aucune valeur d'actif n'a été relevée. Aucune société n'a été achetée ni vendue.
+\item Ni les «~autres produits~», ni la baisse des provisions de l'année N ne sont commentés.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{.50\linewidth}\vspace{0pt}\footnotesize
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule \textbf{Bilan} & \textbf{N$-$2} & \textbf{N$-$1} & \textbf{N}\\ \midrule
+Immobilisations nettes & 300,0 & 292,0 & 298,0\\
+Impôts différés actif & 5,0 & 5,0 & 5,0\\
+Stocks de matières premières & 26,0 & 24,0 & 21,0\\
+Stocks de produits finis & 64,0 & 77,0 & 92,0\\
+Créances clients & 82,0 & 79,0 & 75,0\\
+Valeurs mobilières de placement & 30,0 & 34,0 & 32,0\\
+Disponibilités & 20,0 & 20,5 & 20,0\\ \midrule
+\textbf{Total de l'actif} & \textbf{527,0} & \textbf{531,5} & \textbf{543,0}\\ \midrule
+Capital et primes d'émission & 60,0 & 60,0 & 60,0\\
+Réserves et report à nouveau & 28,5 & 30,0 & 28,5\\
+Résultat de l'exercice & 19,5 & 22,5 & 31,5\\
+Provisions pour risques et charges & 18,0 & 18,0 & 10,0\\
+Avantages du personnel (retraites) & 40,0 & 46,0 & 54,0\\
+Emprunts bancaires & 240,0 & 220,0 & 200,0\\
+Dettes fournisseurs & 70,0 & 82,0 & 104,0\\
+Dettes fiscales et sociales & 42,0 & 44,0 & 46,0\\
+Impôts différés passif & 9,0 & 9,0 & 9,0\\ \midrule
+\textbf{Total du passif} & \textbf{527,0} & \textbf{531,5} & \textbf{543,0}\\ \bottomrule
+\end{tabularx}
+\end{minipage}
+
+\medskip
+\textbf{Secteur.} Inflation générale : environ 2\pc{} par an. Prix de vente des concurrents : environ $+3\pc$ par an. Marge d'exploitation moyenne : 8\pc. Rentabilité économique après impôt moyenne : 9\pc.
+
+\textbf{Message du président.} «~Le marché plébiscite nos produits : le chiffre d'affaires progresse encore, la marge d'exploitation atteint 9{,}77\pc. Notre capacité d'autofinancement, résultat net plus dotations, passe de 49{,}5 à 59{,}5~M€ en deux ans. La dette bancaire nette recule de 22\pc{} et ne pèse plus que 1{,}85 fois l'EBITDA.~»
+
+\textbf{L'opération.} Un emprunt de 120, compris dans les 200 du bilan, est à rembourser en une fois le 30 juin N$+1$. Deux solutions :
+\begin{itemize}
+\item[\textbf{R}] la banque refinance les 120 à 8\pc{} ; les autres dettes nettes gardent leur taux moyen de l'année N (charges financières sur DFN retraitée de clôture) ;
+\item[\textbf{C}] une augmentation de capital de 120, que l'on vous propose, rembourse l'emprunt.
+\end{itemize}
+Le président préfère R : «~en année pleine, avec le résultat d'exploitation de N, la rentabilité financière serait de 21{,}46\pc{} avec R, et seulement de 14{,}16\pc{} avec vos 120.~»
+
+\medskip
+\textbf{Travail demandé.} Rédigez l'analyse financière de Valdour et prenez position : souscrivez-vous ? Votre copie doit contenir au moins :
+\begin{enumerate}
+\item le bilan retraité des trois années : ce que vous avez fait, pourquoi, et pourquoi vous en aviez le droit ;
+\item une réponse à chaque chiffre avancé par le président : est-il exact, et que prouve-t-il ?
+\item la comparaison des deux solutions de financement ;
+\item la défense la plus solide que Valdour pourrait vous opposer, puis les informations qui vous manquent ;
+\item une conclusion où les faits établis sont séparés de votre interprétation.
+\end{enumerate}
+\end{exo}
+\end{document}
